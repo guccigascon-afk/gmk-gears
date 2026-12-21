@@ -1,0 +1,36 @@
+MAINS / VOLATGE SELECTOR + PRIMARY PCB,,,,
+QUANTITY,NOTE,PART,VALUE,MFG NAME
+,,POWER TRANSFORMER OPTIONS,,
+,,EU,,TUBE TOWN
+1,"No Relay Voltage, suited for Mono Unit 1U","30VA Dia = 70 mm, Height = 35 mm",,tt-t30
+,"12V AC relay Voltage, suited for Mono 1U","47VA Dia = 80 mm, Height = 35 mm",,tt-t47
+,"No Relay Voltage, suited for Stereo Unit 2U","50VA Dia = 80 mm, Height = 40 mm",, tt-t50
+,"12V AC relay Voltage, suited for Stereo Unit 2U","56VA Dia = 80 mm, Height = 38 mm",,tt-t56
+,"12V AC relay Voltage, suited for Stereo Unit 2U","62VA Dia = 102 mm, Height = 52 mm",,tt-t62
+,,,,
+,"For US Citizens ANTEK has decent Toroidal Transformers for Tube Projects, but not suited to feet in 1U unfortunatly.Most also have double windings of 6.3VAC, and so one can be used to power Relay V+ on the PSU, and so needs to be trimmed to 5V and used with 5V relay.",US,,ANTEK 
+1,Not suited for 1U,"50VA Dia = 3.6"", Height = 1.6""",,AS-05T200
+,Not suited for 1U,"50VA Dia = 3.6"", Height = 1.6""",,AS-05T240
+,Not suited for 1U,"100VA Dia = 3.9"", Height = 2.0""",,AS-1T230
+,"Mouser stock Triad Magnetics power transformer, they don't have 6.3VAC for filament, but can be added with another Toroidal that would serve as a Filament supply as well as V+ for relays if needed in the Future, it's a little overkill but both ref i give would feet in a 1U Case",,,MOUSER
+1,"230VAC VOLTAGE SUPPLY, Suited for 1U","25VA Dia = 71 mm, Height = 32 mm",,553-VPT230-110
+1,"6.3VAC VOLTAGE SUPPLY, Suited for 1U","25VA Dia = 71 mm, Height = 32 mm",,553-VPT12-2080
+,,,,
+,,MAINS+VOLTAGE SELECTOR+PRIMARY CONN. PCB,,
+,"Optional and not needed for EU users, but if used here or elswhere, here is the BOM",,,MOUSER
+1,,VOLTAGE SELECTOR,,502-EPS3SL1
+,,,,
+1,Optional,CX2,0.1uF,667-ECQ-U2A104KL
+3,These can be assembled to create 4 Terminal,From Mains + To Transformer primary,Screw Terminal 35° 5.08mm,651-1733570
+,,or,Screw Terminal Straight 5.08mm,651-1729128
+,,Or,,
+6,,FASTON TERMINAL,,571-63839-1
+6,,FASTON CONNECTOR,,571-737439-2
+6,,FASTON INSULATOR,MUST HAVE IF USING FASTON,571-170823-2
+,,,,
+,,MISC,,
+,,,,
+1,ON/OFF Power switch        ,"Any Power switch, Rocker or Toggle, that is suited for this purpose.",SPDT if cutting Phase only,642-631H2
+,,,DPDT if cutting Phase and Neutral,642-641H2
+1,"Fuse Inlet, Panel Mount",Or included on IEC Socket,,
+1,IEC SOCKET,,,693-6200.2100

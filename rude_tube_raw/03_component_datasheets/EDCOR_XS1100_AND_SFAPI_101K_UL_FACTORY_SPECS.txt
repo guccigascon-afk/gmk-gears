@@ -1,0 +1,32 @@
+=== EDCOR XS1100 (Source: https://edcorusa.com/products/xs1100) ===
+Series: XS Series
+Description: 1/2W 2+2:1+1 unbalanced line level isolation matching transformer
+Turns Ratio: 2+2:1+1 (4:1 ratio wired in Rude Tube: short 2-4, 1-5, 8-9; out 7 & 10)
+Termination: 12 pin TH PCB
+Primary Voltage: 7.5V Max
+Primary DC Resistance (Rp): 104 ohm and 104 ohm
+Secondary Impedance (Zs): >600 ohm
+Secondary DC Resistance (Rs): 120 ohm and 120 ohm
+Frequency Response: 10~50 kHz, <1 dBu
+THD+N: <0.01% @ 1 kHz (A-weighted)
+Insertion Loss: <0.5 dB
+Winding Configuration: Interleave
+Core Material: M6 29 ga. steel lamination, EI-625 (EI 5/8"), stack 0.50 in
+Static Shielding: Tin-plated copper EMI shielding tape
+Dielectric Strength: 500 Vrms
+Weight: 0.5 lb
+Dimensions: 1.88 in (W) x 1.13 in (H) x 1.54 in (D)
+Dimensional Drawing: 15000-EI063-050-P12
+
+Measured DCR on Rude Tube build (GroupDIY 49623 #188 mrkrawn):
+Primary: 119 ohm (1-2), 135 ohm (4-5), 240 ohm (1-4 short)
+Secondary: 78.2 ohm (7-8), 70.6 ohm (9-10), 140 ohm (8-9 short)
+
+=== Signal Transformer SFAPI-101K-UL (Source: DigiKey https://www.digikey.fi/en/products/detail/signal-transformer/SFAPI-101K-UL/17736645) ===
+Description: FIXED IND 100UH 632MA 208 MOHM (Axial Unshielded)
+Inductance: 100 uH +/- 10% (test freq 1 kHz)
+Current Rating: 632 mA
+DCR: 208 mohm Max
+Core Material: Ferrite
+Operating Temp: -40C ~ 125C
+Size: 0.260" Dia x 0.650" L (6.60 mm x 16.50 mm)

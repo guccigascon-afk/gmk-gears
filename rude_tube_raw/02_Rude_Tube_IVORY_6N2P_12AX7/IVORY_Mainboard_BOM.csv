@@ -1,0 +1,57 @@
+THE RUDE TUBE IVORY MOTHERBOARD + RELAY BOARD,,,,,
+CHECK BOX,QUANTITY,PART ,VALUE,SIZE/PACKAGE,MOUSER REF (just to give part example) Cheaper basket when ordering @ Musikding for example 
+X,,,,,
+,,RESISTORS,,,
+,1,R10,1M,1/2W,660-MFS1/2DCT52R1004
+,2,R11 / R14,100K,3W,603-FMP300FTF73-100K
+,2,R12 / R15,1.8K,1/2W,660-CF1/2CT52R182J
+,1,R13,100K,1/2W,660-MFS1/2DCT52R1003
+,2,RLOW / RHIGH,68K,1/4W,660-MF1/4DCT52R6802F
+,,,,,
+,,CAPACITORS LYTICS,,,
+,2,C2M / C9M,4.7uF / 25V,105°C AXIAL or 2 to 5mm LS to be bent,647-TVX1H4R7MAD or 647-UPW1E4R7MDD
+,,,,,
+,,POLY,,5 / 7.5 / 10 / 15 / 20 LS option on board,
+,1,C1M,22nF,FKP WIMA 5LS,505-FKP2.022/100/5
+,2,C3M / C7M,220pF,FKP WIMA 15LS,505-FKP1220/1600/5
+,2,C4M / C8M,100nF,MKP WIMA 15LS,505-M10.1/400/10
+,2,C5M / C6M,22nF,FKP WIMA 15LS,505-FKP4.022/1000/5
+,,,,,
+,,POTS,,need to use 90° bracket to fit Motherboard in 1U,
+,3,INPUT / MID / DRIVE,100K Log,Alpha 24mm Audio,31VJ501-F3
+,2,BASS / TREBLE,250K Log,Alpha 24mm Audio,31VJ503-F3
+,1,OUTPUT,50K Lin,Alpha 24mm Linear,31VA405-F3
+,,,,,
+,,STEPPED POT,,PCB PIN,IMPERIAL SHAFT / METRIC SHAFT
+,3,INPUT / MID / DRIVE,100K Log,Resistor values on according BOM,10WA344 / 10SM159
+,2,BASS / TREBLE,200K Log,Resistor values on according BOM,10WA344 / 10SM159
+,1,OUTPUT,50K Lin,Resistor values on according BOM,10WA344 / 10SM159
+,,,,,
+,,CONNECTORS,,,
+,,PHEONIX CONTACT,,"HEATER conn. under Tube Socket, Screw Terminal only",
+,3,AUDIO IN / AUDIO OUT / B+ ,,2P Screw Terminal 35° 5.08mm,651-1733570
+,,,or,2P Screw Terminal Straight 5.08mm,651-1729128
+,1,"HEATER HEATER conn. under Tube Socket, Screw Terminal or Hardwire only",,3P Screw Terminal 35° 5.08mm,651-1733583
+,,,or,3P Screw Terminal Straight 5.08mm,651-1729131
+,,FASTON,,,
+,3,AUDIO IN / AUDIO OUT / B+,,,
+,,,FASTON TERMINAL,,571-63839-1
+,,,FASTON CONNECTOR,,571-737439-2
+,,,FASTON INSULATOR,MUST HAVE IF USING FASTON,571-170823-2
+,,,,,
+,,MISC,,,MOUSER + Banzaieffect (example) or ebay
+,1,6N2PEV or any 12AX7 (12AX7 not swapable as is),,"12AX7 has different Heater wiring, check Schematic!",
+,1,Novale Tube Socket (9pin),,Banzaieffect,18442
+,7,MOLEX 2.54 prewired cable 3way,,Banzaieffect,26273
+,4,Standoffs (For stacking Motherboard and Lorlins),30mm,Mouser,855-R30-3003002
+,1,Impedance Switch,SPDT,Banzaieffect,16275
+,,,,,
+,,RELAY BOARD ( 2 x JUMPER for IN&OUT relay coil in Parralel position ),,,
+,2,24V,2 Form C,,655-1-1393793-4
+,2,12V,2 Form C,,655-1-1393793-3
+,2,5V,2 Form C,,655-1-1393793-2
+,1,1N4004,D0-41,,512-1N4004
+,4,AUDIO IN / OUT / XLR IN / OUT,,3P Screw Terminal 35° 5.08mm,651-1733583
+,,,or,3P Screw Terminal Straight 5.08mm,651-1729131
+,1,PS,,2P Screw Terminal 35° 5.08mm,651-1733570
+,,,or,2P Screw Terminal Straight 5.08mm,651-1729128
