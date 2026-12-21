@@ -49,6 +49,12 @@ jobs:
         run: python3 -I gearmodkit/kit/tools/gmk.py check --root mp573_gate --release --allow-accept
       - name: rude_tube_proj_src gate (chua --release, chua duoc ky)
         run: python3 -I gearmodkit/kit/tools/gmk.py check --root rude_tube_proj_src
+      - name: Kit gate attacks that need mp573_gate (F10; skipped in kit-only CI)
+        # F10 = edit one dk-emit coefficient + hand-fix evidence stamps -> check --release must FAIL.
+        # Kit repo CI prints "SKIPPED: F10" since mp573_gate moved here; this step fails if it is skipped here too.
+        run: |
+          python3 -I gearmodkit/kit/tests/test_audit_fixes.py gearmodkit/kit/tools/gmk.py | tee "$RUNNER_TEMP/audit_fixes.log"
+          ! grep -q SKIPPED "$RUNNER_TEMP/audit_fixes.log"
 
   vstripx-build:
     name: V-STRIP X (${{ matrix.os }})
@@ -87,7 +93,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ninja-build xvfb libasound2-dev libfreetype6-dev libfontconfig1-dev \
             libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev \
-            libxrender-dev libwebkit2gtk-4.1-dev libcurl4-openssl-dev mesa-common-dev
+            libxrender-dev libwebkit2gtk-4.1-dev libcurl4-openssl-dev mesa-common-dev gdb
 
       - name: Cache JUCE ${{ env.JUCE_VERSION }}
         id: cache-juce
@@ -162,7 +168,8 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           VST3_PATH=$(find build-rel -maxdepth 5 -name "*.vst3" -type d | head -n 1)
-          xvfb-run -a "${RUNNER_TEMP}/pluginval/pluginval" --strictness-level 10 --validate-in-process --validate "$VST3_PATH"
+          # VS1: intermittent SIGSEGV after "Fuzz parameters" (d51b2bb, 7d6f012 attempt 1). Run under gdb so a crash leaves an all-thread backtrace in the log.
+          xvfb-run -a bash tools/run_crashcatch.sh "$RUNNER_TEMP/pluginval_linux.log" "${RUNNER_TEMP}/pluginval/pluginval" --strictness-level 10 --validate-in-process --validate "$VST3_PATH"
 
       - name: Run pluginval s10 (Windows)
         if: matrix.platform == 'windows'

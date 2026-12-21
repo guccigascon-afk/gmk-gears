@@ -4,7 +4,8 @@ import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JUNK = re.compile(r'(^|/)(\.gmk_bak|__pycache__|telemetry\.jsonl)(/|$)|(^|/)build[^/]*/|\.(pyc|o|obj|so|dll|dylib)$')
-GEAR_DIRS = ('mp573_gate', 'vstripx_src', 'rude_tube_proj_src', 'rude_tube_variants', 'rude_tube_raw')
+GEAR_DIRS = ('mp573_gate', 'vstripx_src', 'rude_tube_proj_src', 'rude_tube_variants', 'rude_tube_raw', 'parked')
+PARKED = ('parked/ab528_gate', 'parked/vstripx')  # restored from kit history 21/12; must not be dropped
 
 
 def tracked():
@@ -25,6 +26,9 @@ def main():
     for d in GEAR_DIRS:
         if d not in tops:
             fails.append(f'missing gear dir: {d}')
+    for d in PARKED:
+        if not any(p.startswith(d + '/') for p in files):
+            fails.append(f'missing parked project: {d}')
     # every gear dir named in README / ci.yml must exist
     text = ''
     for f in ('README.md', '.github/workflows/ci.yml'):
