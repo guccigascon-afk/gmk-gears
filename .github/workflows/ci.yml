@@ -36,8 +36,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ngspice g++
           python3 -m pip install --upgrade pip numpy scipy
-      - name: Vendored runtime copies match kit
-        run: python3 -I gearmodkit/kit/tools/gmk.py manifest --check --verify-copies
+      - name: Vendored runtime copies match kit (live gears only)
+        # rude_tube_proj_* carry their own frozen runtime (evidence stamped runtime.h=895b639d); resync = re-run verify-cpp/audit-4b there
+        run: |
+          set -e
+          for f in mp573_gate/dsp/source mp573_gate/dsp/MP573DK/Source vstripx_src/source/mp573; do
+            cmp gearmodkit/kit/templates/gmk_dk_runtime.h "$f/gmk_dk_runtime.h"
+          done
       - name: MP573 release gate
         run: python3 -I gearmodkit/kit/tools/gmk.py check --root mp573_gate --release --allow-accept
       - name: rude_tube_proj_src gate (chua --release, chua duoc ky)
