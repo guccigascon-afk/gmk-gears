@@ -49,6 +49,12 @@ jobs:
         run: python3 -I gearmodkit/kit/tools/gmk.py check --root mp573_gate --release --allow-accept
       - name: rude_tube_proj_src gate (chua --release, chua duoc ky)
         run: python3 -I gearmodkit/kit/tools/gmk.py check --root rude_tube_proj_src
+      - name: Kit gate attacks that need mp573_gate (F10; skipped in kit-only CI)
+        # F10 = edit one dk-emit coefficient + hand-fix evidence stamps -> check --release must FAIL.
+        # Kit repo CI prints "SKIPPED: F10" since mp573_gate moved here; this step fails if it is skipped here too.
+        run: |
+          python3 -I gearmodkit/kit/tests/test_audit_fixes.py gearmodkit/kit/tools/gmk.py | tee "$RUNNER_TEMP/audit_fixes.log"
+          ! grep -q SKIPPED "$RUNNER_TEMP/audit_fixes.log"
 
   vstripx-build:
     name: V-STRIP X (${{ matrix.os }})
