@@ -1,5 +1,5 @@
 # netlist netlist/MP573_R2.net sha256 42b27d1c
-# dsp sha256 dsp/source/gmk_dk_runtime.h=09360e7f dsp/source/mp573_dk.h=dc8fd130 dsp/source/mp573_trim.h=33a50951 spice/models.lib=bcbf996b
+# dsp sha256 dsp/source/gmk_dk_runtime.h=20641ceb dsp/source/mp573_dk.h=dc8fd130 dsp/source/mp573_trim.h=33a50951 spice/models.lib=bcbf996b
 # cmd: g++ -O3 -std=c++17 -Idsp/source dsp/bench/cpu_bench.cpp -o /tmp/mp573_cpu_bench && /tmp/mp573_cpu_bench
-# note: 21/12 V3 rerun, runtime 09360e7f. Cung dinh nghia nhu ban G2 (loi DK MIC10 fit, 1 kenh, sine 1 kHz 0 dBu, noi bo 96k, min 5 lan, khong gom oversampler JUCE). 3 lan chay: 6.62/6.66/6.59 %; VM dung chung, nhieu cao.
-rate 48000: 6.67% @ 48k
+# note: 21/12 rerun runtime 20641ceb. Same definition as G2 (DK core MIC10 fit, 1 channel, 1 kHz 0 dBu, internal 96k, min of 5, no JUCE oversampler). Shared VM, noisy: 4 runs 7.95/7.31/6.66/7.80 %; the 09360e7f run gave 6.59-6.66 %, code path for MP573 unchanged (no tube, IL compiled out by GMK_DEV_MASK).
+rate 48000: 7.95% @ 48k
