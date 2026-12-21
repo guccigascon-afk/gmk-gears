@@ -1,0 +1,17 @@
+# HANDOFF gmk-gears (21/12): Thang dừng dự án, bàn giao cho LLM khác
+
+Bàn giao đầy đủ (đích, luật, bẫy, bảng ĐẠT/CHƯA ĐẠT kèm lệnh) nằm ở repo kit: `guccigascon-afk/VSTRIPX_FINAL_ALL`, nhánh `feat/v1-kit-and-vstripx`, file `gearmodkit/docs/HANDOFF.md` §0. Kế hoạch duy nhất: `gearmodkit/STATE.md` §0c/§0e. File này chỉ ghi trạng thái các gear trong repo này.
+
+Chạy lại: clone kit, đặt `gearmodkit/` cạnh các thư mục này (như CI), `G="python3 -I gearmodkit/kit/tools/gmk.py"`. Đo 21/12 trên main 02f8e69 + kit 5d2c999:
+
+| Thư mục | Trạng thái | Lệnh |
+|---|---|---|
+| `mp573_gate/` | `check --release` rc=2 ACCEPT_PENDING (2 ACCEPT S002-S004 chờ người ký); CI dùng `--allow-accept` nên xanh. CPU không phẳng (11,9x) | `$G check --root mp573_gate --release` |
+| `vstripx_src/` | CI build + CTest + pluginval s10 Linux/Windows xanh ở run 50855980154. VS1 (segfault sau "Fuzz parameters", lúc huỷ plugin) chưa rõ gốc, xảy ra ngắt quãng (run 50792046766 lần 1); pluginval Linux chạy dưới gdb (`tools/run_crashcatch.sh`) để lần sau có backtrace | xem `.github/workflows/ci.yml` |
+| `rude_tube_proj_src/` | `check` rc=0 (1 ACCEPT chưa ký); `--release` rc=1, 13 FAIL (null OD −33,5/−39,6 dB, dc, oracle abort ở −20 dBu, kOs, thiếu log pluginval). Runtime cũ 895b639d, chưa có sửa ydc (lỗi D2); gói chưa sinh lại sau V3 | `$G check --root rude_tube_proj_src --release` |
+| `rude_tube_variants/` | 5 bản cũ để tham khảo, đều FAIL `check` (xem `RUDE_TUBE_IMPORT.md`) | |
+| `rude_tube_raw/` | Dữ liệu thô byte-exact (sơ đồ, BOM, datasheet) | |
+| `parked/ab528_gate/` | `check` rc=0 (không release); chưa phát hành (anchor 3/16, 4 PROXY); hoãn | `$G check --root parked/ab528_gate` |
+| `parked/vstripx/` | Thư mục làm việc V-STRIP X r2–r5 cũ, không phải Project gmk | |
+
+Layout: `python3 -I tools/check_layout.py` (PASS 1413 file). Luật: thay đổi qua PR vào `main`, không force, không rewrite history; ACCEPT chỉ người ký.
