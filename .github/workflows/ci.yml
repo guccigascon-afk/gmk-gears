@@ -193,7 +193,6 @@ jobs:
           ctest --test-dir build-asan -R "native_check|callback_check|sc_check" --output-on-failure
 
   ts500-windows:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     name: TS500 VST3 (Windows artifact)
     runs-on: windows-2022
     steps:
