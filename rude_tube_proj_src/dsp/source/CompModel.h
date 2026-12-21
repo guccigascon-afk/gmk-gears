@@ -4,7 +4,7 @@
 // re-run `gmk.py dk bridge`. Circuit units: 1.0 float = 13.79 V at --in and 13.79 V at --out (--vfs-in / --vfs-out).
 // Controls: the circuit's pots are the gear controls (setPot, positions of the emitted config by default).
 // ModelTargets (threshold/ratio/attack/release/knee) are NOT used by a circuit model.
-// Oversampling: the runtime calls processFrame at 2x; this adapter solves the circuit at 2x a 44.1/48 kHz host (--os), and halves the
+// Oversampling: the runtime calls processFrame at 2x; this adapter solves the circuit at 4x a 44.1/48 kHz host (--os), and halves the
 // factor per octave of host rate (88.2/96 kHz: half, 176.4/192 kHz: a quarter, never below 1x host): same solve rate, same alias, same CPU. Latency is constant.
 // 1x host (0.16.25): the second frame of each pair is the host sample itself (centre tap of the runtime's half-band), so only that one is solved.
 // Metering: grDb() = small-signal gain at 1 kHz (linearised at the operating point of the last prepare/reset) minus the
@@ -32,7 +32,7 @@ struct CompModel {
     CompModel(const CompModel&) = delete;                      // the right channel's Model points into the left one (tblShare): a copy would dangle
     CompModel& operator=(const CompModel&) = delete;
     static constexpr double kVfsIn = 13.79, kVfsOut = 13.79;   // volts at 1.0 full scale
-    static constexpr int kOs = 2, kOsMax = 4;
+    static constexpr int kOs = 4, kOsMax = 4;
     static constexpr int kSub = kOs / 2, kSubMax = kOsMax / 2; // circuit solves per processFrame at 44.1/48 kHz
     static int subAtFor(double osRate, int targetOs) noexcept { int s = std::max(targetOs / 2, 1); for (double r = 1.1 * 96000.0; s > 1 && osRate > r; r *= 2.0) s /= 2; return s; }
     static bool onceAtFor(double osRate, int targetOs) noexcept { return osRate > 1.1 * 48000.0 * targetOs; }
@@ -41,7 +41,7 @@ struct CompModel {
     static bool onceAt(double osRate) noexcept { return onceAtFor(osRate, kOs); }
     int osMode_ = kOs, sub = kSub, phase = 0;
     bool once = false;
-    // halfband pair delay 13 lower-rate samples + 2 pad samples per chain: even integer at 2x; fixed at kSubMax for glitchless 2x/4x switching
+    // halfband pair delay 13 lower-rate samples + 2 pad samples per chain: even integer at 2x; fixed at kSubMax for glitchless OS switching
     static constexpr int kLatencyOs = latencyOf(kSubMax);
     static constexpr double kGrRefHz = 1000.0;
     double lastOsRate_ = 0.0, rate = 96000.0, inEnv = 0.0, outEnv = 0.0, envCoeff = 0.0, lastGrDb = 0.0, restGainDb = 0.0;
