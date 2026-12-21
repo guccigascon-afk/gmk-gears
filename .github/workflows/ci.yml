@@ -36,6 +36,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ngspice g++
           python3 -m pip install --upgrade pip numpy scipy
+      - name: Repo layout
+        run: python3 -I tools/check_layout.py
       - name: Vendored runtime copies match kit (live gears only)
         # rude_tube_proj_* carry their own frozen runtime (evidence stamped runtime.h=895b639d); resync = re-run verify-cpp/audit-4b there
         run: |

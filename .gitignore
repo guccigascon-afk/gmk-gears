@@ -5,3 +5,4 @@ __pycache__/
 **/evidence/telemetry.jsonl
 _kit/
 gearmodkit/
+.gmk_bak/
