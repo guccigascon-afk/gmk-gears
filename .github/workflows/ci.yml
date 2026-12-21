@@ -42,6 +42,8 @@ jobs:
         run: python3 -I gearmodkit/kit/tools/gmk.py manifest --check --verify-copies --root . --exclude parked,rude_tube_variants --min-copies 4
       - name: MP573 release gate
         run: python3 -I gearmodkit/kit/tools/gmk.py check --root mp573_gate --release --allow-accept
+      - name: TS500 release gate
+        run: python3 -I gearmodkit/kit/tools/gmk.py check --root VDLTS500_0_1_6 --release
       - name: rude_tube_proj_src gate (chua --release, chua duoc ky)
         run: python3 -I gearmodkit/kit/tools/gmk.py check --root rude_tube_proj_src
       - name: Kit gate attacks that need mp573_gate (F10; skipped in kit-only CI)
@@ -144,7 +146,7 @@ jobs:
           cmp mp573_gate/dsp/source/mp573_dk.h vstripx_src/source/mp573/mp573_dk.h
           cmp mp573_gate/dsp/source/mp573_trim.h mp573_gate/dsp/MP573DK/Source/mp573_trim.h
           cmp mp573_gate/dsp/source/mp573_trim.h vstripx_src/source/mp573/mp573_trim.h
-          python3 -I vstripx_src/tests/same_files.py gearmodkit/VDLTS500_0_1_6 mp573_gate/dsp/MP573DK
+          python3 -I vstripx_src/tests/same_files.py VDLTS500_0_1_6 mp573_gate/dsp/MP573DK
 
       - name: Run bench
         shell: bash
@@ -189,3 +191,43 @@ jobs:
             -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
           cmake --build build-asan --target native_check callback_check sc_check --parallel
           ctest --test-dir build-asan -R "native_check|callback_check|sc_check" --output-on-failure
+
+  ts500-windows:
+    name: TS500 VST3 (Windows artifact)
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache JUCE ${{ env.JUCE_VERSION }}
+        id: cache-juce
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/JUCE
+          key: juce-${{ env.JUCE_VERSION }}
+      - name: Fetch JUCE ${{ env.JUCE_VERSION }}
+        if: steps.cache-juce.outputs.cache-hit != 'true'
+        shell: bash
+        run: git clone --depth 1 --branch ${{ env.JUCE_VERSION }} https://github.com/juce-framework/JUCE.git "${RUNNER_TEMP}/JUCE"
+      - name: Fetch pluginval ${{ env.PLUGINVAL_VERSION }}
+        shell: bash
+        run: |
+          curl -fSL "https://github.com/Tracktion/pluginval/releases/download/${PLUGINVAL_VERSION}/pluginval_Windows.zip" -o "${RUNNER_TEMP}/pv.zip"
+          python -m zipfile -e "${RUNNER_TEMP}/pv.zip" "${RUNNER_TEMP}/pv"
+      - name: Configure & Build TS500 Release VST3
+        shell: bash
+        run: |
+          cmake -S VDLTS500_0_1_6 -B build-ts500 -DVDL_JUCE_DIR="${RUNNER_TEMP}/JUCE"
+          cmake --build build-ts500 --config Release --parallel
+      - name: Run TS500 CTest
+        shell: bash
+        run: ctest --test-dir build-ts500 -C Release --output-on-failure
+      - name: Run pluginval s10 on TS500
+        shell: bash
+        run: |
+          VST3_PATH=$(find build-ts500 -maxdepth 6 -name "*.vst3" -type d | head -n 1); echo "$VST3_PATH"
+          "${RUNNER_TEMP}/pv/pluginval.exe" --strictness-level 10 --validate-in-process --validate "$(cygpath -w "$VST3_PATH")"
+      - name: Upload Windows TS500 VST3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VDLTS500-Windows-VST3
+          path: build-ts500/VDLTS500_artefacts/Release/VST3
+          if-no-files-found: error

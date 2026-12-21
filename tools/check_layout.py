@@ -4,7 +4,7 @@ import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JUNK = re.compile(r'(^|/)(\.gmk_bak|__pycache__|telemetry\.jsonl)(/|$)|(^|/)build[^/]*/|\.(pyc|o|obj|so|dll|dylib)$')
-GEAR_DIRS = ('mp573_gate', 'vstripx_src', 'rude_tube_proj_src', 'rude_tube_variants', 'rude_tube_raw', 'parked')
+GEAR_DIRS = ('mp573_gate', 'vstripx_src', 'VDLTS500_0_1_6', 'rude_tube_proj_src', 'rude_tube_variants', 'rude_tube_raw', 'parked')
 PARKED = ('parked/ab528_gate', 'parked/vstripx')  # restored from kit history 21/12; must not be dropped
 
 
@@ -33,12 +33,12 @@ def main():
     text = ''
     for f in ('README.md', '.github/workflows/ci.yml'):
         text += open(os.path.join(ROOT, f), encoding='utf-8').read()
-    for m in set(re.findall(r'\b(mp573_gate|vstripx_src|rude_tube_[a-z0-9_]+)(?=[/\s`)|,])', text)):
+    for m in set(re.findall(r'\b(mp573_gate|vstripx_src|VDLTS500_0_1_6|rude_tube_[a-z0-9_]+)(?=[/\s`)|,])', text)):
         if m.startswith('rude_tube_') and not os.path.isdir(os.path.join(ROOT, m)) \
                 and not os.path.isdir(os.path.join(ROOT, 'rude_tube_variants', m)) and '{' not in m and not m.endswith('_'):
             if not m.startswith(('rude_tube_45502', 'rude_tube_proj_')):
                 fails.append(f'referenced but absent: {m}')
-        elif m in ('mp573_gate', 'vstripx_src') and not os.path.isdir(os.path.join(ROOT, m)):
+        elif m in ('mp573_gate', 'vstripx_src', 'VDLTS500_0_1_6') and not os.path.isdir(os.path.join(ROOT, m)):
             fails.append(f'referenced but absent: {m}')
     for f in fails:
         print('FAIL', f)
