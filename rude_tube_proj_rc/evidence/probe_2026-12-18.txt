@@ -1,0 +1,23 @@
+# probe 2026-12-18 | Linux 6.18.65 | python 3.12.16
+root: /home/antigravity/rude_tube_proj
+## session tools (as reported by the agent): (none reported)
+## command probes
+python3: /opt/pyenv/versions/3.12.16/bin/python3 | rc=0 | Python 3.12.16
+python: /opt/pyenv/versions/3.12.16/bin/python | rc=0 | Python 3.12.16
+ngspice: /usr/bin/ngspice | rc=0 | ****** / ** ngspice-42 : Circuit level simulation program
+g++: /usr/bin/g++ | rc=0 | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 / Copyright (C) 2023 Free Software Foundation, Inc.
+clang++: /usr/bin/clang++ | rc=0 | Ubuntu clang version 18.1.3 (1ubuntu1) / Target: x86_64-pc-linux-gnu
+cmake: /usr/bin/cmake | rc=0 | cmake version 3.28.3 / 
+ninja: /usr/bin/ninja | rc=0 | 1.11.1
+pluginval: /home/antigravity/.local/bin/pluginval | rc=0 | pluginval - 1.0.4
+git: /usr/bin/git | rc=0 | git version 2.56.1
+numpy (/opt/pyenv/versions/3.12.16/bin/python3 -I): OK
+scipy (/opt/pyenv/versions/3.12.16/bin/python3 -I): OK
+JUCE env: not set (JUCE_DIR/JUCE_PATH)
+JUCE: /home/antigravity/JUCE
+## tree grep: pluginval / .vst3 (names, then text)
+name: (no file name matches)
+text: CASE_STUDY.md (3 lines)
+text: dsp/start_here.md (1 lines)
+text: dsp/README.md (1 lines)
+text: dsp/run.py (1 lines)

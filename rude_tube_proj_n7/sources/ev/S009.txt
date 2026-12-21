@@ -1,0 +1,6 @@
+# source: https://patents.google.com/patent/GB895782A/en
+# class: patent  fetched: 2026-12-21  plan: -
+# capture: tool=kit-fetch status=BLOCKED attempts=direct:503:0B browser-ua:503:0B wayback:0:0B body_sha=db329b0493b520938f12add4efe94e1cf2fde7bb3c557f775132087cb0ce47ff
+# ---
+URL https://patents.google.com/patent/GB895782A/en
+all attempts failed: direct:503:0B browser-ua:503:0B wayback:0:0B

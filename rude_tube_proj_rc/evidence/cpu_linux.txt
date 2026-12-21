@@ -1,0 +1,13 @@
+  stereo product, 1 kHz at 0.05 FS: 25.62% @ 48k
+  stereo product, 1 kHz at 0.50 FS: 22.98% @ 48k
+  stereo product, 1 kHz at 2.00 FS (clip): 26.84% @ 48k
+  stereo product, 15 kHz at 0.50 FS: 33.37% @ 48k
+  stereo product, 1 kHz at 0.05 FS: 25.41% @ 96k
+  stereo product, 1 kHz at 0.50 FS: 23.01% @ 96k
+  stereo product, 1 kHz at 2.00 FS (clip): 27.73% @ 96k
+  stereo product, 15 kHz at 0.50 FS: 33.38% @ 96k
+  stereo product, 1 kHz at 0.05 FS: 39.58% @ 192k
+  stereo product, 1 kHz at 0.50 FS: 44.22% @ 192k
+  stereo product, 1 kHz at 2.00 FS (clip): 47.53% @ 192k
+  stereo product, 15 kHz at 0.50 FS: 60.02% @ 192k
+  (saved evidence/cpu_product.txt)

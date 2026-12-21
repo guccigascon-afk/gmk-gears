@@ -1,0 +1,40 @@
+=== base
+fs=48000 cfg=TR (ch0 only counters; ns = stereo host sample)
+silence     ns/spl=  1895.4 cpu%=  9.10 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+-40dBFS     ns/spl=  2190.8 cpu%= 10.52 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.18 max=2 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+-20dBFS     ns/spl=  2594.8 cpu%= 12.45 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.88 max=2 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+-10dBFS     ns/spl=  4649.8 cpu%= 22.32 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.01 max=3 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.78 max=6 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+0dBFS       ns/spl=  5049.3 cpu%= 24.24 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.36 max=3 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.81 max=16 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+clip+6dBFS  ns/spl=  4575.7 cpu%= 21.96 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.40 max=4 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.40 max=16 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+15k@-6dBFS  ns/spl=  8408.2 cpu%= 40.36 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=3.24 max=5 clip=19200 | S3[nwt] nwt/call=1.00 it/call=7.36 max=16 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+slowest/fastest = 4.436
+=== v1_6
+fs=48000 cfg=TR (ch0 only counters; ns = stereo host sample)
+silence     ns/spl=  2798.1 cpu%= 13.43 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-40dBFS     ns/spl=  3070.2 cpu%= 14.74 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.18 max=2 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-20dBFS     ns/spl=  3730.6 cpu%= 17.91 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.88 max=2 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-10dBFS     ns/spl=  5150.3 cpu%= 24.72 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=2.78 max=6 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.90 max=4 clip=0 |
+0dBFS       ns/spl=  6683.7 cpu%= 32.08 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.36 max=3 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.81 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.48 max=7 clip=0 |
+clip+6dBFS  ns/spl=  6441.4 cpu%= 30.92 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.40 max=4 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.40 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.36 max=10 clip=0 |
+15k@-6dBFS  ns/spl= 14265.8 cpu%= 68.48 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=3.24 max=5 clip=19200 | S3[nwt] nwt/call=1.00 it/call=7.36 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=5.36 max=14 clip=0 |
+slowest/fastest = 5.098
+=== v2_4
+fs=48000 cfg=TR (ch0 only counters; ns = stereo host sample)
+silence     ns/spl=  2854.3 cpu%= 13.70 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-40dBFS     ns/spl=  3150.8 cpu%= 15.12 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.18 max=2 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-20dBFS     ns/spl=  3764.0 cpu%= 18.07 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.88 max=2 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-10dBFS     ns/spl=  5320.7 cpu%= 25.54 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=2.78 max=6 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.90 max=4 clip=0 |
+0dBFS       ns/spl=  7059.9 cpu%= 33.89 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.36 max=3 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.81 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.48 max=7 clip=0 |
+clip+6dBFS  ns/spl=  6754.2 cpu%= 32.42 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.40 max=4 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.40 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.36 max=10 clip=0 |
+15k@-6dBFS  ns/spl= 11483.5 cpu%= 55.12 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=7.36 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=5.36 max=14 clip=0 |
+slowest/fastest = 4.023
+=== v4
+fs=48000 cfg=TR (ch0 only counters; ns = stereo host sample)
+silence     ns/spl=  2829.4 cpu%= 13.58 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-40dBFS     ns/spl=  3099.0 cpu%= 14.88 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.18 max=2 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-20dBFS     ns/spl=  3680.8 cpu%= 17.67 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.88 max=2 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-10dBFS     ns/spl=  5131.0 cpu%= 24.63 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=2.78 max=6 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.90 max=4 clip=0 |
+0dBFS       ns/spl=  4997.6 cpu%= 23.99 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=2.81 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.48 max=7 clip=0 |
+clip+6dBFS  ns/spl=  6424.3 cpu%= 30.84 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.40 max=4 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.40 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.36 max=10 clip=0 |
+15k@-6dBFS  ns/spl= 11656.8 cpu%= 55.95 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=7.36 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=5.36 max=14 clip=0 |
+slowest/fastest = 4.120

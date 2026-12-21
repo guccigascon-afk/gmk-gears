@@ -1,0 +1,10 @@
+# NAME	expr (biểu thức ref, hoặc - = không thuộc netlist)	nguồn	trạng thái (hãng / số đo / PROXY / PLACEHOLDER / UNVERIFIED)	value (chỉ fixture, số; gmk.py spice đọc)
+HT	-	EMI_REDD47_Manual.pdf p.7 (290V H.T. from regulator)	hãng	290
+T1_LM	-	A92B / Sowter 9970 200:10k primary Lm (not published in EMI manual)	PROXY	12
+T1_DCR_P	-	A92B / Sowter 9970 200 ohm primary DCR estimate	PROXY	25
+T1_DCR_S	-	A92B / Sowter 9970 10k secondary DCR estimate	PROXY	600
+T1_K	-	A92B / Sowter 9970 coupling factor	PROXY	0.9995
+T2_LM	-	A83B / Sowter 9980 10k:200 primary Lm (not published in EMI manual)	PROXY	40
+T2_DCR_P	-	A83B / Sowter 9980 10k primary DCR estimate	PROXY	500
+T2_DCR_S	-	A83B / Sowter 9980 200 ohm secondary DCR estimate	PROXY	15
+T2_K	-	A83B / Sowter 9980 coupling factor	PROXY	0.9995

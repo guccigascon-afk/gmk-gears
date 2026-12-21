@@ -1,0 +1,7 @@
+=== Rude Tube R5 (kVfsIn=13.79, kVfsOut=13.79, -18 dBFS = +4 dBu) @ 48 kHz Stereo ===
+cfg=0 (TR    ): gain@12h= -6.18 dB | static=9.97% | 5Hz_P_DRIVE_sweep=10.77% | max_blk=13.51%
+cfg=1 (P1    ): gain@12h= +1.24 dB | static=10.23% | 5Hz_P_DRIVE_sweep=11.28% | max_blk=14.17%
+cfg=2 (PK1   ): gain@12h= -3.47 dB | static=10.48% | 5Hz_P_DRIVE_sweep=11.79% | max_blk=14.04%
+cfg=6 (TR_OD ): gain@12h= +4.49 dB | static=10.35% | 5Hz_P_DRIVE_sweep=12.08% | max_blk=15.32%
+cfg=7 (P1_OD ): gain@12h= +9.68 dB | static=11.24% | 5Hz_P_DRIVE_sweep=11.71% | max_blk=17.03%
+cfg=8 (TR_LPF): gain@12h=-36.22 dB | static=7.54% | 5Hz_P_DRIVE_sweep=8.49% | max_blk=26.41%

@@ -1,0 +1,10 @@
+# NAME	expr (biểu thức ref, hoặc - = không thuộc netlist)	nguồn	trạng thái (hãng / số đo / PROXY / PLACEHOLDER / UNVERIFIED)	value (chỉ fixture, số; gmk.py spice đọc)
+HT	-	GroupDIY #45502 post #176 / bernbrue b9fbd1c9 (290V H.T. before R7)	hãng	290
+T1_LM	-	Sowter 3528 1:1.5 input transformer primary Lm estimate (no datasheet Lm/DCR in thread)	PROXY	40
+T1_DCR_P	-	Sowter 3528 primary DCR estimate	PROXY	200
+T1_DCR_S	-	Sowter 3528 secondary DCR estimate	PROXY	450
+T1_K	-	Sowter 3528 coupling factor estimate	PROXY	0.9995
+T2_LM	-	Edcor XS1100 4:1 output transformer primary Lm estimate (post #78 rewired 4:1)	PROXY	40
+T2_DCR_P	-	Edcor XS1100 official datasheet (104+104 ohm series primary, edcorusa.com/products/xs1100)	hãng	208
+T2_DCR_S	-	Edcor XS1100 official datasheet (120||120 ohm parallel secondary, edcorusa.com/products/xs1100)	hãng	60
+T2_K	-	Edcor XS1100 coupling factor estimate	PROXY	0.9995

@@ -1,0 +1,39 @@
+ref,value,notes
+RTERM,100k,EMI_REDD47_Manual.pdf p.7 (R term.)
+R1,32k,EMI_REDD47_Manual.pdf p.7
+R2,100k,EMI_REDD47_Manual.pdf p.7
+R3,392k,EMI_REDD47_Manual.pdf p.7
+R4,1k,EMI_REDD47_Manual.pdf p.7
+R5,150,EMI_REDD47_Manual.pdf p.7
+R6,162,EMI_REDD47_Manual.pdf p.7
+R7,51k1,EMI_REDD47_Manual.pdf p.7
+R8,332k,EMI_REDD47_Manual.pdf p.7
+R9,1M6,EMI_REDD47_Manual.pdf p.7
+R10,1M,EMI_REDD47_Manual.pdf p.7
+R11,8k25,EMI_REDD47_Manual.pdf p.7 (5W)
+R12,200,EMI_REDD47_Manual.pdf p.7
+R13,47k5,EMI_REDD47_Manual.pdf p.7
+R14,10k,EMI_REDD47_Manual.pdf p.7
+R15A,6k81,EMI_REDD47_Manual.pdf p.7
+R15B,121k,EMI_REDD47_Manual.pdf p.7
+R25,1k,EMI_REDD47_Manual.pdf p.7
+R26,1k,EMI_REDD47_Manual.pdf p.7
+VR1,500,EMI_REDD47_Manual.pdf p.7
+C1A,10u,EMI_REDD47_Manual.pdf p.7 (450V)
+C1B,100n,EMI_REDD47_Manual.pdf p.7 (.1/450V)
+C2,100u,EMI_REDD47_Manual.pdf p.7 (6V)
+C3,470n,EMI_REDD47_Manual.pdf p.7 (.47/500V)
+C4,22n,EMI_REDD47_Manual.pdf p.7 (.022/500V)
+C5,1u,EMI_REDD47_Manual.pdf p.7 (350V)
+C6,100u,EMI_REDD47_Manual.pdf p.7 (6V)
+C7,100p,EMI_REDD47_Manual.pdf p.7
+C8,220p,EMI_REDD47_Manual.pdf p.7
+C9A,10u,EMI_REDD47_Manual.pdf p.7 (450V)
+C9B,100n,EMI_REDD47_Manual.pdf p.7 (.1/450V)
+C13,20p,EMI_REDD47_Manual.pdf p.7
+T1,1:7,A92B / Sowter 9970 (200:10k)
+T2,7:1,A83B / Sowter 9980 (10k:200)
+V1,EF86,EF806S / EF86 pentode
+V2A,E88CC,E88CC dual triode half A
+V2B,E88CC,E88CC dual triode half B
+S1,SPDT,34/40/46 dB gain switch (shorting; LO=34dB HI=40dB MID=46dB)

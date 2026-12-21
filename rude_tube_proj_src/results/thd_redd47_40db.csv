@@ -1,0 +1,8 @@
+# gmk 0.16.31 spice thd | netlist netlist/REDD47_R1.net sha256 3c87621d | set S1=HI,VR1=0.5 | models spice/models.lib 1acacaa4 | map sync_map.tsv | load OUT_HOT,OUT_COLD=200 | rs 0
+# f 1000 Hz | in IN_HOT,IN_COLD out OUT_HOT,OUT_COLD | 30 periods, last 10 analysed | OPEN: - | models not VERIFIED (source and fit range in the .lib): EF86 UNVERIFIED
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-40,-1.071,38.929,-57.12,-90.58,-84.77,-86.77,-88.34,-89.70
+-30,8.919,38.919,-46.88,-66.77,-80.71,-84.24,-86.61,-87.91
+-20,18.667,38.667,-30.36,-34.83,-40.11,-43.34,-47.40,-51.37
+-15,21.611,36.611,-22.20,-17.22,-59.95,-57.21,-36.40,-37.36
+-10,22.071,32.071,-52.77,-11.49,-44.57,-20.05,-42.09,-30.92

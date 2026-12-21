@@ -1,0 +1,47 @@
+=== RUDE TUBE R5 DAW REAL-TIME STRESS BENCHMARK ===
+Configs (9): TR P1 PK1 PK2 PK3 PK4 TR_OD P1_OD TR_LPF
+
+--- SR = 44100 Hz (latency=69) ---
+  TR    : CPU= 7.99%  peak=0.042  bad=0
+  P1    : CPU= 8.92%  peak=0.101  bad=0
+  PK1   : CPU= 8.49%  peak=0.078  bad=0
+  PK2   : CPU= 8.43%  peak=0.079  bad=0
+  PK3   : CPU= 8.39%  peak=0.088  bad=0
+  PK4   : CPU= 8.28%  peak=0.048  bad=0
+  TR_OD : CPU= 8.87%  peak=0.145  bad=0
+  P1_OD : CPU= 9.51%  peak=0.373  bad=0
+  TR_LPF: CPU= 6.16%  peak=0.002  bad=0
+--- SR = 48000 Hz (latency=69) ---
+  TR    : CPU= 8.32%  peak=0.042  bad=0
+  P1    : CPU= 9.36%  peak=0.101  bad=0
+  PK1   : CPU= 9.09%  peak=0.078  bad=0
+  PK2   : CPU= 9.08%  peak=0.079  bad=0
+  PK3   : CPU= 9.05%  peak=0.088  bad=0
+  PK4   : CPU= 8.69%  peak=0.048  bad=0
+  TR_OD : CPU= 9.51%  peak=0.145  bad=0
+  P1_OD : CPU=10.29%  peak=0.373  bad=0
+  TR_LPF: CPU= 7.00%  peak=0.002  bad=0
+--- SR = 96000 Hz (latency=69) ---
+  TR    : CPU= 8.84%  peak=0.042  bad=0
+  P1    : CPU= 9.73%  peak=0.102  bad=0
+  PK1   : CPU= 9.63%  peak=0.078  bad=0
+  PK2   : CPU= 9.39%  peak=0.080  bad=0
+  PK3   : CPU= 9.32%  peak=0.088  bad=0
+  PK4   : CPU= 9.09%  peak=0.048  bad=0
+  TR_OD : CPU= 9.64%  peak=0.145  bad=0
+  P1_OD : CPU=10.22%  peak=0.374  bad=0
+  TR_LPF: CPU= 7.51%  peak=0.002  bad=0
+--- SR = 192000 Hz (latency=69) ---
+  TR    : CPU=17.18%  peak=0.042  bad=0
+  P1    : CPU=19.62%  peak=0.102  bad=0
+  PK1   : CPU=18.29%  peak=0.078  bad=0
+  PK2   : CPU=18.06%  peak=0.080  bad=0
+  PK3   : CPU=19.45%  peak=0.088  bad=0
+  PK4   : CPU=18.99%  peak=0.048  bad=0
+  TR_OD : CPU=20.06%  peak=0.145  bad=0
+  P1_OD : CPU=21.04%  peak=0.374  bad=0
+  TR_LPF: CPU=14.61%  peak=0.002  bad=0
+
+Pot-sweep + config-switch @ 48kHz: peak=2.142 bad=0
+
+SUMMARY: worstCpu=21.04% totalBad=0 => PASS

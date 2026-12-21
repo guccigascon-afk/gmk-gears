@@ -1,0 +1,60 @@
+$ grep -rniE 'EF86|E88CC|9970|9980|V2|NFB|LPF|BLOCKED|DIYRE|BOM|A83B|A92B' docs sources DECISIONS.md sync_map.tsv tests
+sources/REDD47_BOM.csv:34:T1,1:7,A92B / Sowter 9970 (200:10k)
+sources/REDD47_BOM.csv:35:T2,7:1,A83B / Sowter 9980 (10k:200)
+sources/REDD47_BOM.csv:36:V1,EF86,EF806S / EF86 pentode
+sources/REDD47_BOM.csv:37:V2A,E88CC,E88CC dual triode half A
+sources/REDD47_BOM.csv:38:V2B,E88CC,E88CC dual triode half B
+sources/curves/E88CC_plate.csv:1:# E88CC (6922) plate & transfer characteristics read from JJ Electronic datasheet p.2 (ds_jj_e88cc)
+sources/manifest.tsv:4:gar_redd47_bom	file	sources/raw/Red47_BOM_DOC_v1.2.pdf	2026-12-18	70daf6ce7d471e50d8ae401d5e77b1f39115c9e7afb462f7e60859c1889e3c13	2-5	General Audio Research RED47 Tube Mic Preamp BOM+DOC v1.2
+sources/manifest.tsv:5:ds_philips_ef86	file	sources/raw/EF86_Philips.pdf	2026-12-18	03c5b65212e2d8c5104ce53de870f0b9ee1296eecbc74d5897c5f4ef777d00af	1-5	Philips EF86 AF Pentode datasheet
+sources/manifest.tsv:6:ds_philips_e88cc	file	sources/raw/E88CC_Philips.pdf	2026-12-18	8a3667a296df6e3a03443dd20bedf8458cee1418cd949e89993d5251a152fccb	1-36	Philips E88CC Double Triode datasheet
+sources/manifest.tsv:8:diyre_rude_tube	url	https://wiki.diyrecordingequipment.com/projects/rude-tube-distortion-effect/	2026-12-18	-	1	DIYRE Wiki Rude Tube Distortion Effect (REDD 47 based, Drive/Bias, Triode/Pentode/Peak, 
+sources/manifest.tsv:9:ds_jj_e88cc	file	sources/raw/E88CC_JJ.pdf	2026-12-18	618f8260112c68509c90cf8a3869c3dfee1a6141815a148b2499647f2cf3de80	2	JJ Electronic E88CC/6922 datasheet (typical characteristics p.1, plate/transfer 
+sources/search_log.tsv:3:S001	designer-forum	http://www.groupdiy.com/index.php?topic=45502.0	BLOCKED	2026-12-18	sources/ev/S001.txt	c6a04a3fb15b4cbe518b4ecb8043dd8ee1ef8abac0e92c45580e53c431dfaf0b	-	tool=kit-fetch  plan=P08B8
+sources/search_plan.tsv:2:P2B22	repo	grep	EF86|E88CC|9970|9980|V2|NFB|LPF|BLOCKED|DIYRE|BOM|A83B|A92B	-	all gaps	EF86,E88CC,9970,9980,V2,NFB,LPF,BLOCKED,DIYRE,BOM,A83B,A92B,XFMR,WARN	-	TODO
+sources/search_plan.tsv:3:P1572	project	project	EMI REDD.47 EF86 E88CC 9970 9980 V2 NFB LPF BLOCKED	Claude Project knowledge (project_search)	all gaps	EF86,E88CC,9970,9980,V2,NFB,LPF,BLOCKED,DIYRE,BOM,A83B,A92B,XFMR,WARN	-	TOD
+sources/search_plan.tsv:4:PC0B3	web	open	https://wiki.diyrecordingequipment.com/projects/rude-tube-distortion-effect/	wiki.diyrecordingequipment.com	V1 EF86 + Mode (Triode / Pentode / Peak)	BOM,EF86,LPF,NFB,XFMR,HTTP,M47,C1,PS
+sources/search_plan.tsv:5:P3783	designer-forum	search	site:groupdiy.com "EMI REDD.47"	groupdiy.com	-	EF86,E88CC,9970,9980,V2,NFB,LPF,BLOCKED,DIYRE,BOM,A83B,A92B,XFMR,WARN	-	TODO
+sources/search_plan.tsv:6:P7D84	designer-forum	search	site:diyaudio.com "EMI REDD.47"	diyaudio.com	-	EF86,E88CC,9970,9980,V2,NFB,LPF,BLOCKED,DIYRE,BOM,A83B,A92B,XFMR,WARN	-	TODO
+sources/search_plan.tsv:7:P2468	designer-forum	search	site:gearspace.com "EMI REDD.47"	gearspace.com	-	EF86,E88CC,9970,9980,V2,NFB,LPF,BLOCKED,DIYRE,BOM,A83B,A92B,XFMR,WARN	-	TODO
+sources/search_plan.tsv:8:PFFFE	build-thread	search	"EMI REDD.47" build OR clone OR DIY OR schematic	groupdiy.com / diyaudio.com / gearspace.com	-	EF86,E88CC,9970,9980,V2,NFB,LPF,BLOCKED,DIYRE,BOM,A83B,A92B,XFMR,WARN	-	TODO
+sources/search_plan.tsv:9:PA5A8	bench	search	"EMI REDD.47" review measured THD "maximum input" OR "test point" OR bench	soundonsound.com / audiosciencereview.com / web	-	EF86,E88CC,9970,9980,V2,NFB,LPF,BLOCKED,DIYRE,BOM,A83B,A
+sources/search_plan.tsv:10:P30EE	bench	search	EF86 distortion % vs level dBu tested harmonics 2nd 3rd groupdiy	web	EF86	EF86	-	TODO
+sources/search_plan.tsv:11:P50CD	bench	search	E88CC distortion % vs level dBu tested harmonics 2nd 3rd groupdiy	web	E88CC	E88CC	-	TODO
+sources/search_plan.tsv:12:PDE28	bench	search	Sowter 9970 audio transformer distortion % at 20Hz +dBu tested groupdiy	web	Sowter 9970	9970	-	TODO
+sources/search_plan.tsv:13:P64DE	bench	search	Sowter 9980 audio transformer distortion % at 20Hz +dBu tested groupdiy	web	Sowter 9980	9980	-	TODO
+sources/search_plan.tsv:14:P0AC6	patent	search	"EMI REDD.47" patent EF86 E88CC Sowter 9970	patents.google.com	-	EF86,E88CC,9970,9980,V2,NFB,LPF,BLOCKED,DIYRE,BOM,A83B,A92B,XFMR,WARN	-	TODO
+sources/search_plan.tsv:15:PFEF2	datasheet	search	EF86 datasheet	manufacturer site	EF86	EF86	-	TODO
+sources/search_plan.tsv:16:PCDCB	datasheet	search	E88CC datasheet	manufacturer site	E88CC	E88CC	-	TODO
+sources/search_plan.tsv:17:PC74A	datasheet	search	Sowter 9970 datasheet	manufacturer site	9970	9970	-	TODO
+sources/search_plan.tsv:18:P8CC2	datasheet	search	Sowter 9980 datasheet	manufacturer site	9980	9980	-	TODO
+sources/search_plan.tsv:19:PD1A0	web	search	"EMI REDD.47" schematic manual service manual	web	-	EF86,E88CC,9970,9980,V2,NFB,LPF,BLOCKED,DIYRE,BOM,A83B,A92B,XFMR,WARN	-	TODO
+DECISIONS.md:28:- Donor (verified primary): `sources/raw/EMI_REDD47_Manual.pdf` (Ref. REDD.M47 pp.1–6, Schematic Originally REDD.47/C1/1 redrawn by J.H. p.7); `sources/raw/Red47_BOM_DOC_v1.2.pdf` (BOM pp.2–4, PSU/XFM
+DECISIONS.md:29:- Target (Rude Tube GroupDIY): `https://wiki.diyrecordingequipment.com/projects/rude-tube-distortion-effect/` (line-level valve distortion unit based on vintage REDD 47; Drive & Bias controls; Triode 
+DECISIONS.md:31:1. Máy méo đèn line-level gốc REDD.47, bỏ vòng hồi tiếp âm tổng (no NFB) để đèn vào vùng bão hoà sớm và tự nhiên hơn preamp gốc.
+DECISIONS.md:32:2. Núm **Drive** đẩy tầng đầu EF86 từ ấm nhẹ bậc 2 sang vỡ dày, giữ độ bám transient ở mức nhẹ và nén mềm khi ép mạnh.
+DECISIONS.md:35:5. Bộ lọc **LPF** bật/tắt gọt gai tần số cao sau tầng đèn; biến áp vào/ra giữ trọng lượng dải trầm và độ dày iron.
+DECISIONS.md:43:| V1 EF86 (Pentode / Triode) | Gain lớn, méo mềm bậc 2 chuyển bậc 3 khi ép; đổi hẳn tính cách khi nối triode | DC OP (`Va≈86V, Vg2≈96V, Vk≈1.58V`), THD `-40..-10 dBu` @1 kHz | Đường cong Ia/Ig2(Va,Vg1
+DECISIONS.md:44:| V2 E88CC (2 nửa song song) | Dòng ra lớn lái biến áp, méo bậc 2 thấp khi nhỏ, cắt đối xứng khi vào overload | DC OP (`Va≈147V, Vk≈3.46V, Ik≈17.3mA`), THD tới `+22 dBu` | Đường cong `Ia(Va,Vg)` + dòn
+DECISIONS.md:45:| T1 (A92B / biến áp vào) | Tỉ số nâng áp, tải nguồn, méo lõi ở LF nếu mức line cao | FR 20 Hz–20 kHz, `Lm`, `DCR_P/S`, `K`, lõi `T1_SAT` | Datasheet A92B / Sowter 9970 hoặc biến áp Rude Tube | Chưa c
+DECISIONS.md:46:| T2 (A83B / biến áp ra + C5) | Cộng hưởng trầm `C5 (1u)` + `T2_LM` quanh 18–25 Hz, méo lõi LF | FR @20 Hz (`ear`: 2.3 dB khi đổi `T2_LM` 80→40 H), THD @20 Hz | `T2_LM`, `DCR_P/S`, `K`, `T2_SAT` | Chư
+DECISIONS.md:47:| Mạng mod Rude Tube (No NFB, Drive, Bias, Triode/Pentode/Peak, LPF) | Đổi dải méo, độ bất đối xứng, màu âm sắc | Trị số chiết áp Drive/Bias, mạch Peak, tần số cắt LPF | Schematic & BOM Rude Tube (Gro
+DECISIONS.md:54:| V1 EF86 + Mode (Triode / Pentode / Peak) | `V1` EF86 pentode cố định (`R2=100k, R3=392k, C3=470n`) | Thiếu công tắc nối `G2→P` (Triode), mạch Peak filter và kiểm soát Bias | Node `V1_G2`, `V1_P`, `V
+DECISIONS.md:55:| Bias control | `R4=1k`, `C2=100u` cố định ở cathode V1 (và `R12=200` ở V2) | Thiếu chiết áp Bias (đổi điểm làm việc V1 hoặc V2) | Node `V1_K`, `V2_K` | Gap `rude_tube_schematic` |
+DECISIONS.md:56:| Feedback (No NFB) | Local NFB `R8/R9` + Overall NFB `R13/R14/R15/S1` về `FB_K` | Rude Tube bỏ NFB tổng (`S1/R13..R15` gỡ hoặc ngắt); chưa rõ có giữ local `R9` không | Node `FB_K`, `T2_P`, `N_C4` | G
+DECISIONS.md:57:| Switchable LPF & Output stage | `V2` E88CC song song + `C5=1u` + `T2` (7:1) | Thiếu mạch LPF bật/tắt và biến áp ra đúng mã Rude Tube | Node `V2_G`, `V2_P`, `T2_P` | Gap `rude_tube_schematic`, `T2_LM
+DECISIONS.md:59:Đã tìm: EMI REDD.47 Manual + Schematic (`EMI_REDD47_Manual.pdf`), General Audio Research REDD.47 BOM+DOC (`Red47_BOM_DOC_v1.2.pdf`), Philips EF86 datasheet (`EF86_Philips.pdf`), JJ & Philips E88CC dat
+DECISIONS.md:60:Thứ tự block (S2, chờ duyệt/bổ sung schematic Rude Tube): 1. Bỏ NFB + thêm Drive/Input pad — 2. Công tắc Triode/Pentode/Peak trên V1 — 3. Bias control — 4. Switchable LPF & Output level/XFMR.
+DECISIONS.md:66:| `rude_tube_schematic` (GroupDIY `topic=45502`, `47485`) | SỬA (cấu trúc & trị số mod đích) | 1: `groupdiy.com` → BLOCKED Cloudflare 403 (`sources fetch` + browser); web: DIYRE Wiki chỉ có danh sách 
+DECISIONS.md:67:| `T2_LM` / `T1_LM` & `*_SAT` (A83B / A92B / Rude Tube XFMR) | SỬA (`spice ac` `T2_LM=80H` vs `40H` + `ear --abs-gain`: 2.305 dB @20 Hz, pha 19.8° → `SỬA`) | 1: `EMI_REDD47_Manual.pdf` → không ghi Lm/
+DECISIONS.md:68:| `EF86` pentode model (multi-point & grid current `GG/XI/CG`) | GHI (DC OP khớp `EF86_Philips.pdf` p.2: `Ik=1.55mA` vs `1.58mA`, nhưng `circuit-codex` ghi single-anchor 250V; chưa có dòng lưới khi ép
+DECISIONS.md:69:| `E88CC` grid current (`GG/XI/CG`) | GHI (plate curve đã VERIFIED 8.06% max / 3.04% med qua `curve-check`; chưa có dòng lưới dương) | 1: `E88CC_JJ.pdf` p.2 → 26 điểm `Ia(Va,Vg)` fit & `curve-check` P
+sync_map.tsv:3:T1_LM	-	A92B / Sowter 9970 200:10k primary Lm (not published in EMI manual)	PROXY	12
+sync_map.tsv:4:T1_DCR_P	-	A92B / Sowter 9970 200 ohm primary DCR estimate	PROXY	25
+sync_map.tsv:5:T1_DCR_S	-	A92B / Sowter 9970 10k secondary DCR estimate	PROXY	600
+sync_map.tsv:6:T1_K	-	A92B / Sowter 9970 coupling factor	PROXY	0.9995
+sync_map.tsv:7:T2_LM	-	A83B / Sowter 9980 10k:200 primary Lm (not published in EMI manual)	PROXY	80
+sync_map.tsv:8:T2_DCR_P	-	A83B / Sowter 9980 10k primary DCR estimate	PROXY	500
+sync_map.tsv:9:T2_DCR_S	-	A83B / Sowter 9980 200 ohm secondary DCR estimate	PROXY	15
+sync_map.tsv:10:T2_K	-	A83B / Sowter 9980 coupling factor	PROXY	0.9995
+[58 match(es) in 7 file(s)]

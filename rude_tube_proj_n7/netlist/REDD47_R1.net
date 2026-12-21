@@ -1,0 +1,60 @@
+# EMI REDD.47 Line Amplifier / Microphone Preamplifier — Golden Donor Netlist (R1)
+# Source: EMI_REDD47_Manual.pdf (Ref. REDD.M47 pp.1-6, Schematic Originally REDD.47/C1/1 redrawn by J.H. p.7)
+# Cross-checked against: Red47_BOM_DOC_v1.2.pdf (General Audio Research)
+# Target gear (S2 mod): Rude Tube (GroupDIY) — REDD.47-based valve saturator (GroupDIY schematic Cloudflare-blocked)
+
+.section MAIN 1
+J1     EDGE     IO      1=IN_HOT 2=IN_COLD 3=OUT_HOT 4=OUT_COLD 5=0V 6=HT
+
+# --- Input Transformer T1 (A92B / Sowter 9970, 200:10k ~ 1:7) & Damping Network ---
+T1     XFMR     1:7     P_TOP=IN_HOT P_BOTTOM=IN_COLD S_TOP=V1_G S_BOTTOM=0V
+RTERM  R        100k    1=V1_G 2=0V
+C13    C        20p     1=V1_G 2=C13_R1
+R1     R        32k     1=C13_R1 2=0V
+
+# --- HT Supply Decoupling (290V H.T. from regulator -> V1 decoupled rail HT_V1) ---
+C9A    C        10u     1=HT 2=0V
+C9B    C        100n    1=HT 2=0V
+R7     R        51k1    1=HT 2=HT_V1
+C1A    C        10u     1=HT_V1 2=0V
+C1B    C        100n    1=HT_V1 2=0V
+
+# --- First Stage V1: EF86 / EF806S Pentode ---
+V1     PENTODE  EF86    P=V1_P G2=V1_G2 G=V1_G K=V1_K
+R2     R        100k    1=HT_V1 2=V1_P
+R3     R        392k    1=HT_V1 2=V1_G2
+C3     C        470n    1=V1_G2 2=0V
+R4     R        1k      1=V1_K 2=0V
+C2     C        100u    1=V1_K 2=FB_K
+R5     R        150     1=FB_K 2=0V
+VR1    RHEOSTAT 500     1=FB_K 2=VR1_R6
+R6     R        162     1=VR1_R6 2=0V
+
+# --- Interstage Coupling & Local Plate-to-Grid NFB (R8, R9, C4, R10) ---
+R8     R        332k    1=V1_P 2=N_C4
+R9     R        1M6     1=V2_P 2=N_C4
+C4     C        22n     1=N_C4 2=V2_G
+R10    R        1M      1=V2_G 2=0V
+
+# --- Output Stage V2: E88CC Dual Triode in Parallel ---
+R25    R        1k      1=V2_G 2=V2A_G
+R26    R        1k      1=V2_G 2=V2B_G
+V2A    TRIODE   E88CC   P=V2_P G=V2A_G K=V2_K
+V2B    TRIODE   E88CC   P=V2_P G=V2B_G K=V2_K
+R11    R        8k25    1=HT 2=V2_P
+R12    R        200     1=V2_K 2=0V
+C6     C        100u    1=V2_K 2=0V
+
+# --- Output Coupling & Output Transformer T2 (A83B / Sowter 9980, 10k:200 ~ 7:1) ---
+C5     C        1u      1=V2_P 2=T2_P
+T2     XFMR     7:1     P_TOP=T2_P P_BOTTOM=0V S_TOP=OUT_HOT S_BOTTOM=OUT_COLD
+
+# --- Overall Negative Feedback & 3-Position Gain Switch S1 (LO=34dB, HI=40dB, MID[open]=46dB) ---
+# Note: gmk spice.py treats SWITCH MID as always center-off (ignores MID=node pin), so 46dB (open) is mapped to MID.
+R15A   R        6k81    1=FB_K 2=FB_34
+R15B   R        121k    1=FB_K 2=FB_34
+C8     C        220p    1=FB_K 2=FB_34
+R14    R        10k     1=FB_34 2=FB_40
+C7     C        100p    1=FB_34 2=FB_40
+R13    R        47k5    1=FB_40 2=T2_P
+S1     SWITCH   SPDT    C=T2_P LO=FB_34 HI=FB_40

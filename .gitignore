@@ -1,0 +1,7 @@
+build/
+build*/
+__pycache__/
+*.pyc
+**/evidence/telemetry.jsonl
+_kit/
+gearmodkit/

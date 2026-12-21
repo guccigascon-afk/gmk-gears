@@ -1,0 +1,6 @@
+# source: http://www.groupdiy.com/index.php?topic=45502.0
+# class: designer-forum  fetched: 2026-12-18  plan: P08B8
+# capture: tool=kit-fetch status=BLOCKED attempts=direct:403:0B browser-ua:403:0B wayback:429:0B body_sha=dcc0511b31c1c8b7187ff98c7c40304e587f3ae0102ea0168eacade40380e5a2
+# ---
+URL http://www.groupdiy.com/index.php?topic=45502.0
+all attempts failed: direct:403:0B browser-ua:403:0B wayback:429:0B

@@ -1,0 +1,6 @@
+# gmk 0.16.31 ear | A results/b3_lpf_off.csv | B results/b3_lpf_on.csv
+Gain/FR rộng băng (1 oct)      7.690 @   20000 Hz  SỬA
+Đỉnh hẹp                       0.054 @     975 Hz  BỎ QUA
+Dip hẹp                        0.054 @    4314 Hz  BỎ QUA
+Pha (20 Hz-20 kHz)            24.742 @    2086 Hz  GHI (sửa nếu nhánh này cộng Blend)
+=> SỬA

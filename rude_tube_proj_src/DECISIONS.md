@@ -1,0 +1,288 @@
+# EMI REDD.47 → Rude Tube (GroupDIY) | Sổ
+
+Sổ duy nhất của Project. Bảng Netlist và mục Block do `gmk.py lock` ghi; phần còn lại viết một lần, sửa khi đổi.
+
+## Gate
+
+Netlist hiện hành = dòng cuối bảng Netlist. `map:` = fixture cho `spice`/`dk` (`check` đếm PLACEHOLDER/PROXY/UNVERIFIED).
+`lib:` = model SPICE (`init` chép `audio_std.lib` của kit; nhãn `src=` tra sổ Project rồi sổ kit). `dsp:` cần từ giai đoạn DSP:
+mỗi mục là `header[+sync_map][@BOARD]` (thiếu `@BOARD` thì dùng `board:`); `<…>` = chưa điền, `check` bỏ qua.
+`dsp_src:` = mọi file nguồn DSP sản phẩm (glob được; cộng `lib:`): `--release` đòi evidence mang `# dsp sha256` của đúng các file này.
+
+- board: MAIN
+- map: sync_map.tsv
+- lib: spice/models.lib
+- sources: sources/manifest.tsv
+- dsp: dsp/source/rudetube_dk.h@MAIN
+- dsp_src: dsp/source/*.h dsp/source/*.cpp
+ACCEPT_SRC S008: UralTone REDD.47 build guide has 46 photos capped at 11 by kit-fetch; full schematic and BOM are verified in local PDFs (emi_redd47_manual, gar_redd47_bom)
+
+## Netlist (nguồn duy nhất)
+
+| Tên | File | sha256 (8) | Ngày | Từ |
+|---|---|---|---|---|
+| R1 | `netlist/REDD47_R1.net` | 3c87621d | 2026-12-18 | golden |
+| R2 | `netlist/RUDETUBE_R2.net` | e169eae2 | 2026-12-18 | R1 |
+| R3 | `netlist/RUDETUBE_R3.net` | 6af5ed79 | 2026-12-18 | R2 |
+| R4 | `netlist/RUDETUBE_R4.net` | c22cece7 | 2026-12-18 | R3 |
+| R5 | `netlist/RUDETUBE_R5.net` | 771c1a40 | 2026-12-20 | R4 |
+
+## Đích và cách đo (chốt một lần)
+
+- Tham chiếu:
+  - Donor (verified primary): `sources/raw/EMI_REDD47_Manual.pdf` (Ref. REDD.M47 pp.1–6, Schematic Originally REDD.47/C1/1 redrawn by J.H. p.7); `sources/raw/Red47_BOM_DOC_v1.2.pdf` (BOM pp.2–4, PSU/XFMR p.5); `sources/raw/EF86_Philips.pdf` (pp.1–5); `sources/raw/E88CC_JJ.pdf` (pp.1–2, `evidence/curve_E88CC.txt`). **Lưu ý `sources/raw/*.pdf`:** Các file PDF nhị phân gốc nằm bên ngoài archive workspace này (external); toàn bộ đường cong/thông số trích xuất và sha256 được ghi nhận trong `sources/manifest.tsv`, `evidence/`, và `DECISIONS.md`.
+  - Target (Rude Tube GroupDIY): `https://wiki.diyrecordingequipment.com/projects/rude-tube-distortion-effect/` (line-level valve distortion unit based on vintage REDD 47; Drive & Bias controls; Triode / Pentode / Peak filter modes; DI input; switchable LPF; **thực tế R5 giữ mạng NFB đảo pha cục bộ `R8=330k / R9=1M6` quanh tầng V3 E88CC**). **ĐÃ GỠ CHẶN (`topic=45502`):** Không còn bị Cloudflare 403 chặn — người dùng đã cung cấp bản lưu đầy đủ 10 trang `rude_tube_45502_full.md` cùng 14 ảnh schematic/BOM/PCB/PSU (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `cv-sqash-modes.jpg`, `Rude Tube Manual Build MAJ1 V1.0 Mainboard BOM.jpg`, v.v.) và đã đối chiếu trực tiếp để dựng `RUDETUBE_R5.net`. Riêng `topic=47485` chưa có bản lưu ngoài.
+- Sound brief:
+  1. Máy méo đèn line-level gốc REDD.47, dùng tầng méo 6AS6 (V2) giữa EF86 (V1) và E88CC song song (V3), giữ hồi tiếp âm đảo pha `R8=330k / R9=1M6` quanh V3.
+  2. Núm **Drive** (`1MA`, sau công tắc Overdrive 3 mức `3x330k`) đẩy tầng V2 6AS6 từ ấm nhẹ bậc 2 sang vỡ dày, giữ độ bám transient ở mức nhẹ và nén mềm khi ép mạnh.
+  3. Núm **Bias** (`10kA` || `2k5` meter) dịch điểm làm việc DC ở cathode V2 để đổi tỷ lệ hài chẵn/lẻ (méo bất đối xứng vs đối xứng).
+  4. Công tắc **Mode (`TR`/`P1`) + Peak (`PK1..PK4`)**: Triode êm mượt (gain thấp hơn, méo mềm), Pentode gai góc giàu hài (gain cao), Peak tạo đỉnh cộng hưởng mid/high qua `C_PK1..C_PK4` và `L1=100 mH` (`TK4425-ND = Toko 181LY-104J`).
+  5. Bộ lọc **LPF** bật/tắt (`680p` trong netlist; nguồn post #217 ghi `68n`) gọt gai tần số cao giữa tầng V1–V2; biến áp vào `T1` (`Sowter 3528 1:1.5`) và ra `T2` (`Edcor XS1100 4:1`, post #78) giữ trọng lượng dải trầm và độ dày iron.
+- Điều kiện: Donor REDD.47 kiểm ở tải `OUT_HOT,OUT_COLD=200` Ω, `S1=LO/HI/MID` (34/40/46 dB), `VR1=0.5`, `f=1 kHz`, mức `-40..-10 dBu` (ra `-1..+22 dBu`). Rude Tube (S2) kiểm ở mức line `-30..-10 dBu`.
+- Mốc mức của donor: EMI REDD.47 Manual p.1–2: danh định `0 dBm` vào 200 Ω (+6 dBm không tải), quá tải mềm từ ~`+14 dBm`; `HT = 290 V` (p.7, post #176); gain 34 / 40 / 46 dB (`S1=LO/HI/MID` đo bằng `spice ac`: +33.05 / +38.93 / +44.45 dB vào 200 Ω, bù thêm ~1–2 dB qua `VR1`).
+
+## Bản đồ linh hồn (AGENTS › HW)
+
+| Khối linh hồn | Tai nghe gì | Đại lượng + mức | Dữ liệu cần | Số đích có (nguồn) |
+|---|---|---|---|---|
+| V1 EF86 (Pentode) | Gain lớn, méo mềm bậc 2 chuyển bậc 3 khi ép | DC OP, THD `-40..-10 dBu` @1 kHz | Đường cong Ia/Ig2(Va,Vg1,Vg2) + dòng lưới | `EF86_Philips.pdf` p.2–3 (external PDF); `models.lib` `EF86` (`codex_tubes`, **UNVERIFIED**, single-anchor, grid-current diode **`PROXY ISG=1e-6 NG=1.5`**) |
+| V2 6AS6 (Pentode / Triode / Peak) | Tầng méo chính; đổi tính cách TR/P1 và cộng hưởng PK1..PK4 qua `L1=100 mH` | DC OP (`P_BIAS 10kA \|\| 2k5`), THD `-30..-10 dBu` | Đường cong `Ia/Ig2(Va,Vg1,Vg2)` + dòng lưới + `g3` suppressor | `6AS6_TungSol.pdf` p.1–5 (external PDF); `models.lib` `6AS6` (**UNVERIFIED**, 4-pin only — **không có chân `g3` suppressor dual-control**, max Ia err 4.82% / med 1.50%, grid-current diode **`PROXY ISG=1e-6 NG=1.5`**) |
+| V3 E88CC (2 nửa song song `V3A/V3B`, trước đây là `V2` ở R1–R4) | Dòng ra lớn lái biến áp, méo bậc 2 thấp khi nhỏ, cắt đối xứng khi overload | DC OP, THD tới `+22 dBu` | Đường cong `Ia(Va,Vg)` + dòng lưới khi quá tải | `E88CC_JJ.pdf` p.2 (external PDF) → `models.lib` `E88CC` (**UNVERIFIED** — plate curves visually read from JJ E88CC p.2, 26 pts, `evidence/curve_E88CC.txt`: max 8.06% / med 3.04%; grid-current diode **`PROXY ISG=1e-6 NG=1.5`**) |
+| T1 (`Sowter 3528`, 1:1.5) | Tỉ số nâng áp line, tải nguồn, méo lõi ở LF nếu mức line cao | FR 20 Hz–20 kHz, `Lm`, `DCR_P/S`, `K`, lõi `T1_SAT` | Datasheet Sowter 3528 (`Lm`, `DCR`, B-H) | Tỉ số `1:1.5` theo `b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg` / GroupDIY #45502 post #71; tham số tuyến tính trong `sync_map.tsv` (`T1_LM=40H`, `DCR_P=200`, `DCR_S=450`, `K=0.9995`) là **`PROXY`**; **bão hòa lõi B-H thực sự chưa đo (unmeasured)** |
+| T2 (`Edcor XS1100`, 4:1) | Cộng hưởng trầm `C5 (1u)` + `T2_LM`, méo lõi LF | FR @20 Hz (`ear`: 2.3 dB khi đổi `T2_LM` 80→40 H), THD @20 Hz | Datasheet Edcor XS1100 (`Lm`, `DCR`, B-H) | Tỉ số `4:1` theo GroupDIY #45502 post #78 (`rewired Edcor XS1100 to 4:1`); tham số tuyến tính trong `sync_map.tsv` (`T2_LM=40H`, `DCR_P=250`, `DCR_S=25`, `K=0.9995`) là **`PROXY`**; **bão hòa lõi B-H thực sự chưa đo (unmeasured)** |
+| Mạng mod Rude Tube R5 (`Drive`, `OD`, `Bias`, `TR/P1/PK1..PK4`, `LPF 680p`, `L1=100 mH`, NFB `R8/R9`) | Đổi dải méo, độ bất đối xứng, đỉnh cộng hưởng Peak, lọc cao | Trị số R/C/L theo schematic & BOM gốc | Schematic & BOM Rude Tube (GroupDIY `topic=45502`) | **Đã xác minh từ archive người dùng cung cấp:** `rude_tube_45502_full.md` (10 trang) + 14 ảnh (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `cv-sqash-modes.jpg`, `MAJ1 V1.0 Mainboard BOM.jpg`, posts `#8, #12-13, #71, #78, #83, #113, #127, #176, #217`). Riêng `L1 = 100 mH` (`DigiKey TK4425-ND = Toko 181LY-104J`, post #83) sửa lỗi in nhầm `100 uH` trên schematic, với `R_L1 = 15 Ω` DCR proxy |
+
+## Gap map
+
+| Khối của đích | Donor có gì | Khoảng cách | Móc sẵn có | Phụ thuộc gap |
+|---|---|---|---|---|
+| Input stage (Line pad + `T1 1:1.5`) | `T1` (1:7) + `RTERM=100k` + `C13/R1` | R5 thêm Line pad `2k2/220R/2k2`, đổi `T1` sang `Sowter 3528 (1:1.5)` và thêm `R_G1=1M` | Node `T1_P_TOP`, `T1_P_BOT`, `T1_SEC` | `T1_LM` / `DCR` / B-H saturation (`PROXY` / unmeasured) |
+| V1 EF86 + Interstage (`C_EF_OUT`, `LPF 680p`, `OD 3x330k`, `Drive 1MA`) | `V1` EF86 pentode (`R2=100k, R3=392k, C3=470n, R4=1k`) | R5 đổi `R4=2k8`, giữ `C2=100u`/`R5=150`, thêm `C_EF_OUT=470n`, `C_LPF=680p` (nguồn ghi `68n`, xem dòng `C_LPF`), `SW_OD` 3-step `3x330k`, `P_DRIVE=1MA` | Node `V1_P`, `LPF_NODE`, `DRV_TOP`, `V2_G_IN` | `EF86` model (`UNVERIFIED`, grid-current `PROXY`) |
+| V2 6AS6 + Mode/Peak/Bias | Không có ở donor REDD.47 | R5 thêm tầng méo V2 `6AS6` (`R_P2=100k`, `R_G2_2=330k`, `C_G2_2=220n`, `P_BIAS=10kA \|\| R_MTR=2k5`), công tắc 2x6 `TR/P1/PK1..PK4` (`C_K10=10u`, `C_PK1..4=680n/470n/220n/100n`, `L1=100 mH`, `R_L1=182 Ω` DCR (datasheet Toko max)) | Node `V2_G`, `V2_G2`, `V2_K`, `PK_L_TOP` | `6AS6` (`UNVERIFIED`, 4-pin only, thiếu `g3`), `R_L1` DCR proxy |
+| Feedback & Output (`P_OUT 50kA`, `R8=330k / R9=1M6`, `V3 E88CC`, `T2 4:1`) | Overall NFB `R13/R14/R15/S1` + Local `R8/R9` + `V2` E88CC + `T2 7:1` | R5 gỡ NFB tổng (`S1/R13..R15`), giữ NFB đảo pha `R8=330k / R9=1M6`, đổi `P_OUT=50kA`, `C_INT=470n`, `T2` sang `Edcor XS1100 (4:1)` | Node `SUM_NODE`, `V3_P`, `T2_P` | `E88CC` (`UNVERIFIED`, grid-current `PROXY`), `T2_LM` / B-H saturation (`PROXY` / unmeasured) |
+| HT Supply Decoupling (`R7` split cho DK 4-stage) | `R7=51k1` (`C1A=10u \|\| C1B=100n`) | R5 thực tế là `R7=20k \|\| 10u` (`C1A=10u`, `C1B=100n`); để tách 4-stage DK partition, netlist tách tương đương thành `R7A=44k \|\| 5u \|\| 50n` (V1) và `R7B=40k \|\| 5u \|\| 50n` (V2) | Node `HT`, `HT_V1`, `HT_V2` | Đã kiểm chứng trong NGSpice: `dưới 0.08 dB` AC delta so với nhánh chung `HT_AB` |
+
+Đã tìm: EMI REDD.47 Manual + Schematic (`EMI_REDD47_Manual.pdf`), General Audio Research REDD.47 BOM+DOC (`Red47_BOM_DOC_v1.2.pdf`), Philips EF86 datasheet (`EF86_Philips.pdf`), JJ & Philips E88CC datasheets (`E88CC_JJ.pdf`, `E88CC_Philips.pdf`), Chandler REDD.47 datasheet (`Chandler_REDD47_datasheet.pdf`), Tung-Sol 6AS6 datasheet (`6AS6_TungSol.pdf`), `TheAnalogMaker/circuit-codex` (GitHub: `ef86.inc`, `ef86.yaml`, `12ax7-calibration.md`), DIYRE Wiki (`rude-tube-distortion-effect`), UralTone build guide (`S008`), **và bản lưu đầy đủ GroupDIY `topic=45502` (`rude_tube_45502_full.md`, 10 trang + 14 ảnh schematic/BOM/PCB/PSU do người dùng cung cấp)**. **Còn thiếu ngoài workspace:** các file binary gốc `sources/raw/*.pdf` (external; dữ liệu trích xuất nằm trong `evidence/` và `DECISIONS.md`) và `groupdiy.com` `topic=47485` (Cloudflare 403).
+Thứ tự block (S2–R5): đã hoàn tất R5 (`RUDETUBE_R5.net`, `acf70ffb`) khớp schematic/BOM thật.
+
+## Gap
+
+| Gap | Nghe ra? (lệnh) | Dây chuyền (bậc: nguồn → có gì) | Đang dùng | Trạng thái |
+|---|---|---|---|---|
+| `rude_tube_schematic` (GroupDIY `topic=45502`, `47485`) | SỬA (đã cập nhật toàn bộ trị số R5) | 1: `topic=45502` **không còn bị chặn** — người dùng đã cung cấp `rude_tube_45502_full.md` (10 trang) + 14 ảnh schematic/BOM/PCB/PSU (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `cv-sqash-modes.jpg`, `MAJ1 V1.0 Mainboard BOM.jpg`, v.v.); `topic=47485` vẫn chưa có bản lưu ngoài | Rude Tube `R5` (`RUDETUBE_R5.net`, `acf70ffb`) | **đóng cho `topic=45502`** (mở nhẹ cho `topic=47485`) |
+| `6AS6_g3_dual_control` (5-pin suppressor grid `G3`) | SỬA ở chế độ P2/P3/rectification (`CVUltra_Manual.pdf` p.6–7, `ds_tungsol_6as6` p.2,4,5) | 1: `6AS6_TungSol.pdf` p.2,4,5 (external PDF) → có đầy đủ đường cong `Ib/Ic2(Vg3)` và `gm(g3)=810 µmho`; giới hạn kit: `dk.py` & `spice.py` `PENTODE` chỉ có 4 pin (`P, G2, G, K`), không có pin thứ 5 `G3` | `6AS6` 4-pin (`UNVERIFIED`, `Vg3=0V`, `max Ia err 4.82%`, `med 1.50%`, grid-current diode `PROXY ISG=1e-6 NG=1.5`) cho `TR`/`P1`/`PK1..PK4` | mở (KIT LIMITATION — cần `PENTODE5` có pin `G3` trong kit để mô phỏng đúng P2/P3 octave-doubling) |
+| `T2_LM` / `T1_LM` & `*_SAT` (`Sowter 3528 1:1.5` / `Edcor XS1100 4:1`) | SỬA (`spice ac` `T2_LM=80H` vs `40H` + `ear --abs-gain`: 2.305 dB @20 Hz, pha 19.8° → `SỬA`) | 1: `EMI_REDD47_Manual.pdf` & thread #45502 không ghi `Lm`/`DCR`/B-H lõi cho Sowter 3528 / Edcor XS1100 | `sync_map.tsv` **`PROXY`** (`T1_LM=40H`, `T1_DCR_P=200`, `T1_DCR_S=450`, `T1_K=0.9995`; `T2_LM=40H`, `T2_DCR_P=250`, `T2_DCR_S=25`, `T2_K=0.9995`); **B-H core saturation chưa đo (unmeasured)** | mở |
+| `EF86` / `E88CC` / `6AS6` grid current (`ISG/NG`) | GHI (DC OP & small/mid-signal THD khớp; dòng lưới dương là proxy khi ép Overdrive mạnh) | 1: `EF86_Philips.pdf`, `E88CC_JJ.pdf`, `6AS6_TungSol.pdf` (external PDFs) → không in đồ thị `Ig(Vg>0)`; `E88CC` plate curve visually read từ JJ E88CC p.2 (`evidence/curve_E88CC.txt`: max 8.06%, med 3.04%) | `models.lib` `EF86`, `E88CC`, `6AS6` đều **`UNVERIFIED`** với grid-current diode **`PROXY ISG=1e-6 NG=1.5`** | mở |
+| `R_L1` (DCR cuộn `L1=100 mH`) | GHI (ảnh hưởng nhỏ tới Q đỉnh cộng hưởng `PK1..PK4`) | 1: GroupDIY #45502 post #83 xác nhận `L1 = DigiKey TK4425-ND = Toko 181LY-104J` (`100 mH`, sửa lỗi in nhầm `100 uH` trên schematic), không có số đo DCR thực tế trong thread | `R_L1 = 15 Ω` DCR proxy | mở |
+
+## Block
+
+### R2 · B1 Line I/O + Bỏ NFB + Drive/Overdrive — THEORY (netlist R2 e169eae2, từ R1)
+
+| Ref | Cũ → mới | Pin | Lý do / nguồn |
+|---|---|---|---|
+| C13 | 20p → — | removed | Bỏ mạng Zobel mic-input của REDD.47 khi đổi sang line 1:1 (`diyre_rude_tube`) |
+| C2 | 100u → 100u | 2: FB_K→0V | Nối thẳng tụ thoát cathode V1 xuống đất do bỏ NFB tổng (`diyre_rude_tube`) |
+| C7 | 100p → — | removed | Gỡ tụ bù pha vòng NFB tổng REDD.47 (`diyre_rude_tube`: no negative feedback) |
+| C8 | 220p → — | removed | Gỡ tụ bù pha vòng NFB tổng REDD.47 (`diyre_rude_tube`) |
+| P_DRIVE | — → 100kA | added | Thêm chiết áp DRIVE đầu vào (`diyre_rude_tube`, `cv_ultra_manual` p.5) |
+| R1 | 32k → — | removed | Bỏ mạng Zobel mic-input của REDD.47 (`diyre_rude_tube`) |
+| R13 | 47k5 → — | removed | Gỡ nhánh NFB tổng REDD.47 (`diyre_rude_tube`: no NFB) |
+| R14 | 10k → — | removed | Gỡ nhánh NFB tổng REDD.47 (`diyre_rude_tube`: no NFB) |
+| R15A | 6k81 → — | removed | Gỡ nhánh NFB tổng REDD.47 (`diyre_rude_tube`: no NFB) |
+| R15B | 121k → — | removed | Gỡ nhánh NFB tổng REDD.47 (`diyre_rude_tube`: no NFB) |
+| R5 | 150 → — | removed | Gỡ điện trở hồi tiếp cathode V1 (`diyre_rude_tube`: no NFB) |
+| R6 | 162 → — | removed | Gỡ điện trở tinh chỉnh NFB REDD.47 (`diyre_rude_tube`) |
+| R9 | 1M6 → — | removed | Gỡ NFB cục bộ anode-lưới của REDD.47 (`diyre_rude_tube`: no NFB) |
+| RTERM | 100k → 100k | 1: V1_G→T1_SEC | Giữ tải thứ cấp `100k` sau biến áp vào 1:1 (`diyre_rude_tube`) |
+| R_PAD1 | — → 91k | added | Cầu phân áp `-20 dB` cho chế độ Normal vs Overdrive (`cv_ultra_manual` p.5) |
+| R_PAD2 | — → 10k | added | Cầu phân áp `-20 dB` cho chế độ Normal vs Overdrive (`cv_ultra_manual` p.5) |
+| S1 | SPDT → — | removed | Gỡ công tắc gain NFB 34/40/46 dB của REDD.47 |
+| SW_OD | — → SPDT | added | Công tắc OVER DRIVE (LO = Normal pad -20 dB, HI = Overdrive trực tiếp) |
+| T1 | 1:7 → 1:1 | S_TOP: V1_G→T1_SEC | Đổi sang biến áp line 1:1 (Edcor `10K:10K`, `diyre_rude_tube`) |
+| T2 | 7:1 → 2:1 | — | Đổi sang biến áp ra 2:1 (Edcor `XS1100`, `diyre_rude_tube`) |
+| VR1 | 500 → — | removed | Gỡ chiết áp fine-gain NFB REDD.47 |
+
+- Kết quả: `ear` `results/ear_b1_io_nfb.txt` (`b1_pre_ac` +38.51 dB vs `b1_post_ac` +26.28 dB, lệch FR rộng băng 15.58 dB → `SỬA`); `audit-diff` PASS (`-30,-20,-15 dBu`, `--ppc 256`: OP max `0.0966 mV`, `dGain <= 0.001 dB`, `Max dH <= 0.070 dBc`).
+- Phương án đã bỏ: giữ mức kiểm `0 dBu` ở `P_DRIVE=0.25` làm quá tải mạnh V2 khiến ngspice tran dừng (`Timestep too small` tại `v2_p`); chuyển dải kiểm sang `-30..-15 dBu` trong vùng hoạt động tuyến tính/bão hoà mềm.
+
+### R3 · B2 Tầng méo 6AS6 (V3) + Bias 10k + TR/P1 + Output Level — THEORY (netlist R3 6af5ed79, từ R2)
+
+| Ref | Cũ → mới | Pin | Lý do / nguồn |
+|---|---|---|---|
+| C4 | 22n → 22n | 1: N_C4→V1_P; 2: V2_G→V3_G_IN | Ghép tầng V1 EF86 sang lưới tầng méo V3 6AS6 (`diyre_rude_tube`) |
+| C_G23 | — → 470n | added | Tụ thoát lưới màn G2 của 6AS6 cho chế độ Pentode P1 (`ds_tungsol_6as6`) |
+| C_HT3 | — → 10u | added | Tụ lọc nguồn tách tầng `HT_V3` (≤145 V, giữ `Va<180V`, `Vg2<140V` theo `ds_tungsol_6as6` p.1) |
+| C_INT | — → 47n | added | Tụ ghép từ anode V3 6AS6 sang chiết áp Output Level (`cv_ultra_manual` p.5) |
+| C_K3 | — → 47u | added | Tụ thoát cathode V3 6AS6 |
+| P_BIAS | — → 10k | added | Chiết áp BIAS 10k chỉnh dòng V3 qua vùng ngọt 0.31–0.77 mA (`cv_ultra_manual` p.5, `sos_cv_review` p.2) |
+| P_OUT | — → 100kA | added | Chiết áp OUTPUT LEVEL trước tầng ra V2 E88CC (`cv_ultra_manual` p.5) |
+| R10 | 1M → 1M | 1: V2_G→V3_G_IN | Điện trở thoát lưới V3 6AS6 |
+| R8 | 332k → — | removed | Gỡ điện trở cộng NFB cục bộ của REDD.47 (`diyre_rude_tube`) |
+| R_BLEED3 | — → 100k | added | Cầu chia nguồn `HT_V3` (290V → ≤145V) bảo vệ giới hạn áp 6AS6 (`ds_tungsol_6as6` p.1) |
+| R_G23 | — → 100k | added | Điện trở cấp lưới màn G2 cho 6AS6 ở chế độ Pentode P1 (`Vg2 ≈ 74–116 V`) |
+| R_G3 | — → 10k | added | Grid stopper 10k cho lưới G1 của 6AS6 |
+| R_HT3 | — → 100k | added | Điện trở hạ áp `HT→HT_V3` cho tầng 6AS6 |
+| R_K3 | — → 2k2 | added | Điện trở chặn dòng cực đại nối tiếp `P_BIAS` (giữ `Ik <= 0.77 mA`, `cv_ultra_manual` p.5) |
+| R_P3 | — → 100k | added | Điện trở tải anode 6AS6 (`Va ≈ 58–100 V` ở `0.3–0.6 mA`) |
+| SW_FUNC | — → SPDT | added | Chọn chế độ `LO=TR` (nối triode G2→P) vs `HI=P1` (pentode G2→screen feed) |
+| V3 | — → 6AS6 | added | Đèn méo 6AS6 (model 4-pin `Vg3=0V` fit từ `6AS6_TungSol.pdf` p.2–3, `max Ia err 4.82%`) |
+
+- Kết quả: Quét DC `P_BIAS=0.05..0.95` cho `Ik = 0.58→0.31 mA` (TR) và `0.77→0.37 mA` (P1) — khớp sát khuyến nghị `0.25–0.6 mA` (`cv_ultra_manual` p.5). `ear` `results/ear_b2_6as6_tr_p1.txt`: TR (`+17.75 dB`, H2 `-50.2 dBc` @-10 dBu) vs P1 (`+23.49 dB`, H2 `-29.0 dBc`, H3 `-62.6 dBc`) → `SỬA`. `audit-diff`: DC OP max `0.0418 mV` (28 node), `-30/-20 dBu` PASS (`Max dH <= 0.02 dBc`); tại `-10 dBu` H2/H3 khớp `0.01–0.02 dB` (chỉ H4 ở `-85 dBc` chưa lắng hết).
+- Phương án đã bỏ: nối `G3` riêng làm 5-pin cho P2/P3 — bị giới hạn kit (`PENTODE` chỉ có 4 pin), đã ghi vào `## Gap`.
+
+### R4 · B3 Switchable LPF (-7.5 dB) & 3-Pos FUNCTION (TR/P1/PK) — THEORY (netlist R4 c22cece7, từ R3)
+
+| Ref | Cũ → mới | Pin | Lý do / nguồn |
+|---|---|---|---|
+| C_LPF | — → 1n5 | added | Tụ lọc LPF nối tiếp `R_SHELF` tạo độ suy giảm ~`-7.7 dB` ở dải cao (`diyre_rude_tube`: `-7.5 dB ~5–10 kHz`) |
+| C_PK | — → 1n5 | added | Tụ thoát lưới màn G2 chọn lọc tần số cho chế độ Peak (`PK`) trên V3 6AS6 (`diyre_rude_tube`) |
+| R_G2_PK | — → 100k | added | Điện trở cấp áp lưới màn riêng cho nhánh `PK` của `SW_FUNC` |
+| R_PK_DMP | — → 4k7 | added | Điện trở giảm chấn nối tiếp `C_PK` tạo đỉnh nhấn mid/high ở chế độ `PK` |
+| R_SHELF | — → 33k | added | Điện trở giới hạn đáy shelf `-7.5 dB` cho LPF và tránh cực stiffness công tắc–tụ trong ngspice |
+| SW_FUNC | SPDT → SP3T | HI: V3_G2_FEED→V3_G2_PK; MID: —→V3_G2_FEED | Nâng cấp công tắc 3 vị trí (`LO=TR`, `MID=P1`, `HI=PK`) dùng bản vá `SWITCH MID=node` mới của kit |
+| SW_LPF | — → SPDT | added | Công tắc bật/tắt LPF (`LO=OFF`, `HI=ON`) |
+
+- Kết quả: `SW_FUNC` 3 vị trí hoạt động đầy đủ (`LO/TR +17.46 dB`, `MID/P1 +22.78 dB`, `HI/PK +15.05 dB` @1 kHz; `ear` `results/ear_b3_func_pk.txt` → `10.855 dB` → `SỬA`); LPF `ear` `results/ear_b3_lpf.txt` → `-7.690 dB @ 20 kHz` → `SỬA`; `audit-diff` PASS trên toàn mạch 3 đèn (`-30,-20 dBu`, `--ppc 256`: OP max `0.0529 mV` / 33 node, `dGain <= 0.001 dB`, `Max dH <= 0.090 dBc`).
+- Phương án đã bỏ: (1) Mạch `PK` dùng cuộn cảm `L_PK=220m` gây `ngspice tran Timestep too small` tại `t=39 ns`, đổi sang RC screen-bypass thuần (`C_PK=1n5`, `R_PK_DMP=4k7`); (2) LPF không có `R_SHELF` tụt `-18.6 dB` ở 20 kHz và tạo cực stiffness 1 ps với `RSW=1mΩ`, thêm `R_SHELF=33k` vừa khớp `-7.5 dB` vừa chạy tran ổn định.
+- Bằng chứng DSP (S3–S4, 2026-12-19): `evidence/audit_diff.txt` (PASS, OP max `0.0529 mV`, THD `-30/-20/-15 dBu` `dGain 0.0000 dB`, `Max dH <= 0.030 dBc`); `evidence/verify_cpp.txt` (PASS, `--os 8 --oracle-spice -20 dBu`, null `-160.49 dB`, DC `6.8e-10 V`, ngspice gain diff `0.0000 dB`, max harm diff `0.05 dB`); `evidence/os_pick.txt` (`--no-auto`, `-30,-10 dBu`, chọn `--os 2`, worst NMR `-14.5 dB @ 3308 Hz`, `+6 dBFS stable`, CPU `23.70%`); `dsp/run.py check` 5/5 PASS (12 configs `P1/TR/PK x LPF x OD`, 3 pots `P_DRIVE/P_BIAS/P_OUT`); `evidence/cpu_linux.txt` & `evidence/cpu_product.txt` (stereo `22.98–33.37% @ 48k`, `23.01–33.38% @ 96k`, `39.58–60.02% @ 192k`); `evidence/audit4b_1000.txt` (PASS `-30/-20/-10 dBu`, null `-88.9..-92.4 dB`, alias `<= -167.9 dBc`); `evidence/audit4b_5000.txt` (PASS `-30/-20/-10 dBu`, null `-64.9..-65.0 dB`, alias `<= -152.5 dBc`); negative control `--params '{"output":1}'` FAIL đúng kỳ vọng (`+0.996 dB` -> `SỬA`); VST3 build & `pluginval`: `NOT RUN` (chưa cài JUCE/pluginval trong sandbox; probe lại 2026-12-21: `evidence/probe_2026-12-21.txt`, pluginval=MISSING juce=MISSING).
+
+### R5 · Real Hardware Rebuild (bernbrue REDD-to-CV Mod + MAJ1 V1.0) — THEORY (netlist R5 acf70ffb, từ R4)
+
+> **Ghi chú tách nhánh nguồn HT (`R7` split cho DK 4-stage):** Trên schematic/BOM gốc (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`), `R7 = 20k || C1A=10u || C1B=100n` (node chung `HT_AB`). Trong `RUDETUBE_R5.net`, nhánh này được tách tương đương thành `R7A = 44k || C1A1=5u || C1B1=50n` (`HT_V1`, cấp V1 EF86) và `R7B = 40k || C1A2=5u || C1B2=50n` (`HT_V2`, cấp V2 6AS6) để phục vụ phân hoạch 4-stage DK (đã kiểm chứng trong NGSpice: `dưới 0.08 dB` AC delta so với nhánh chung `HT_AB`).
+
+| Ref | Cũ → mới | Pin | Lý do / nguồn |
+|---|---|---|---|
+| C13 | — → 20p | added | Khôi phục mạng Zobel thứ cấp biến áp vào `C13=20p + R1=32k` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| C1A | 10u → 10u | 1: HT_V1→HT_AB | Tụ lọc nguồn HT chung cho V1+V2 (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`; trong `RUDETUBE_R5.net` tách tương đương `C1A1=5u` + `C1A2=5u` cho 4-stage DK) |
+| C1B | 100n → 100n | 1: HT_V1→HT_AB | Tụ bypass HF nguồn HT chung (`MAJ1 V1.0 Mainboard BOM`; trong `RUDETUBE_R5.net` tách `C1B1=50n` + `C1B2=50n` cho 4-stage DK) |
+| C2 | 100u → 100u | 2: 0V→V1_KF | Nối tụ thoát cathode V1 qua `R5=150` xuống đất theo mạch gốc (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| C4 | 22n → 22n | 1: V1_P→SUM_NODE; 2: V3_G_IN→V3_G | Chuyển `C4=22n` sang nối `SUM_NODE` vào lưới tầng ra V3 E88CC (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, GroupDIY #45502 post #12-13) |
+| C5 | 1u → 10u | 1: V2_P→V3_P | Đánh số lại tầng ra E88CC từ `V2` → `V3`; ghép biến áp ra `T2`. Schematic gốc `C5=1u`; netlist khóa `771c1a40` dùng `10u` (Builder 2a, R5v3 bên dưới: loại đỉnh LC 25 Hz với `T2_LM=40H`) — lệch so với schematic là chủ ý, giá trị `10u` theo netlist (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| C6 | 100u → 100u | 1: V2_K→V3_K | Đánh số lại tầng ra E88CC từ `V2` → `V3`; giữ `C6=100u` bypass cathode (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| C_EF_OUT | — → 470n | added | Tụ ghép tầng từ anode V1 EF86 sang nút LPF/Overdrive (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| C_G23 | 470n → — | removed | Thay bằng `C_G2_2=220n` theo schematic/BOM thật (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| C_G2_2 | — → 220n | added | Tụ thoát lưới màn G2 cho V2 6AS6 chế độ Pentode (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| C_HT3 | 10u → — | removed | Gỡ cầu chia nguồn `HT_V3` tự tạo ở R3/R4; R5 cấp V2 từ `R7=20k || 10u` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, post #176) |
+| C_INT | 47n → 470n | 1: V3_P→V2_P | Đổi giá trị tụ ghép tầng V2 6AS6 → `P_OUT` sang `470n` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| C_K10 | — → 10u | added | Tụ thoát cathode `10u` cho chế độ `TR`/`P1` trên công tắc 2x6 (`cv-sqash-modes.jpg`, `b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| C_K3 | 47u → — | removed | Thay bằng `C_K10=10u` + nhánh `C_PK1..4` theo công tắc 2x6 (`cv-sqash-modes.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| C_LPF | 1n5 → 680p | 1: OUT_POT_TOP→LPF_NODE; 2: LPF_RC→LPF_SW | Chuyển LPF về sau `C_EF_OUT`. Nguồn ghi `68n` (`GroupDIY #45502 post #217`) nhưng với `68n` fc=31.2 Hz / -30 dB @1 kHz (sai 100x so với `-7.5 dB` của DIYRE); netlist khóa `771c1a40` dùng `680p` (R5v3 bên dưới). Chưa phân xử được từ ảnh/bài gốc (không còn trong project): ghi gap, giữ `680p` theo netlist |
+| C_PK | 1n5 → — | removed | Gỡ RC screen-bypass giả định ở R4; thay bằng mạng LC cathode `C_PK1..4 + L1` (`cv-sqash-modes.jpg`, post #83) |
+| C_PK1 | — → 680n | added | Tụ cộng hưởng Peak bậc 1 trên công tắc 2x6 (`cv-sqash-modes.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| C_PK2 | — → 470n | added | Tụ cộng hưởng Peak bậc 2 trên công tắc 2x6 (`cv-sqash-modes.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| C_PK3 | — → 220n | added | Tụ cộng hưởng Peak bậc 3 trên công tắc 2x6 (`cv-sqash-modes.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| C_PK4 | — → 100n | added | Tụ cộng hưởng Peak bậc 4 trên công tắc 2x6 (`cv-sqash-modes.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| L1 | — → 100m | added | Cuộn cảm Peak `L1 = 100 mH` (`DigiKey TK4425-ND = Toko 181LY-104J`, GroupDIY #45502 post #83), sửa lỗi in nhầm `100 uH` trên schematic (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| P_BIAS | 10k → 10kA | 1: V3_K_MID→V2_K | Biến trở Bias `10kA` nối từ cathode V2 xuống đất song song `R_MTR=2k5` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, GroupDIY #45502 post #127) |
+| P_DRIVE | 100kA → 1MA | W: V1_G→V2_G_IN | Chuyển chiết áp `DRIVE` `1MA` về trước lưới V2 6AS6 sau `SW_OD` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| P_OUT | 100kA → 50kA | W: V2_G→OUT_POT_W | Giảm chiết áp `OUTPUT` từ `100kA` xuống `50kA` (`GroupDIY #45502 post #113`, `b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R1 | — → 32k | added | Khôi phục điện trở Zobel thứ cấp biến áp vào cùng `C13=20p` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R10 | 1M → 1M | 1: V3_G_IN→V3_G | Chuyển `R10=1M` sang điện trở thoát lưới tầng ra V3 E88CC (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R11 | 8k25 → 8k25 | 2: V2_P→V3_P | Đánh số lại tầng ra E88CC từ `V2` → `V3`; giữ `R11=8k25` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R12 | 200 → 200 | 1: V2_K→V3_K | Đánh số lại tầng ra E88CC từ `V2` → `V3`; giữ `R12=200` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R2 | 100k → 100k | 1: HT_V1→HT_AB | Tải anode V1 EF86 nối nguồn decoupling `HT_AB` (tách `HT_V1` trong `RUDETUBE_R5.net`) (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R25 | 1k → 1k | 1: V2_G→V3_G; 2: V2A_G→V3A_G | Đánh số lại grid stopper nửa A đèn E88CC sang `V3A` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R26 | 1k → 1k | 1: V2_G→V3_G; 2: V2B_G→V3B_G | Đánh số lại grid stopper nửa B đèn E88CC sang `V3B` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R3 | 392k → 392k | 1: HT_V1→HT_AB | Điện trở lưới màn G2 V1 EF86 nối nguồn decoupling `HT_AB` (tách `HT_V1` trong `RUDETUBE_R5.net`) (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R4 | 1k → 2k8 | — | Đổi điện trở cathode V1 EF86 sang `2k8` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R5 | — → 150 | added | Khôi phục điện trở nối tiếp `C2=100u` ở cathode V1 (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R7 | 51k1 → 20k | 2: HT_V1→HT_AB | Hạ `R7` xuống `20k` từ `HT=290V` (`GroupDIY #45502 post #176`, `b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`); trong `RUDETUBE_R5.net` tách `R7A=44k` + `R7B=40k` cho 4-stage DK (`dưới 0.08 dB` AC delta) |
+| R8 | — → 330k | added | Khôi phục nhánh hồi tiếp đảo pha `R8=330k` từ `P_OUT` về `SUM_NODE` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R9 | — → 1M6 | added | Khôi phục điện trở hồi tiếp cục bộ `R9=1M6` từ anode V3 E88CC về `SUM_NODE` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, GroupDIY #45502 post #12-13) |
+| R_BLEED3 | 100k → — | removed | Gỡ cầu chia nguồn `HT_V3` giả định ở R3/R4 (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, post #176) |
+| R_G1 | — → 1M | added | Điện trở thoát lưới `1M` cho V1 EF86 (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R_G23 | 100k → — | removed | Thay bằng `R_G2_2=330k` cho lưới màn G2 V2 6AS6 (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R_G2IN | — → 1M | added | Điện trở thoát lưới `1M` tại đầu vào `P_DRIVE` wiper (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R_G2S | — → 1k | added | Grid stopper `1k` trước lưới G1 của V2 6AS6 (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R_G2_2 | — → 330k | added | Điện trở cấp lưới màn G2 cho V2 6AS6 (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R_G2_PK | 100k → — | removed | Gỡ nhánh cấp G2 riêng của Peak R4 (`cv-sqash-modes.jpg`) |
+| R_G3 | 10k → — | removed | Thay bằng `R_G2S=1k` theo schematic thật (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R_HT3 | 100k → — | removed | Gỡ điện trở hạ áp `HT_V3` giả định ở R3/R4 (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, post #176) |
+| R_IN1 | — → 2k2 | added | Nhánh nối tiếp phía HOT của Line Input Pad `2k2/220R/2k2` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, GroupDIY #45502 post #8) |
+| R_IN2 | — → 2k2 | added | Nhánh nối tiếp phía COLD của Line Input Pad `2k2/220R/2k2` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, GroupDIY #45502 post #8) |
+| R_INSH | — → 220 | added | Điện trở shunt `220 Ω` của Line Input Pad cân bằng (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, GroupDIY #45502 post #8) |
+| R_K3 | 2k2 → — | removed | Thay bằng `P_BIAS=10kA || R_MTR=2k5` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, post #127) |
+| R_L1 | — → 182 | added | Điện trở DCR nối tiếp cuộn `L1=100 mH`: `182 Ω` = DCR max datasheet Toko `181LY-104J` (`ds_toko_10rb`, R5v2 bên dưới; thay proxy `15 Ω` cũ) (`DigiKey TK4425-ND`, post #83) |
+| R_MTR | — → 2k5 | added | Điện trở shunt đồng hồ đo dòng Bias `2k5` song song `P_BIAS` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, GroupDIY #45502 post #127) |
+| R_OD1 | — → 330k | added | Bậc 1 cầu phân áp Overdrive 3 mức (`3x330k`, `b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R_OD2 | — → 330k | added | Bậc 2 cầu phân áp Overdrive 3 mức (`3x330k`, `b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R_OD3 | — → 330k | added | Bậc 3 cầu phân áp Overdrive 3 mức (`3x330k`, `b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R_OUTSH | — → 100k | added | Điện trở thoát DC sơ cấp biến áp ra `T2` sau `C5=10u` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R_P2 | — → 100k | added | Điện trở tải anode V2 6AS6 (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `MAJ1 V1.0 Mainboard BOM`) |
+| R_P3 | 100k → — | removed | Đổi tên ref theo tầng `V3→V2` thành `R_P2=100k` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R_PAD1 | 91k → — | removed | Thay bằng cầu Overdrive 3 mức `R_OD1..3 = 3x330k` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R_PAD2 | 10k → — | removed | Thay bằng cầu Overdrive 3 mức `R_OD1..3 = 3x330k` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| R_PK_DMP | 4k7 → — | removed | Gỡ điện trở giảm chấn Peak RC giả định ở R4; thay bằng `L1=100 mH + R_L1=182 Ω` (`cv-sqash-modes.jpg`, post #83) |
+| R_SHELF | 33k → — | removed | Gỡ điện trở shelf LPF giả định ở R4; LPF thật chỉ dùng tụ `C_LPF` (nguồn `68n`, netlist `680p`) (`GroupDIY #45502 post #217`) |
+| SW_FUNC | SP3T → — | removed | Tách thành tổ hợp công tắc `SW_MODE + SW_KSRC + SW_PKA + SW_PKB` mô phỏng 2x6 `TR/P1/PK1..PK4` (`cv-sqash-modes.jpg`) |
+| SW_KSRC | — → SPDT | added | Chọn nhánh cathode V2 `LO=C_K10 (TR/P1)` vs `HI=Peak LC (PK1..PK4)` (`cv-sqash-modes.jpg`) |
+| SW_MODE | — → SPDT | added | Chọn lưới màn G2 V2 `LO=V2_P (Triode)` vs `HI=V2_G2_FEED (Pentode/Peak)` (`cv-sqash-modes.jpg`) |
+| SW_OD | SPDT → SP3T | HI: T1_SEC→LPF_NODE; LO: PAD_OUT→OD_MID2; MID: —→OD_MID1 | Nâng công tắc Overdrive sang 3 vị trí (`LO=OD_MID2`, `MID=OD_MID1`, `HI=LPF_NODE`) (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| SW_PKA | — → SP3T | added | Chọn `C_PK1 (680n)` / `C_PK2 (470n)` / chuyển tiếp sang `SW_PKB` (`cv-sqash-modes.jpg`) |
+| SW_PKB | — → SPDT | added | Chọn `C_PK3 (220n)` / `C_PK4 (100n)` cho dải Peak (`cv-sqash-modes.jpg`) |
+| T1 | 1:1 → 1:1.5 | P_BOTTOM: IN_COLD→T1_P_BOT; P_TOP: IN_HOT→T1_P_TOP | Đổi sang biến áp vào `Sowter 3528 (1:1.5)` sau pad `2k2/220R/2k2` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, GroupDIY #45502 post #71); thông số `sync_map.tsv` là `PROXY`, B-H core unmeasured |
+| T2 | 2:1 → 4:1 | — | Đổi sang biến áp ra `Edcor XS1100` nối lại `4:1` (`GroupDIY #45502 post #78`); thông số `sync_map.tsv` là `PROXY`, B-H core unmeasured |
+| V1 | EF86 → EF86 | G: V1_G→T1_SEC | Nối thẳng thứ cấp `T1` vào lưới V1 EF86 (qua `RTERM=100k`, `R_G1=1M`, Zobel `C13/R1`) (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| V2 | — → 6AS6 | added | Đặt tầng méo 6AS6 đúng vị trí `V2` (giữa EF86 và E88CC; model 4-pin `UNVERIFIED`, thiếu `g3`, grid-current `PROXY ISG=1e-6 NG=1.5`) (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| V2A | E88CC → — | removed | Đánh số lại nửa A đèn E88CC từ `V2A` → `V3A` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| V2B | E88CC → — | removed | Đánh số lại nửa B đèn E88CC từ `V2B` → `V3B` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| V3 | 6AS6 → — | removed | Đánh số lại tầng méo 6AS6 từ `V3` → `V2` (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| V3A | — → E88CC | added | Đánh số lại nửa A tầng ra E88CC sang `V3A` (model `UNVERIFIED`, max 8.06% / med 3.04%, grid-current `PROXY ISG=1e-6 NG=1.5`) (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+| V3B | — → E88CC | added | Đánh số lại nửa B tầng ra E88CC sang `V3B` (song song `V3A`) (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`) |
+
+- Kết quả: R5 đã dựng khớp toàn bộ topology và trị số linh kiện chính từ archive GroupDIY `topic=45502` (`rude_tube_45502_full.md` + 14 ảnh schematic/BOM/PCB/PSU). Đã kiểm chứng tách nhánh nguồn `R7=20k || 10u` → `R7A=44k || 5u` (V1) & `R7B=40k || 5u` (V2) trong NGSpice đạt `dưới 0.08 dB` AC delta so với nhánh chung `HT_AB`. Quá trình build/audit DSP cho R5 đang được thực hiện riêng trong `dsp/source/*`.
+- Phương án đã bỏ: (1) Giữ trị số in nhầm `L1 = 100 uH` từ schematic gốc — đã sửa thành `100 mH` (`DigiKey TK4425-ND = Toko 181LY-104J`, post #83); (2) Giữ cấu trúc R4 tự suy diễn (`Edcor 1:1 / 2:1`, `R_SHELF=33k`, `R_PK_DMP=4k7`, `C_PK=1n5`, không NFB `R8/R9`) — đã thay toàn bộ bằng trị số mạch thật R5.
+- Bằng chứng chạy lại 2026-12-21 (N7, netlist `771c1a40`, DSP hiện hành; máy Linux 2 nhân, g++ 13.3, ngspice-42; kết quả xấu giữ nguyên, KHÔNG ACCEPT, không hạ ngưỡng):
+  - `evidence/audit4b_r5_1k.txt`, `evidence/audit4b_r5_5k.txt` (`audit-4b`, `-10/4/14 dBu`, 1 kHz và 5 kHz): null `-78.8/-73.3/-63.5 dB` và `-65.0/-64.5/-61.0 dB` (đạt ngưỡng -60 dB), alias `-83.2 dBc` tệ nhất ở 5 kHz/`14 dBu` (kết luận BỎ QUA).
+  - `evidence/verify_cpp_r5_p4dBu.txt` (`dk verify-cpp --oracle-spice`, `--os 2`, `+4 dBu`, 9 cấu hình): FAIL thật — null `P1 -58.0`, `TR_OD -39.6`, `P1_OD -33.5 dB` (cần từ -60 dB trở xuống); ngspice oracle PASS (`diff 0.0002 dB`). `evidence/verify_cpp_r5_m20dBu.txt` (`-20 dBu`): `P1_OD null -45.2 dB` FAIL, ngspice oracle `run simulation(s) aborted`. Nguyên nhân chưa xác định (lệch cố định theo cấu hình `P1_OD`, không phụ thuộc mức: nghi bảng tra hạng thấp `--table 2,3,256` ở nhánh `OD`/pentode); chưa sửa.
+  - `evidence/cpu_product.txt` (`os-pick --cpu-only --dsp dsp`): stereo `11.96–37.86% @ 48k`, `23.55–65.58% @ 192k` (knob mặc định, 15 kHz là nặng nhất; không phẳng giữa các tín hiệu).
+  - `evidence/os_pick_r5.txt` (`os-pick`, `--no-auto`, `4,14 dBu`, cầu monolithic không `--table`): `2x` worst NMR `+11.9 dB` FAIL, công cụ chọn `--os 4`; sản phẩm đang phát hành dùng `kOs=2` — chưa xử lý.
+  - Model: `E88CC` `evidence/curve_E88CC.txt` curve-check PASS (max `8.06%`, med `3.04%`); `EF86` `evidence/curve_EF86.txt` FAIL max `52.12%` (med `2.60%`, 40/216 điểm trên 10%, tệ nhất gần cutoff `Vg1=-3.5 V`) và `6AS6` `evidence/curve_6AS6.txt` FAIL max `63.10%` (med `5.24%`, 418/1588 điểm trên 10%, bỏ 845 hàng `Vg3` khác 0) — vẫn `UNVERIFIED`, `BỎ QUA` cho tới khi fit lại đường cong cutoff.
+
+## CPU (mỗi phiên bản DSP, cùng máy)
+
+| DSP | Netlist | CPU | Cách đo | Null với oracle |
+|---|---|---|---|---|
+| `dsp/source/rudetube_dk.h` (monolithic DK, 2x OS, 12 configs, 0 linearize) | `RUDETUBE_R4.net` (`c22cece7`) | Stereo Linux (`os-pick --cpu-only`): 48k `22.98–26.84%` (15k `33.37%`), 96k `23.01–27.73%` (15k `33.38%`), 192k `39.58–47.53%` (15k `60.02%`) | `gmk.py os-pick --cpu-only --dsp dsp` (`evidence/cpu_linux.txt`, `evidence/cpu_product.txt`) | `-88.9..-92.4 dB` @1 kHz (`evidence/audit4b_1000.txt`), `-64.9..-65.0 dB` @5 kHz (`evidence/audit4b_5000.txt`) vs Oracle 8x |
+
+## Trả lại từ DSP
+
+- `os-pick` (auto-linearize) đẩy `P_DRIVE=1, P_OUT=1` ở `-10 dBu` / `+6 dBFS` khiến 16x Oracle lỗi Newton `5275` mẫu do model đèn `EF86`/`6AS6`/`E88CC` trong `spice/models.lib` chưa có tham số dòng lưới dương (`GG/XI/CG`) để kẹp quá tải hở mạch (đã mở ở `## Gap`). Đã chạy `os-pick --no-auto` PASS ở `-30,-10 dBu` (`--os 2`, `+6 dBFS stable`).
+
+
+## R5 Final DSP & Audit-4b (`RUDETUBE_R5.net` `acf70ffb`, `gmk_dk_runtime.h` `8abe49e2`)
+- Bridge: `--cut T1_SEC,V2_G_IN,OUT_POT_W --os 2 --vfs-in 1.0 --vfs-out 4.0 --table 2,3,256 --table-fs 88200,96000,192000` (9 configs: `TR, P1, PK1, PK2, PK3, PK4, TR_OD, P1_OD, TR_LPF`).
+- `dsp/run.py check`: 5/5 PASS; silence floor `-169.3 dBFS` (`<= -120 dBFS`), 0 warnings (`-O3 -Wall -Wextra`), 0 NaN/Inf.
+- Stereo CPU (`reports/cpu_R5_daw_stress.txt`): 44.1 kHz `6.2–9.5%`, 48 kHz `7.0–10.3%`, 96 kHz `7.5–10.2%`, 192 kHz `14.6–21.0%`.
+- `audit-4b` vs 8x 4a Oracle (`reports/audit4b_R5_TR_1k.txt`, `audit4b_R5_P1_1k.txt`, `audit4b_R5_TR_OD_1k.txt`): null `-77.7` to `-78.4 dB`, H2/H3 `<= 0.1 dB`, alias `< -144.9 dBc` (kết luận BỎ QUA).
+
+## R5v2 — 2026-12-20: Studio Calibration (+4 dBu = -18 dBFS), 4 Hardware Upgrades, Zero-Spike P_DRIVE Runtime
+- **Netlist**: `netlist/RUDETUBE_R5.net` sha256 `16d60923` (`R_L1 = 182` ohm official Toko `181LY-104J` datasheet max DCR, `ds_toko_10rb`).
+- **Models**: `spice/models.lib` sha256 `3c60adc9`:
+  - `EF86`: 248-pt Philips/Valvo 1966 datasheet curve-fit (`sources/curves/EF86_curves.csv`, `Ia med=2.45%`, `Ig2 med=8.71%`, `UNVERIFIED` plot-digitized + `ISG/NG` proxy).
+  - `6AS6`: 2,512-pt GE+Raytheon datasheet curve-fit (`sources/curves/6AS6_curves.csv`, `Ia med=5.16%`, `Ig2 med=11.22%`, `UNVERIFIED` 4-pin + `ISG/NG` proxy).
+  - `E88CC`: retained JJ 26-pt curve-fit (`med=3.04%`, already optimal).
+- **Map**: `sync_map.tsv` sha256 `f1e0c4c2` (`T2_DCR_P = 208`, `T2_DCR_S = 60` official Edcor `XS1100` 4:1 spec, `ds_edcor_xs1100`; `T1_LM/DCR/K` and `T2_LM/K` remain honest `PROXY`).
+- **Bridge & Calibration**: `--cut T1_SEC,V2_G_IN,OUT_POT_W --os 2 --rs 150 --load OUT_HOT,OUT_COLD=10k --vfs-in 13.79 --vfs-out 13.79 --table-vin 0.8 --table 2,3,256 --table-fs 88200,96000,192000` (studio `-18 dBFS = +4 dBu`, `0 dBFS = +22 dBu`, matching Culture Vulture Super 15 `+4 dBu` nominal / `+22 dBu` MOL).
+- **Kit Runtime (`gmk_dk_runtime.h` sha256 `2ef0efd3`)**: Eliminated 1.50 MB `tblWork` eager blend in `tblRebindPot()` via on-the-fly 2-slice stencil blending (`tblInterpR2`), dropping live 5 Hz `P_DRIVE` sweep stereo CPU @ 48 kHz from `389–418%` (max block `1,090%`) to `8.25–12.01%` (flat vs static `7.36–11.05%`).
+- **Evidence**: `dsp/run.py check` 5/5 PASS; `evidence/cpu_r5_v2_pdrive_sweep.txt`; `evidence/audit4b_r5v2_TR_1k.txt` (`H2 -33.2/-33.2`, `H3 -46.9/-46.9`, `H4 -74.9/-74.9 dBc`, `=> BỎ QUA`); `evidence/audit4b_r5v2_TR_15k.txt` (alias `-101.1 dBc`, `=> BỎ QUA`).
+
+## R5v3 — 2026-12-20: 3 Circuit Fixes, GMK 0.16.31 RT-Safe Re-Bridge, TDD 3-Gate Green
+- **Netlist**: `netlist/RUDETUBE_R5.net` sha256 `771c1a40` (Builder 2a fixes: `T2` secondary polarity swapped `S_TOP=OUT_COLD S_BOTTOM=OUT_HOT`; `C_LPF` `68n` -> `680p`; `C5` `1u` -> `10u`). `P_BIAS RHEOSTAT 10kA` retained as-is (matches schematic GroupDIY #45502 post #127; `gmk/spice.py` treats `RHEOSTAT` simulation position linearly while `gmk/dk/common.py:_pot_skew` applies `10kA` taper for host knob travel).
+- **Models & Map**: `spice/models.lib` sha256 `3c60adc9`, `sync_map.tsv` sha256 `f1e0c4c2` (unchanged from R5v2).
+- **Re-Bridge & Headers**:
+  - `dsp/source/gmk_dk_runtime.h` sha256 `1e1ddcee` (GMK `0.16.31` RT-safe, deterministic `reset()`, stereo crossfade, pot smoothing stride `8 -> 2`).
+  - `dsp/source/rudetube_dk.h` sha256 `5fc90c68` (`--cut T1_SEC,V2_G_IN,OUT_POT_W --rs 150 --load OUT_HOT,OUT_COLD=10k --table 2,3,256 --table-fs 88200,96000,192000 --table-vin 0.8`, 9 configs: `TR, P1, PK1..4, TR_OD, P1_OD, TR_LPF`).
+  - `dsp/source/CompModel.h` sha256 `01b9905c`, `dsp/source/Params.h` sha256 `74479d64`, `dsp/source/Block.h` sha256 `32375016`.
+  - `dsp/source/net_consts.h` sha256 `3dadd363` (regenerated from `RUDETUBE_R5.net` `771c1a40`, replacing stale R4 `6c8d068a`).
+- **Verification**:
+  - `dsp/run.py check` (`dsp/CHECK_RESULTS.json`): **5/5 PASS**, `alloc=0 free=0 failures=0`, `daw_stress_44k: cpu=14.2% peak=0.14`, `latency=69` at `44.1/48/88.2/96/192 kHz`.
+  - `/tmp/tdd_3gate/tdd_3gate_harness.cpp` (`-O2 -Wall -Wextra -Werror`): **0 RED FAILURES**; `-fsanitize=address,undefined` smoke: 0 ASan/UBSan errors, 0 leaks.
+  - `r5v3_probe.cpp`: `prepare(48000,512) = 3825.51 ms`, wet impulse peak `+0.11211` @ sample `69` (`+` in-phase), 1 kHz `phase_diff=1.07°`, `Mix=0.5` `vs_inphase_sum=-0.00 dB`, `24 Hz vs 1 kHz = -0.63 dB`, `reset repeat max_abs_diff = 0.000e+00`.
+  - `evidence/audit4b_r5v3_TR_1k.txt` (`+10 dBu`, `--params '{"pot_P_DRIVE":0.15,"pot_P_OUT":0.15}'`): `gain B/A -0.163 dB`, `pha +0.01°`, `null -68.0 dB` (PASS, `=> GHI`), `H2 -33.2/-33.4`, `H3 -46.9/-46.9`, `H4 -74.9/-74.9 dBc`, alias `-136.2 @1014 Hz dBc` (kết luận BỎ QUA).
+  - `evidence/audit4b_r5v3_TR_15k.txt` (`+4 dBu`, `--params '{"pot_P_DRIVE":0.15,"pot_P_OUT":0.15}'`): `gain B/A -0.305 dB`, `pha -0.27°`, `null -46.5 dB` (PASS, `-96.3 dB` post gain+phase, `=> GHI`), alias `-148.9 @9000 Hz dBc` (kết luận BỎ QUA).
+
+## Wave 2B Upgrades (gmk_dk_runtime.h 895b639d, CompModel.h 1a217a36)
+- `gmk_dk_runtime.h` (`895b639d`): Deterministic binary disk cache (`gmk_tbl_v2`, 128-bit FNV-1a key + 64-bit word payload checksum + atomic temp rename + `GMK_TBL_CACHE=0` kill switch) + process-wide `std::shared_ptr` stage dedup (`prepare()` 48k warm disk 57.68 ms / in-process 2.11 ms; bit-exact null `0.000e+00`).
+- `CompModel.h` (`1a217a36`): Stride-1 pot smoothing (15 ms 1-pole, `1e-6` snap), equal-power (`sin`/`cos`) 12 ms mode crossfade (96k mode-switch CPU `130.1% -> 28.0%`), and constant-latency selectable `2x/4x` OS (`kOs=2, kOsMax=4`, `kLatencyOs=14`, `delta=0`, 15 kHz `-6 dBFS` aliasing improved `+8.66` to `+21.88 dB`).

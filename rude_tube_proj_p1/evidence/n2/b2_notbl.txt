@@ -1,0 +1,17 @@
+# silence     chainCalls=19200 fails=0 chain.maxit=3 chain.iters/call=3.000
+# -40dBFS     chainCalls=19200 fails=0 chain.maxit=8 chain.iters/call=3.230
+# -20dBFS     chainCalls=19200 fails=0 chain.maxit=14 chain.iters/call=4.716
+# -10dBFS     chainCalls=19200 fails=0 chain.maxit=25 chain.iters/call=6.674
+# 0dBFS       chainCalls=19200 fails=0 chain.maxit=24 chain.iters/call=6.676
+# clip+6dBFS  chainCalls=19200 fails=0 chain.maxit=28 chain.iters/call=6.404
+# 15k@-6dBFS  chainCalls=19200 fails=0 chain.maxit=38 chain.iters/call=15.403
+fs=48000 cfg=TR (ch0 only counters; ns = stereo host sample)
+silence     ns/spl=  3308.7 cpu%= 15.88 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 |
+-40dBFS     ns/spl=  3652.2 cpu%= 17.53 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[nwt] nwt/call=1.00 it/call=1.05 max=3 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.18 max=3 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=2 clip=0 |
+-20dBFS     ns/spl=  4714.6 cpu%= 22.63 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[nwt] nwt/call=1.00 it/call=1.83 max=4 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.88 max=6 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.00 max=4 clip=0 |
+-10dBFS     ns/spl=  6159.4 cpu%= 29.57 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[nwt] nwt/call=1.00 it/call=2.00 max=7 clip=0 | S3[nwt] nwt/call=1.00 it/call=2.79 max=12 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.89 max=9 clip=0 |
+0dBFS       ns/spl=  6333.3 cpu%= 30.40 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[nwt] nwt/call=1.00 it/call=2.34 max=9 clip=0 | S3[nwt] nwt/call=1.00 it/call=2.82 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.52 max=11 clip=0 |
+clip+6dBFS  ns/spl=  6095.3 cpu%= 29.26 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[nwt] nwt/call=1.00 it/call=2.38 max=7 clip=0 | S3[nwt] nwt/call=1.00 it/call=2.60 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=1.42 max=14 clip=0 |
+15k@-6dBFS  ns/spl= 12992.0 cpu%= 62.36 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[nwt] nwt/call=1.00 it/call=3.28 max=10 clip=0 | S3[nwt] nwt/call=1.00 it/call=6.84 max=16 clip=0 | S4[nwt] nwt/call=1.00 it/call=5.28 max=15 clip=0 |
+slowest/fastest = 3.927
+rc=0

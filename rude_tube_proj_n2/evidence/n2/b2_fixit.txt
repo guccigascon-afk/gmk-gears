@@ -1,0 +1,20 @@
+== FIXIT K=3
+fs=48000 cfg=TR (ch0 only counters; ns = stereo host sample)
+silence     ns/spl=  3419.5 cpu%= 16.41 
+-40dBFS     ns/spl=  3418.3 cpu%= 16.41 
+-20dBFS     ns/spl=  3484.9 cpu%= 16.73 
+-10dBFS     ns/spl=  5852.3 cpu%= 28.09 
+0dBFS       ns/spl=  5788.0 cpu%= 27.78 
+clip+6dBFS  ns/spl=  5734.0 cpu%= 27.52 
+15k@-6dBFS  ns/spl=  6090.3 cpu%= 29.23 
+slowest/fastest = 1.782
+== FIXIT K=6
+fs=48000 cfg=TR (ch0 only counters; ns = stereo host sample)
+silence     ns/spl=  5097.9 cpu%= 24.47 
+-40dBFS     ns/spl=  5131.9 cpu%= 24.63 
+-20dBFS     ns/spl=  5147.6 cpu%= 24.71 
+-10dBFS     ns/spl=  9289.7 cpu%= 44.59 
+0dBFS       ns/spl=  9180.6 cpu%= 44.07 
+clip+6dBFS  ns/spl=  8858.2 cpu%= 42.52 
+15k@-6dBFS  ns/spl=  9455.8 cpu%= 45.39 
+slowest/fastest = 1.855

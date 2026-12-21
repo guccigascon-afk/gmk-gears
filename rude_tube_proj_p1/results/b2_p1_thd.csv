@@ -1,0 +1,6 @@
+# gmk 0.16.31 spice thd | netlist netlist/RUDETUBE_R3.net sha256 6af5ed79 | set SW_OD=LO,P_DRIVE=0.05,SW_FUNC=HI,P_BIAS=0.5,P_OUT=0.1 | models spice/models.lib 4373ceac | map sync_map.tsv | load OUT_HOT,OUT_COLD=10k | rs 0
+# f 1000 Hz | in IN_HOT,IN_COLD out OUT_HOT,OUT_COLD | 30 periods, last 10 analysed | OPEN: - | models not VERIFIED (source and fit range in the .lib): 6AS6 UNVERIFIED, E88CC UNVERIFIED, EF86 UNVERIFIED
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-30,-6.462,23.538,-49.01,-76.16,-78.96,-80.89,-82.48,-83.81
+-20,3.533,23.533,-39.00,-73.23,-78.20,-80.08,-81.70,-82.97
+-10,13.486,23.486,-28.98,-62.64,-75.96,-78.04,-79.52,-80.95

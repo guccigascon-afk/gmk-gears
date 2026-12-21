@@ -1,0 +1,18 @@
+# sources/manifest.tsv — Gear Mod Kit WP1 source ledger (do not package sources/ binaries into releases)
+# NOTE: Original sources/raw/*.pdf binaries are external to this workspace archive (not bundled); extracted curves/specs and sha256 records are preserved in evidence/ and DECISIONS.md. GroupDIY topic=45502 full 10-page archive (rude_tube_45502_full.md) + 14 schematic/BOM/PCB/PSU images were supplied by the user in user_uploaded_files/.
+# id	kind	target	date	sha256	page	note
+emi_redd47_manual	file	sources/raw/EMI_REDD47_Manual.pdf	2026-12-18	8386a7e71416fd18a9d5a70f3fb875921b0b72732db0ec1c9d2eaf34ae520171	7	EMI REDD.47 Line Amplifier Manual Ref. REDD.M47 (pp.1-6) and Schematic REDD.47/C1/1 (p.7)
+gar_redd47_bom	file	sources/raw/Red47_BOM_DOC_v1.2.md	2026-12-21	c45da7792b5e2b449ee6182761717094699bc3d6d3b5beb42454e0cffebfad65	2-5	General Audio Research RED47 Tube Mic Preamp BOM+DOC v1.2 [21/12: lấy lại text từ Scribd, KHÔNG phải PDF gốc byte-identical; trang pdf cũ không còn khớp]
+ds_philips_ef86	file	sources/raw/EF86_Philips.pdf	2026-12-18	03c5b65212e2d8c5104ce53de870f0b9ee1296eecbc74d5897c5f4ef777d00af	1-5	Philips EF86 AF Pentode datasheet
+ds_philips_e88cc	file	sources/raw/E88CC_Philips.pdf	2026-12-18	8a3667a296df6e3a03443dd20bedf8458cee1418cd949e89993d5251a152fccb	1-36	Philips E88CC Double Triode datasheet
+chandler_redd47_ds	file	sources/raw/Chandler_REDD47_datasheet.pdf	2026-12-18	ae50edd84c9510eb1a7980b708baeba8641e9b0bf782f214b2d8a12d106d7c9f	1	Chandler Limited REDD.47 datasheet
+diyre_rude_tube	url	https://wiki.diyrecordingequipment.com/projects/rude-tube-distortion-effect/	2026-12-18	-	1	DIYRE Wiki Rude Tube Distortion Effect (REDD 47 based, Drive/Bias, Triode/Pentode/Peak, LPF, no NFB)
+ds_jj_e88cc	file	sources/raw/E88CC_JJ.pdf	2026-12-18	618f8260112c68509c90cf8a3869c3dfee1a6141815a148b2499647f2cf3de80	2	JJ Electronic E88CC/6922 datasheet (typical characteristics p.1, plate/transfer curves p.2)
+ds_tungsol_6as6	file	sources/raw/6AS6_TungSol.pdf	2026-12-18	b2aad613e3861a2dacdff690d8eca2f8bb33a3caea69a885cfea073f44a7b7ff	1-5	Tung-Sol 6AS6 Dual-Control Sharp-Cutoff Pentode datasheet (plate/screen/g3 curves)
+cv_ultra_manual	file	sources/raw/CVUltra_Manual.pdf	2026-12-18	a9905661e11faa10ce0c1510482fd22106e73d2c0e49da575d7c8801a6021a99	1-10	Thermionic Culture Vulture Ultra User Manual (6AS6 triode/pentode/distortion modes, Bias/Drive/LPF)
+sos_cv_review	file	sources/raw/SOS_CultureVulture_Review.md	2026-12-21	40f0164ac9eebe2feffe82219f06a5e10af9871dbbd6d959121c7a1f8e748868	1-3	Sound On Sound review of Thermionic Culture Vulture (6AS6 modes, distortion behavior) [21/12: lấy lại text từ soundonsound.com/reviews/thermionic-culture-culture-vulture, KHÔNG phải PDF in gốc; bản này không chứa dải 0.31-0.77 mA, dải đó dựa cv_ultra_manual p.5]
+cv2_product	file	sources/raw/CV2_Product.pdf	2026-12-18	fa2790fc8bfc061ea3c3151d5c89999eaf45d5dd3a4ce59430abed9ebb06920e	1	Thermionic Culture Vulture Mastering/V2 product sheet (specs, THD, controls)
+ds_ge_raytheon_6as6	url	https://github.com/pmsorhaindo/ModellingAudioProcessors/tree/HEAD/prototypes/fit6as6/data	2026-12-20	-	1	GE + Raytheon 6AS6/5725 digitized plate/screen curve dataset (4,015 pts -> sources/curves/6AS6_curves.csv)
+ds_toko_10rb	url	https://www.farnell.com/datasheets/4199.pdf	2026-12-20	-	1	Toko 10RB series 181LY-104J 100 mH inductor datasheet (DCR max 182 ohm, Qu min 100, SRF 90 kHz)
+ds_edcor_xs1100	url	https://edcorusa.com/products/xs1100	2026-12-20	-	1	Edcor XS1100 2+2:1+1 transformer datasheet (Rp=104+104 ohm, Rs=120||120=60 ohm, Ep max 7.5V, THD+N<0.01%)
+cv_super15_manual	url	https://www.thermionicculture.com/products/pdfs/CV15_Manual_3.pdf	2026-12-20	-	1	Thermionic Culture Vulture Super 15 manual (+4 dBu nominal, +18/+22 dBu MOL, 10k load)

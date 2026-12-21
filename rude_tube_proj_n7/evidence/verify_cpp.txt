@@ -1,0 +1,9 @@
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_gdrdlt5y
+# cmd: python3 -I ../../repo/VSTRIPX_FINAL_ALL-feat-v1-kit-and-vstripx/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R4.net --models spice/models.lib --map sync_map.tsv --in IN_HOT,IN_COLD --out OUT_HOT,OUT_COLD --gnd 0V --load OUT_HOT,OUT_COLD=10k --set SW_OD=LO,P_DRIVE=0.05,SW_FUNC=MID,P_BIAS=0.5,SW_LPF=LO,P_OUT=0.1 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R4.net sha256 c22cece7
+# mode: monolithic
+# dsp stamp: none (no dsp_src: in Gate)
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+MAIN        : null -160.49 dB (PASS <= -120 dB) | dc 6.8e-10 V (PASS <= 1e-4) | CPU   942.9 ns/spl (36.21% @ 384k,   2.8x RT) | nl=10 state=16 newton=1.12/3 | alias@15k  -58.3 dBc (re max(15k, 1k out))
+oracle ngspice: gain +23.531 vs +23.531 dB (diff 0.0000 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -101.8 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)

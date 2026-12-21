@@ -1,0 +1,12 @@
+# cmd: g++ -O2 -std=c++17 -I/tmp/n2/mp mph.cpp -o mph && ./mph 96000 7   # mp573_dk.h = gmk 0.16.31 dk emit MP573_R2.net (header sha8 8cc92406, runtime sha8 ceb723af; emit args are in the header comments: rs 150, load OUT_P,OUT_N=24k, gnd 0V)
+# cmd-note: the exact original command line was not recorded; header reconstructed 2026-12-21 from mph.cpp. Rerun: slowest/fastest = 11.949 (this file: 11.949, identical to 3 decimals). g++ flags -O2 are a reconstruction (hypothesis), not recorded.
+# MP573 MIC10 small-signal gain=0.99 (-0.1 dB), 0dBFS := out peak 22 V
+fs=96000 mono one model
+silence     ns/spl=   908.9 | newton calls/spl=1.000 iters/spl=1.000 max=1
+-40dBFS     ns/spl=  2240.5 | newton calls/spl=1.000 iters/spl=1.000 max=1
+-20dBFS     ns/spl=  2257.5 | newton calls/spl=1.000 iters/spl=1.708 max=6
+-10dBFS     ns/spl=  3037.0 | newton calls/spl=1.000 iters/spl=2.458 max=38
+0dBFS       ns/spl=  3435.1 | newton calls/spl=1.000 iters/spl=3.073 max=23
+clip(x2)    ns/spl=  4476.9 | newton calls/spl=1.000 iters/spl=4.363 max=30
+15k@-6dBFS  ns/spl= 10860.2 | newton calls/spl=1.000 iters/spl=10.090 max=33
+slowest/fastest = 11.949

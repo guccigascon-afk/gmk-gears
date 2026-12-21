@@ -1,0 +1,6 @@
+# source: https://worldwide.espacenet.com/patent/search?q=pn%3DGB895782A
+# class: patent  fetched: 2026-12-21  plan: -
+# capture: tool=kit-fetch status=BLOCKED attempts=direct:403:0B browser-ua:403:0B wayback:0:0B body_sha=9c172cb08482645414a19a5f20d988083ad98dfd8e2506cc1df5cf94aed6e9f5
+# ---
+URL https://worldwide.espacenet.com/patent/search?q=pn%3DGB895782A
+all attempts failed: direct:403:0B browser-ua:403:0B wayback:0:0B

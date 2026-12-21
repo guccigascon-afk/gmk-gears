@@ -1,0 +1,6 @@
+# gmk 0.16.31 ear | A results/b1_pre_ac.csv | B results/b1_post_ac.csv
+Gain/FR rộng băng (1 oct)     15.580 @      20 Hz  SỬA
+Đỉnh hẹp                       2.738 @      28 Hz  SỬA
+Dip hẹp                        8.517 @      20 Hz  SỬA
+Pha (20 Hz-20 kHz)           163.397 @      20 Hz  GHI (sửa nếu nhánh này cộng Blend)
+=> SỬA

@@ -1,0 +1,716 @@
+# source: https://uraltone.com/blog/redd-47-kuvallinen-rakennusohje/
+# class: build-thread  fetched: 2026-12-18  plan: PFFFE
+# capture: tool=kit-fetch status=200 via=direct attempts=direct:200:28080B text_bytes=28080 img_content=46 body_sha=43a7e862ce54e99271e3ae259fd92aeaf3b406155277ed6d665b7a089cb2a38a
+# quote: UralTone REDD.47 - Kuvallinen rakennusohje
+# img: sources/ev/S008_img2.jpg sha=e591b26462c8ac6cede5b0788dfccb0647ac87fc4e724334a9d5b04a9a17bdfc dims=42x28
+# img: sources/ev/S008_img3.jpg sha=9b1e7d478a3371c0a74b68ee66869bdf003630ddbabc1d209d72d63d0823dc04 dims=100x100
+# img: sources/ev/S008_img4.jpg sha=9812648c601594434e1cab74b18f91d30fe31335c971318cde007ffba13596e6 dims=1000x667
+# img: sources/ev/S008_img5.jpg sha=510f0c63608b2b33250777783c372dbfa277064646bc062e003cc891502796ac dims=1000x667
+# img: sources/ev/S008_img6.jpg sha=730e5eee71c34d21e8e0d3a21bf2d017d093c23fc74f9e5701e5be90bc110d2a dims=1000x667
+# img: sources/ev/S008_img7.jpg sha=edfb32dcd2cbdeca4f7d90e12a6cf710221de1b1b0c82dc4c458c18feb1b1715 dims=1000x667
+# img: sources/ev/S008_img8.jpg sha=ec1f1434cef7124f8d33c7077fd3b8a0aa9bfdaf3767d161a8774d34313bc02e dims=1000x667
+# img: sources/ev/S008_img9.jpg sha=9e3dc5ce5e29aac4daf74bf094ad71f82c56634ab0b1b25991eed06526e206c8 dims=1000x667
+# img: sources/ev/S008_img10.jpg sha=29af3834649ebe3090daff50f79bec9cf34471413ff61efc021dfe5010045e54 dims=1000x667
+# img: sources/ev/S008_img11.jpg sha=548472e33788b082070668da9215cf9b1a655772db7feed85b8779067abc37a0 dims=1000x667
+# img: sources/ev/S008_img12.jpg sha=6bf865bd275f21c00ebe8cf92e2d957a8892f0c66212038418d251e051896c38 dims=1000x667
+# ---
+UralTone REDD.47 - Kuvallinen rakennusohje - UralTone info
+ The store will not work correctly when cookies are disabled.
+Toggle Nav
+Haku
+ Haku
+ Laajennettu haku 
+ Haku
+ Oma tili
+ Oma tili
+Oma tili
+ Oma toivelista 
+ Kirjaudu sisään
+ Ostoskori
+ Valikko 
+Elektroniikan komponentit
+Kaapelit
+Audiokaapelit (metritavara)
+CU-lanka
+Kaapelointitarvikkeet
+Kangaspäälysteiset
+Kutistesukat / Eristesukat
+Lattakaapelit
+Teflon kaapelit
+PVC kaapelit
+Suojatut kaapelit
+Silikonikaapelit
+Verkkovirtakaapelit
+Kaapelisetit
+DATA kaapelit ja adapterit
+Kaikutankit
+Kiinnitystarvikkeet
+Jatkomutterit, ym. asennus
+Nippusiteet, johtokiinnikkeet
+Puuruuvit
+Ruuvit ja mutterit, M-kierre
+Teipit
+Ruuvit, mutterit, US-kierre
+Aluslevyt - prikat
+mutterit, M-kierre
+Kirjat
+Kondensaattorit
+Elektrolyyttikondensaattorit
+Keraamiset
+Kondensaattorisarjat
+Silver Mica
+Muovikalvokondensaattorit
+Tantaalikondensaattorit
+Öljykondensaattorit
+Kiinnitystarvikkeet
+Muut audio kondensaattorit
+Kondensaattorisetit vahvistimiin
+Kotelot
+Työstetyt pedaalikotelot
+Hammond 1401, 1402
+Hammond 1411
+Hammond 1455
+Hammond 1591 muovikotelot
+Hammond kotelot/chassis
+Hammond Sloped-sarja
+Hammond Walnut series
+Kotelotarvikkeet
+Kalvot ja tulosteet
+Jalat ja tassut
+Läpiviennit
+L-kiinnityspalat
+Kitaravahvistinkotelot / chassis
+Räkit ja tarvikkeet
+Räkkikotelot
+Paneelit
+Räkkiraudat
+Paneelit, valmiiksi porattu
+Kiinnitystarvikkeet
+Tarvikkeet ym.
+Räkkitelineet
+Valualumiinikotelot - Hammond
+Valualumiinikotelot - standardi
+Virtalähdekotelot
+Alumiinilevyt
+Kaikki kotelot listana
+Etulevyt ja kilvet
+Muut laitekotelot
+Studiolaitekotelot (VRSC)
+Kytkimet
+Jalkakytkimet
+Keinukytkimet
+Kiertokytkimet
+Liukukytkimet
+Muut kytkimet
+Painokytkimet
+Releet
+Vipukytkimet - economic
+Vipukytkimet
+Encoder
+Mikrokytkimet (TACT)
+Ledit, lamput, opto
+LED - perusledit
+LED - erikoisledit
+LED - superkirkkaat ledit
+Lamput (E10, Ba9...)
+LED kaulukset ja asennus
+Lamppukannat ja pidikkeet
+Merkkivalot - LED
+Merkkivalot
+Optot ja vactrol:t
+Valaisimet
+Liittimet
+Adapterit
+Banaaniliittimet
+DC- ja AC-liittimet
+DIN-liittimet
+Jakit (naaras)
+Plugit (uros)
+Jakit - varaosa
+Kaiutinliittimet
+Muut liittimet
+RCA liittimet
+Piirilevy- ja ruuviliittimet
+Puristusliittimet
+XLR liittimet
+George L ja Evidence solderless
+USB-liittimet
+Mikrofonit ja piezot
+Muuntajat ja kuristimet
+Ferriitit
+Hakkurimodulit
+Kelat
+Kuristimet
+Muuntaja tarvikkeet
+Muuntaja kotelot / pottaus
+Muuntajakuoret
+Muut audiomuuntajat
+Suomi->USA muuntajat
+Piensignaalimuuntajat
+Ulostulomuuntajat
+Fender vahvistimiin
+Hammond guitar series
+Hammond Easy Wire series
+Hammond ulostulomuuntajat
+UralTone ulostulomuuntajat
+Marshall vahvistimiin
+Muut ulostulomuuntajat
+Toroid ulostulomuuntajat
+Vox vahvistimiin
+inMADout ulostulomuuntajat
+Kaikki ulostulomuuntajat listana
+Verkkomuuntajat
+UralTone verkkomuuntajat
+Marshall verkkomuuntajat
+Hammond 300-sarja
+Muut verkkomuuntajat
+Rengassydänmuuntajat
+Fender verkkomuuntajat
+Hammond 260-sarjan muuntajat
+Hammond 290-sarja (kitaravahvistimiin)
+Vox verkkomuuntajat
+Hammond hehkumuuntajat
+inMADout verkkomuuntajat
+Indel verkkomuuntajat
+Hakkurit putkivahvistimille
+Kaikki verkkomuuntajat listana
+Kustomoidut verkkomuuntajat
+Piirilevymuuntajat
+Virtalähteet
+Pakkaus
+Paristot ja klipsit
+Potentiometrien nupit
+nupit, 6mm ruuvikiinnitys
+Nupit, 6.3mm ruuvikiinnitys
+Nupit, D-kiinnitys
+Nupit liukupotikoille
+Nupit rihlatulle akselille
+Nuppi tarvikkeet
+Potentiometrit ja trimmerit
+Potentiometrit
+25-100W potentiometrit
+Liukupotikat
+Trimmeripotentiometrit
+Audio attenuators
+Potentiometrisetit vahvistimiin
+Sulakepesät
+Sekalaiset efektiosat
+Sulakkeet
+Transistorit, Diodit, IC:t
+Diodit
+Diodisillat
+IC-kannat, ym.
+IC:t
+Jäähdytys ym.
+Transistorit
+NOS transistorit
+Zener-diodit
+Ohjelmointilaitteet
+Turretit, levyt, PCB...
+Juotosrimat yms
+Kytkentälevyt
+Piirilevyt (PCB) + tarvikkeet
+Turret, eyelet yms nastat
+Piirilevyt projekteihin (DIY)
+Koekytkentälevyt
+Tuulettimet
+Vastukset
+Hiilikalvovastukset
+Hiilimassavastukset
+LDR / NTC / PTC
+Metallikalvovastukset
+Metallioksidivastukset
+Tehovastukset
+Vastussarjat
+Wah Wah Osat
+Vahvistinkohtaiset varaosat
+Merkkikohtaiset varaosat
+Behringer
+Electro Harmonix
+Ibanez
+KORG
+Roland
+Työkalut
+Juotostarvikkeet
+Juotosasemat ja kolvit
+Juotostinat ja fluksit
+Juottimien kärjet
+Kolvin Kärkien puhdistus
+Juotosten korjaustyökalut
+muut juotostarvikkeet
+Mittarit ja tarvikkeet
+Pihdit ja leikkurit
+Ruuvimeisselit
+Kemikaalit
+UralTone vahvistinkehto
+Porat ja tarvikkeet
+Kuusiokoloavaimet
+Muut työkalut
+Putket
+12AT7 / ECC81
+12AX7 / 7025 / 5751 / 12AY7
+12AU7 / ECC82
+6922 / ECC88 / E88CC
+6SN7 / 6SL7
+Muut etuasteputket
+EL84 / 6BQ8
+6L6GC / 5881 / KT66
+6550 / KT88
+EL34 / 6CA7 / KT77
+Muut pääteasteputket
+Tasasuuntaajaputket
+Special- / radioputket / NOS
+Putkikannat
+Noval kannat
+Octal kannat
+Retainers / pidikkeet yms
+Muut kannat
+Sovittimet
+Muut putkitarvikkeet
+Putkilaatikot
+UralTone biasing tool
+TAD
+Putkisetit vahvistimiin
+NOS
+Special- 
+ radioputket 
+ NOS
+6L6GC 
+ 5881 
+ KT66
+EL84 
+ 6BQ8
+Kaiuttimet
+Celestion guitar
+Eminence Guitar
+Eminence Bass
+Eminence Diskantit, pillit
+Eminence Pro Audio
+Jensen
+B&C speakers
+SB Acoustics (HIFI)
+SB audience
+Sica
+WGS speakers
+Electro Voice
+UralTone kaiutinkaapit
+Palmer kaiutinkaapit
+PA / monitor kaiutinkotelot
+Korjaussarjat - reunukset
+Jakosuotimet
+Jakosuodinosat
+Kelat
+Kondensaattorit
+Vastukset
+Piirilevyt jakosuotimiin
+Tarvikkeet
+Akustointi ja vaimennus
+Kaiuttimien johdotus
+Torvet
+Monacor hifi
+Jupiter speakers
+Bassokitarakaiuttimet
+Muun merkkiset kaiuttimet
+Rakennussarjat
+UralTone Jr / Sr sarjat
+British rakennussarjat
+Pedaalirakennussarjat
+HI-FI rakennussarjat
+UralTone keinokuorma
+A/B, looppi, by-pass yms
+Kaiutinrakennussarjat
+Line out box rakennussarjat
+Tweed / Blackface Rakennussarjat
+Lapsille ja lapsen mielisille
+Studiolaiterakennussarjat
+Syna-rakennussarjat
+Bassovahvistimet ja -kaapit
+Muut rakennussarjat
+Etulevyt ja kilvet rakennussarjoihin
+Metallikotelot rakennussarjoihin
+Kotelot ja puupäädyt
+Kaapelirakennussarjat
+SB acoustics rakennussarjat
+Micro tube amps
+Pedal PCB
+Five Cats pedals
+C2C Electronics
+Guitar PCB
+Pedalboard rakennussarjat
+Soitinkauppa
+Efektit
+Bass effects
+Booster / EQ
+Envelope
+Fuzz
+Kanavanvaihtajat, A/B...
+Kuulokevahvistimet
+Loopperit
+Chorus - Flanger - Modulation
+Muut kitaraefektit yms
+Overdrive
+Synthesizer
+Wah-wah
+Kaapelit
+George L ja Evidence solderless
+Kaiutinkaapelit
+Kitarakaapelit
+Mikrofonikaapelit
+Muut audiokaapelit
+Kaikki valmiskaapelit listana
+Audio adapterit
+MIDI-kaapelit
+Keinokuormat
+Kielisetit
+Kitaratelineet
+Kirjat
+Slidet
+Studio / live
+Aktiiviset jakosuotimet
+DI-boksit
+Erottimet
+Kuulokkeet
+Mikrofoni standit
+Muut laitteet
+Splitterit ja mikserit
+Audioadapterit
+Gravity Standit ja tuotteet
+Synatarvikkeet
+Virtalähteet
+Plektrat
+Capot
+Soittimien hoitoaineet
+Viritysmittarit
+Soitinrakennus
+Hardware
+Hardware setit
+Jakit kitaroille
+kaapelit soitinrakennukseen
+Kytkimet kitaroihin
+Kirjat ja piirrustukset
+Johdotussarjat / valmiiksi johdotetut
+Maadoitusteipit ja lakat
+Soitinten mikrofonit
+Kondensaattorit kitaroihin
+Liimat
+Mikrofoniosat
+Muoviosat
+Otelautanauhamateriaalit
+Potikan nupit kitaroihin
+Potentiometrit kitaroihin
+Soitinrakennustyökalut
+Tallat
+Rungot ja kaulat
+Ruuvit ym. asennus
+Virittimet
+Pintakäsittely - puhdistus
+Nitrolakat
+Soitinten puhdistus
+Muut lakat
+Sellakat
+Pohjakäsittely
+Soitinten kiillotus
+Petsit
+Vahat ja öljyt
+Mastery tuotteet
+Satulat
+Plektrasuojat ja aihiot
+Pleksiaihiot
+Strato plektrasuojat
+TELE plektrasuojat
+LP plektrasuojat
+JM / JG plektrasuojat
+Basson plektrasuojat
+Tremolot / vibrat
+Otelautamerkit
+HALO
+Puut soitinrakennukseen
+Kaappi / Case tarvikkeet
+Alumiiniprofiilit
+Jalat
+Kantokahvat
+Kaiutin- ja vahvistinkotelot
+Kaiutinkotelot
+Vahvistinkotelot
+Kiinnitystarvikkeet
+Koristealuslaatat
+Mutterit (vahvistin, kaiutinkaappi)
+Ruuvit (kaiutin, vahvistin)
+Kulmaraudat
+Muut osat
+Logot
+Lukot ja salvat
+Pyörät
+Saranat
+Suojahuput vahvistimille
+Tolex, Grill cloth...
+Grill cloth / etukankaat
+Liimat ja maalit
+Piping
+Tolex / verhoilukankaat
+Bassorefleksiputket
+pintakäsittely ja liimaus
+Modulit
+SURE audiomodulit
+Vahvistinmodulit
+Kehitysalustat
+Joystickit - näppäimistöt - kytkimet
+Lämpötila - kosteus - paine
+Muita moduuleja ja antureita
+Näytöt (OLED- LCD- LED)
+Shieldit
+PWM ja moottoriohjaus
+Relekortit
+Gyroskoopit
+Opto (LED- hämäräkytkin ym)
+Kaasuanturit
+Kameramoduulit
+Virran - jännitteen mittaus
+Liike- - etäisyys- - asentoanturit
+Step down
+Step up
+Step up&down
+WiFi - LAN - GSM
+RFID
+Bluetooth
+Virtalähdemodulit ja levyt
+Näyttömodulit
+Koekytkentälevyt ja johdot
+Mittalaitemodulit
+Virtalähteet moduleille
+Powerbankit
+Kontrollerit
+DSP modulit
+Arylic DIY tuotteet
+Opetussarjat - opiskelu
+Hi-Fi
+Asteikkolangat, radioiden osat
+Etuvahvistimet, RIAA korjaimet
+Kaiutinliittimet
+Levysoittimien varaosat ja tarvikkeet
+RCA kaapelit
+Vahvistimet ja moduulit
+DSP (jakosuotimet / korjaimet)
+Arylic amps - streamers
+Kaiutinkaapelit (metrittäin)
+Valmiit kaiutinkaapelit
+Minidsp tuotteet
+verkkojohdot - jakajat
+Audiojakajat
+Pedaalilaudat ja tarvikkeet
+Pedaalilaudat ja kassit
+Virtalähteet pedaalilaudoille
+Pedaalilaudan johdotus (audio)
+Pedaalilaudan johdotus (virta)
+Pedaalien kiinnitys
+Pedaalilaudan johtojen kiinnitys ja tarvikkeet
+Kaapeliviuhkat
+CIOKS
+LEHLE
+Jalkakytkimien hatut
+Soulman pedalboards
+Evidence audio
+VanDamme
+Voodoo Lab
+Squareplug
+Pedaltrain
+NOISE GATE
+Pedaalit
+Lisätarvikkeet
+Custom Shop
+Kabinetit
+Pedaalit
+Hi-Fi
+Vahvistimet
+SYNA
+misc
+Poistonurkka
+Info-osio
+Ostaminen verkkokaupasta
+Myymälä
+Noudot
+Toimitusehdot ja takuu
+Asiakaspalautusopas
+Yksityisyys ja evästeet
+virhevastuuilmoitus
+Pikatilaus
+Tilauksen peruminen
+UralTone amplification
+Yhteystiedot
+Ota yhteyttä
+Maahantuonti
+Rekry
+Ohjeet ja keskustelupalstat
+Info-osio
+DIY-TONE
+Pääteputkiluokitukset
+Etuasteputkiluokitukset
+Soitinlaitehuolto
+UralTone soitinlaitehuolto
+Kirjaudu käyttäjätilille
+Blog / rakenteluohjeet
+English store 
+ Tili 
+ Asetukset 
+ Kieli
+ Suomi
+ English 
+ Etusivu 
+ Blog 
+ UralTone REDD.47 - Kuvallinen rakennusohje
+ UralTone REDD.47 - Kuvallinen rakennusohje 
+UralTone REDD.47 - Kuvallinen rakennusohje
+UralTone REDD .47 RACK on 1 tai 2 kanavainen mikrofonietuaste, joka pohjautuu Abbey Road studioissa käytettyjen REDD.51 miksauspöytien kuuluisaan REDD.47 etuasteeseen. Etuasteen soundia voi kuulla kaikissa levytyksissä, joita studiolla on nauhoitettu tammikuun 1964 ja kesän 1968 välillä. Kaikkein kuuluisimpina tietysti The Beatles nauhoitteet.
+UralTone REDD.47 kytkentä on yksinkertainen. Sisääntulon jälkeen on muuntaja, joka nostaa signaali- ja impedanssitason putkelle sopivaksi.  Ensimmäinen vahvistusaste on toteutettu Mullardin suunnittelemalla EF86 pentodilla ja ulostulo E88CC kaksoistriodilla, jonka molemmat triodit on kytketty rinnakkain. Ennen ulostuloa on taas muuntaja, joka tiputtaa ulostuloimpedanssin matalaksi. E88CC anodilta viedään takaisinkytkentäsignaali EF86 katodille. Takaisinkytkennän voimakkuutta voidaan säätää gain kiertokytkimellä ja fine gain potikalla. 
+Tässä artikkelissa käydään rakentamisen vaiheet läpi melko tarkasti. Kaikkia yksityiskohtia ei kuitenkaan käsitellä erikseen. Varsinainen rakentaminen tehdään layout-kuvaa ja osalistaa käyttäen. Kuvasarja toimiikin apuna lopulliseen toteutukseen ja opastaa oikean rakennusjärjestyksen. Tutustu huolella kuviin ja ohjeisiin ennen rakentamisen aloittamista — näin saat hyvän käsityksen siitä, millaisesta työstä on kyse.
+Noudata rakentamisessa aina layout-kuvaa ja osalistaa. Linkit näihin löytyvät alta. Päivitämme välistä sarjojen kytkentöjä ja ajan myötä näihin tulee aina parannuksia tai muutoksia esim. osien saatavuuden mukaan. Mahdolliset poikkeavuudet tämän ohjeen kuvasarjaan ovat mahdollisia. Mahdollisten muutosten kohdalla pyrimme lisäämään huomioita tämän ohjeen tekstiin.
+→ Katso UralTone REDD .47 1 or 2-channel all tube mic pre rakennussarja verkkokaupassamme ←
+REDD.47 Rack - Osalista - BOM - Bill of Materials
+REDD.47 Rack - Layout
+REDD.47 Rack - Schematics
+Tarkista aina ensin, että kaikki osat ovat mukana toimituksessa. Jos löydät puutteita ota yhteyttä sähköpostitse tai sivujen "ota yhtettä" lomakkeen kautta. Huomaa, että komponentit voi olla hiukan eri näköisiä kuin valokuvissa. Huomaa, myös että osien jännitekestot voi olla korkeampia kuin mitä listassa lukee. Pyrimme pitämään komponenttien mallit samoina, joten joudumme joskus huonon saatavuuden vuoksi vaihtamaan osan valmistajaa tai mallia. Eli jos jokin osa on hiukan eri värinen, älä säikähdä, jokaisessa komponentissa on tarvittavat arvot merkitty osan kylkeen. Lue osalistan huomiot tarkasti. Varmista myös, että sarjan mukana toimitetu paperiset ohjeet ovat samaa versiota kuin ylläolevissa linkeissä. 
+Artikkelin etuaste on rakennettu teräksiseen Adam Hall räkkikoteloon. Tässä vaihtoehdossa porattavaa on vähemmän, takalevy ja etulevy ovat valmiiksi työstettyjä ja painatettuja ja nämä sopivat suoraan korvaamaan kotelon alkuperäiset levyt. Painatetut paneelit ovat 1mm paksuja joten etulevyjä tulee asentaa riittävän tukevuuden aikaansaamiseksi kaksi päällekkäin taikka käyttää alkuperäistä etulevyä porattuna valmiin alla. Adam Hall kotelolle tehty etulevy on aina kahdelle kanavalle. 
+Toisena kotelovaihtoehtona on Hammond räkkikotelo. Tämä kotelo on laadukkaasti valmistettu, mutta edellyttää enemmän porauksia esim kaikki takapaneelin työstöt. Kotelo on valmistettu alumiinista joten tämä on hieman helpompaa työstettävää, takapaneelissa reikien koko ja muoto ovat tosin hieman haastavampia.
+Lista tarvittavista työkaluista on kirjattu nettikaupan tuotekuvaukseen.
+Huom: lue alla olevien neljän kuvan kuvatekstit läpi ennen aloitusta.
+Aloita merkitsemällä pohjaan tehtävät reiät piirilevyjen asentamista varten. Pystysuunnassa levyt tulevat kotelon keskelle jolloin sekä levyn ylä ja alalaidassa on riittävästi tilaa johdotukselle. Sivusuunnassa voi käyttää etupaneelia mitoituksen apuna. Kytkentälevyt tulevat etupaneelin mukaisesti keskelle per lohko. Kytkentälevyt kiinnitetään kulmista M3 ruuveilla ja korotuspaloilla.
+Kyktentälevyjen asennusreijät porattuna pohjalevyyn.
+Tässä ohjeessa pohjalevy on asennettu siten, että reunojen taitetut sivut osoittavat ylös / kotelon sisään päin. Jotta pohjaan ei jää koholla olevia ruuvin kantoja jotka naarmuttavat räkissä olevien laitteiden paneeleita, pohjan ruuvit voi senkata ja käyttää näissä uppokantaruuveja.
+Kääntämällä levyn nurin päin, pohjalevy siirtyy 5mm kotelon sisään jolloin upotuksia ei tarvitse tehdä.
+Huom: Pohjalevyn sivujen ruuvien reiät ovat epäsymmetriset, joten varmista oikea asennussuunta. Prototyypissä tämä jäi huomioimatta ja sivuun tuli porata uudet reiät. Suosittelemme koekasaamaan kotelon asentamalla sivut paikalleen.
+Poraa toiseen sivuun virtalähteen kiinnitysreijät. Käytä taas piirilevyä ja kompontentteja apuna reikien asemointiin. Kokonaisuuden sijainti on suunnilleen keskellä levyä, ehkä aavistuksen lähempänä etulevyä jos suinkin. Verkkomuuntajan johtimet ovat melko lyhyet ja kannattaa varmistaa, että johtojen pituus riittää muuntajalta verkkokytkimelle.
+Virtalähteen regulaattori ja mosfet-transistori kiinnitetään kotelon kylkeen, jolloin metallinen paneeli toimii jäähdytyslevynä. Taittamalla komponenttien jalat kuvan osoittamalla tavalla voi reikien paikat arvioida kohdalleen. Nämä osat voi jättää levyyn kiinni odottamaan asennusta. Huomioi etualalla olevan regulaattorin asennus: komponentin alle tulee läpinäkyvä mica-eristelevy ja mutterin sekä kotelon väliin tulee muovinen eristeprikka. Regulaatorin kotelo on jännitteellinen, joten se tulee eristää. Varmista ennen asennusta, ettei poraus on siisti, eikä komponentin kotelon ja levyn väliin jää metallipurua. 
+Siirrä kotelon osat sivuun ja lado ja juota virtalähteen piirilevyn vastukset. Vastuten arvot ovat merkitty värirenkain, näiden lukemiseksi voit käyttää Googlea (Resistor color code). Vaihtoehtoisesti vastusten arvot voi selvittää mittaamalla. Vastuksilla ei ole määrättyä asennussuuntaa joten nämä voi asentaa paikoilleen kummin päin tahansa. Suosittelemme kuitenkin käyttämään yhtenevää asennussuuntaa, jolloin arvojen lukeminen levyltä on helpompaa.
+Juota levylle diodit (D1-D5), tasasuuntaussilta (BR1) ja trimmeripotentiometrit. Diodeilla ja tasasuuntaussillalla on määrätty asennussuunta: Diodeiden koteloon on painatettu värirengas ja tätä vastaava raita löytyy painatettuna piirilevyltä. Tasasuuntaussillan + merkitty kytkentäjalka (pidempi kuin muut) suunnataan kuvassa oikeaan yläkulmaan + -merkillä merkittyyn suuntaan.
+Trimmerien arvot ovat merkitty koko + merkitsevät nollat -muodossa. 504 on arvoltaan 500k ja 502 5k. (Viimeinen numero ilmoittaa luvun perään lisättävien nollien määrän.)
+Juota sulakepesät levylle.
+Juota kondensaattorit levylle. C6 on muovikalvokondensaattori ja sen asennussuunnalla ei ole merkitystä. Muut ovat elektrolyyttikondensaattoreita ja nämä tulee asentaa oikein päin. Kondensaattorin miinusnapa on merkitty kotelon kylkeen painatetulla raidalla ja sen johdin on lyhyempi. Piirilevyllä miinusnapa on merkitty valkoisella painatuksella.
+Sama työvaihe kuin edellä toisesta suunnasta katsottuna.
+Kiinnitä kytkentälevy koteloon M3x10 korotuspaloilla ja ruuveilla. Juota regulaattorin ja mosfetin kytkentäjalat.
+Kiinnitä rengassydänmuuntaja levyyn ja johdota. Muuntajan alle ja metallisen kiinnityslevyn väliin tulee kumilevyt. Johtimien värit vaihtelevat riippuen muuntajan valmistajasta ym. Varmista, että kytket kuvassa kahteen alimpaan 235V toision ja ylimpään sekä keskelle tulevaan padiin 6.3V lähdöt.
+Huom: v1.4 layout ja osatoimitukset 03/2025 alkaen sisältävät verkkomuuntajan jossa on kaksi 115V sisääntuloa. 230V jännitteelle nämä kaksi käämiä kytketään sarjaan. Käämien tulee olla samassa vaiheessa, ts. mustalla raidalla oleva punainen johdin kytketään siniseen raidattomaan ja pää eristetään. Jäljelle jäävät raidallinen sininen ja raidaton punainen juotetaan virtakytkimelle. 
+Em. Kytkentä on piirretty uuteen layout-versioon.
+Lopuksi juota hyppylanka pisteiden AC ja F välille kuvan osoittamalla tavalla. Älä käytä suojaamantonta johdinta etteivät välissä olevat padit mene oikosulkuun.
+Virtalähteen voi siirtää nyt sivuun.
+Kokoonpano jatkuu varsinaisen etuvahvistinkytkennän kasaamisella. Juota levylle kaikki vastukset, asennussuunnalla ei ole väliä. Työ kannattaa aloitaa matalimmista 0.6W vastuksista. Kun levy käännetään juottamista varten. 
+Huomioi levyllä olevat väärät arvojen painatukset. Seuraa osalistan ja layoutkuvan ohjeita / arvoja.
+Mikäli rakennat kaksi kanavaa, toiselle kanavalle ei asenneta phantom virtalähteen osia. (Osanumerossa tunnus ph).
+Juota: 
+Phantom -virtalähteen diodi (huomioi asennussuunta / raidat)
+Phantom -virtalähteen regulaattori (asennus painatusten mukaisesti, kotelon viiste vastaa levylle painatettua kuvaa.)
+Asenna keraamiset-, muovikalvo- ja öljykondensaattorit. Näillä ei ole määrättyä asennussuuntaa. 400pF keraaminen kondensaattori tehdään kytkemällä 180pF ja 220pF kondensaattorit rinnan. Lähdön suuri 470nF öljykondensaattori toimitetaan ilman ilman suojasukkaa. Sarjan mukana toimitetaan tätä varten tarkoitettua läpinäkyvää kutistesukkaa. Kutistesukka estää metallisen rungon mahdollisesti aiheuttavia oikosulkuja levyllä tai sen vieressä olevilla osilla. Ko. kondensaattorin voi lopuksi kiinnittää levylle nippusiteillä. Tämä varmistaa ettei painava osa repeydy esim. kuljetuksessa irti.
+Laita öljykondensaattoreilta leikatut pitkät hyppylangat sivuun. Näitä tarvitaan myöhemmin.
+Juota phantomvirtalähteen trimmeri.
+Juota aksiaaliset elektrolyyttikondensaattorit levylle. Näillä on määrätty asennussuunta. Kondensaattorin plusnapa on merkitty koteloon tehdyllä uralla. Kohdista ura piirilevyn painatuksen mukaisesti.
+Viimeiseksi juota sisääntulon ja ulostulon muuntajat levylle.
+Tee toisen kanavan levy kuten ensimmäinen ja kiinnitä valmiit kytkentälevyt kotelon pohjalevyyn käyttämällä M3x10 korotuspaloja.
+Viimeisenä kokonaisuutena rakennetaan etupaneeli ja sen kytkentälevyt. Valmiiksipainattettu etupaneeli on 1mm alumiinilevyä eikä kestä yksin laitteen painoa asennettuna räkkiin. Etulevyn voi vahvistaa joko käyttämällä kotelon mukana tullutta poraamatonta etulevyä tai kerrostamalla kaksi 1mm etupaneelia päällekkäin. 
+Mikäli käytät poraamatonta levyä, merkitse porattavien reikien paikat käyttämällä etulevyä mallina. 
+Kun levy on porattu kiinnitä porattu levy ja etulevy toisiinsa kaksipuolisella teipillä tai pikaliimalla. Tee sama liimaus / teippaus siinäkin tapauksessa mikäli käytät kahta valmista etupaneelia päällekkäin. Tämä parantaa paneelin vääntöjäykkyyttä ja estää, ettei kulmat taitu auki.
+Lado ja juota etupaneelin vastukset.
+Huom: levylle on virheellisesti painatettu Rph1 ja Rph2. Näiden vastusten osanumerot ovat Rph4 ja Rph5. Molempien arvo on 6.8k.
+Levyllä RN1 merkitty komponentti on vastusverkko. Sarjan mukana saatetaan toimittaa joko ko. tarkoitukseen tehty osa, joka asennetaan siten, että yhteinen nasta (merkitty komponentin kylkeen) kohdistetaan erikseen kehystettyä neliön mallista padia vastaan. Vastusverkko voidaan myös tehdä erillisistä osista. Asenna ensin yksi vastus ylläolevan kuvan mukaisesti. Taita kytkentälanka suorakaiteen muotoon.
+Pujota loput neljä vastusta ensimmäisen vastuksen väliin jääneisiin padeihin ja juota nämä kiinni sekä levyyn että niiden yläpuolella kulkevaan lankaan.
+Juota keraamiset- ja muovikalvokondensaattorit levylle.
+Juota Cph1 merkitty elektrolyyttikondensaattori, huomioi asennussuunta / napaisuus.
+Taita kaikki kiertokytkimien ohjausnastat sivuun yllä olevan kuvan vasemmanpuolisen esimerkin mukaisesti.
+Irroita etulevyyn asennettavan potentiometrin ohjausnasta taittamalla tämä irti kärkipihdeillä. Valualumiini murtuu verrattain pienellä voimalla. Juota aiemmin syrjään otetut hyppylangat potentiometrin nastoille kuvan mukaisesti.
+Kiinnitä jakki / jakit etulevyyn. Jakin ja levyn väliin asennetaan eristyslevyt. Mikäli käytät alkuperäistä paksua etulevyä, jakin kierteet ovat liian lyhyet. Tällöin jakki eristetään etulevysta teipillä kuvan mukaisella tavalla. Asennuksen jälkeen varmista yleismittarilla (piippaus / ohmit) että jakin runko on sähköisesti irti.
+Aseta kiertokytkimet, potentiometri hyppylankoineen sekä vipukytkimet kytkentälevylle. Pujota vipukytkimien kierteisiin sekä tähtialuslevy, että tasainen prikka. Prikka asennetaan "väärin päin" siten, että sen taite osoittaa kohti kytkentälevyä.
+Työnnä paneeli kytkimineen ja potentiometreineen etupaneelin reikiin. Kiinnitä kaikki mutterit.
+Vipukytkimien asennuskorkeus jää hieman lyhyeksi, kytkentäjalat jäävät juotospuolella levyn tasalle. Oikaise kytkentälevy etulevyn suuntaiseksi ja juota kytkimet kiinni. Voit tarvittaessa irroittaa pirilevyn etulevystä ja juottaa vipukytkimet yläkautta.
+Käytä taas leikattuja kytkentälankoja ja juota jakki kiinni levyyn. Asennuksen voi tehtä jakin aukon kautta.
+Rakenna toisen kanavan levy samalla ohjeella. Kiinnitä lopuksi piirilevyt sekä virtakytkin ja merkkivalo paneeliin. Etulevy on toistaiseksi valmis.
+Kiinnitä takapaneelin osat kuvan (layoutkuvan) mukaisesti.
+Sama työvaihe kuin edellä. Huom varmista että XLR-liittimet ovat oikein (tyyppi ja aseennussuunta).
+Lopuksi laite johdotetaan. Koteloa ei kannata kasata vielä, sillä kasaamattomana työskentelytilaa on huomattavasti enemmän. Paneelit voi kuitekin nostaa aina tilapäisesti pystyyn, jolloin johtimien mitat voi arvioida tarkemin.
+Juota ensin etupaneelin ja varsinaisen kytkentälevyn väliin tuleva johdotus. Suojatussa mikrofonikaapelissa kuorittu suojasukka on kierretty nippuun ja suojattu kutistesukalla.
+Etupaneelin levyjen välille juotetaan phantom-syötön johdot. 
+Huom: älä juota kuvassa näkyvää levyjen välistä mustaa johdinta.
+Huom: PCB v1.1.1 insert pisteen maadoituksen kuparointi puuttuu:
+Juota hyppylanka INSG - OPT- padien välille tai juota insertjohto suoraan OPT- padiin.
+Juota takapaneelin ja etupaneelin välinen johdotus. Kun johdotus on valmis, takapaneelin, kuvasta katsottuna vasemman sivun ja etupaneelin voi kiinnittää pohjalevyyn.
+Johdota virransyöttö virtalähteen ja etuvahvistinkorttien ja maadoitusliittimen välille.
+Kiinnitä virtalähde ja juota verkkovirran sisääntulon johdotus. Huomioi aikaisemmin mainittu layout v1.4 johdotus. 
+Suojaa verkkovirran juotokset IEC-liittimen ja verkkokytkimen nastoilla kutistesukalla. Sukka tulee muistaa pujottaa johtimeen ennen juottamista.
+Sama työvaihe: Kytkentä näyttää nyt tältä. 
+Kiinnitä etupaneelin kiertokytkimiin ja potentiometreihin nupit. Laite on miltei valmis käynnistykseen ja virtoihin.
+Ennen sähköjen kytkemistä tarkista koko kytkentä kauttaaltaan. Lopputarkastuksessa tarkistetaan layout-kuvaa seuraten, että kaikki johdotukset on vedetty ja osat ovat ladottu oikein. Käytä tähän runsaasti aikaa. Virrattomasta vahvistimesta löytynyt virhe on usein helpompi korjata kuin virtojen kytkennän jälkeen. 
+Käy kytkentä läpi johto johdolta, osa osalta ja merkitse tarkistettu osa layout-kuvaan. Kun kaikki on todettu oikeaksi mittaa yleismittarilla sekä maadoituksen eheys ja poissulje virtalähteen oikosulut:
+Mittaa yleismittarin resistanssi-alueella: Toinen mittapää mihin tahansa runkoon, esim takapaneelin banaaniliittimeen ja toisella mittapäällä tarkista etuvahvistinkorttien kondensaattorien (C1), XLR liittimien pin 1 (huom ground lift kytkimen asento) sekä etupaneelin jakin rungon väliltä 0 ohm resistanssi. 
+Mittaa yleismittarin resistanssi-alueella: Resistanssi em kondensaattorien + ja - napojen väliltä. Tässä mittauksessa resistanssi on ensin pieni mutta asettuu useampaan sataan kilo-ohmiin. Malta odottaa mittarin asettumista. Pieni resistanssi, nolla tai vain muutamia kilo-ohmeja voi olla merkki mahdollisesta oikosulusta joka kannattaa etsiä ennen virtojen laittamista.
+Kun kaikki on tarkistettu ja mahdolliset virheet korjattu, laita kaikki kolme sulaketta sulakepesiin ja kytke virrat päälle.
+Säädä ensin phantom jännite 48V etuvahvistinlevyltä. Tämän jälkeen säädä virtalähteestä putkien hehkuille 6.3V ja anodijännite 305V:iin. Kun jännitteet ovat kohdillaan, sammuta virta ja työnnä putket kantoihin. Tarkista jännitteet kun laite on lämmennyt ja säädä nämä tarvittaessa kohdalleen.
+Mikäli laite ei toimi halutulla tavalla, tarkista layoutkuvan mittapisteiden jännitteet. Suuret poikkeamat yhdessä pisteessä paljastavat samalla vian paikan. Mittaukset tehdään aina putkien kanssa. Annamme myös tukea rakennussarjan ostajalle. Mahdollisten ongelmien kohdalla ota yhteyttä sähköpostitse tai nettisivujen palautelomakkeen kautta. Emme pysty antamaan teknistä tukea puhelimitse tai myymälässä.
+Toivotamme hyviä nauhoituksia ja soundeja uuden mikrofonietuasteen rakentajalle!
+ Kategoriat: UT Studiolaite-rakennussarjat 
+ Tunnisteet: REDD.47 & Mikrofoni etuaste 
+ Posted On: 19.6.2023 
+ Posted By: Mikko Kankaanpää
+ Leave a Reply
+Sorry, you must be logged in to post a comment.
+ Kirjaudu
+ Haku info-osiosta
+ Haku
+ Recent Posts
+ EL95 Stereo Micro Amp MKII - rakennusohjeet
+ UT Guitar Parts Strato-sähköt - kuvallinen rakennusohje
+ UralTone KAKSOISPISTE 6.5" hifi kaiutinrakennussarja - ohjeet
+ Lattakaapeliliittimen (IDC) puristaminen kotikonstein
+ Erik Konka Headphone Amp #1 - Ladattavat Dokumentit
+ Kategoriat
+ Artikkeleita 
+» UralTone laitearviot 
+» Uutisia 
+» Henkilökuvassa 
+» Oppaat 
+» Modifikaatiot 
+ Huoltogalleria 
+ Tervetuloa 
+ UKK - FAQ 
+» UKK - Vahvistimet ja kaiuttimet 
+» UKK - Putket 
+» UKK - Komponentit 
+ Uncategorized 
+ UT Rakennussarjat 
+» UT Rakennussarjojen yleisohjeita 
+» UT kitaravahvistinrakennussarjat 
+» UT hifi-vahvistinrakennussarjat 
+» UT HIFI-kaiutinrakennussarjat 
+» Ut Eurorack / syna rakennussarjat 
+» UT Studiolaite-rakennussarjat 
+» UT Pedaalirakennussarjat 
+» Muut rakennussarjat 
+» UralTone Jr galleria 
+ Vahvistinkuvat 
+» Boutique 
+ Yleistä infoa 
+ Oma toivelista
+ Viimeksi lisätyt kohteet
+ Lisää ostoskoriin
+ Lisää ostoskoriin
+ Poista tämä nimike
+ Siirry toivelistalle
+Sinulla ei ole tuotteita toivelistallasi.
+ Valitse kauppa
+ UralTone
+ Kassa 
+Facebook 
+YouTube 
+Instagram 
+Yksityisyys ja evästeet
+Hakusanat
+Laajennettu haku
+Tilaukset ja palautukset
+Ota yhteyttä
+Sivukartta
+ © 2013- URALTONE AMPLIFICATION OY 
+ This website uses cookies to improve your experience. By clicking “Deny”, you consent to the use of Necessary cookies only. You may also accept selected cookies only.
+ Estä
+ Accept Selection
+ Accept All
+ Comment 
+ Name 
+ Email 
+ Comment 
+ Post Comment

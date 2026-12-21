@@ -1,0 +1,19 @@
+# cmd: bash br.sh 0.8 b1   # = gmk.py dk bridge ... --cut T1_SEC,V2_G_IN,OUT_POT_W --os 2 --table-vin 0.8 --table 2,3,256 (br.sh in this folder; gmk from wN2); then: g++ -O2 -std=c++17 -I<outdir>/source h.cpp -o h && ./h 48000 0 7
+# cmd-note: the exact original command line was not recorded; header reconstructed 2026-12-21 from br.sh + h.cpp. Rerun with that command (new outdir /tmp/n2/dsp_v0b1, rudetube_dk.h sha8 d3f4d687): slowest/fastest = 4.390 (this file: 4.359, diff +0.7%, same order; per-level iteration counters identical). g++ flags -O2 are a reconstruction (hypothesis), not recorded.
+# silence     chainCalls=19200 fails=0 chain.maxit=1 chain.iters/call=1.000
+# -40dBFS     chainCalls=19200 fails=0 chain.maxit=2 chain.iters/call=1.177
+# -20dBFS     chainCalls=19200 fails=0 chain.maxit=2 chain.iters/call=1.882
+# -10dBFS     chainCalls=19200 fails=0 chain.maxit=8 chain.iters/call=4.789
+# 0dBFS       chainCalls=19200 fails=0 chain.maxit=19 chain.iters/call=5.174
+# clip+6dBFS  chainCalls=19200 fails=0 chain.maxit=19 chain.iters/call=4.798
+# 15k@-6dBFS  chainCalls=19200 fails=0 chain.maxit=30 chain.iters/call=10.597
+fs=48000 cfg=TR (ch0 only counters; ns = stereo host sample)
+silence     ns/spl=  1946.1 cpu%=  9.34 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.00 max=1 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+-40dBFS     ns/spl=  2186.4 cpu%= 10.49 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.18 max=2 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+-20dBFS     ns/spl=  2609.9 cpu%= 12.53 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S3[nwt] nwt/call=1.00 it/call=1.88 max=2 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+-10dBFS     ns/spl=  4700.6 cpu%= 22.56 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.01 max=3 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.78 max=6 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+0dBFS       ns/spl=  5009.6 cpu%= 24.05 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.36 max=3 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.81 max=16 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+clip+6dBFS  ns/spl=  4699.4 cpu%= 22.56 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=2.40 max=4 clip=19200 | S3[nwt] nwt/call=1.00 it/call=2.40 max=16 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+15k@-6dBFS  ns/spl=  8483.0 cpu%= 40.72 | S1[nwt] nwt/call=1.00 it/call=0.00 max=0 clip=0 | S2[TBL] nwt/call=2.00 it/call=3.24 max=5 clip=19200 | S3[nwt] nwt/call=1.00 it/call=7.36 max=16 clip=0 | S4[TBL] nwt/call=1.00 it/call=0.00 max=0 clip=0 |
+slowest/fastest = 4.359
+rc=0

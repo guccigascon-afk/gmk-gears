@@ -1,0 +1,6 @@
+# cmd: python3 -I ../../repo/VSTRIPX_FINAL_ALL-feat-v1-kit-and-vstripx/gearmodkit/kit/tools/gmk.py os-pick netlist/RUDETUBE_R4.net --models spice/models.lib --map sync_map.tsv --in IN_HOT,IN_COLD --out OUT_HOT,OUT_COLD --gnd 0V --load OUT_HOT,OUT_COLD=10k --set SW_OD=LO,P_DRIVE=0.05,SW_FUNC=MID,P_BIAS=0.5,SW_LPF=LO,P_OUT=0.1 --levels -30,-10 --no-auto --save evidence/os_pick_noauto.txt
+# gmk 0.16.31 os-pick | netlist netlist/RUDETUBE_R4.net sha256 c22cece7
+os-pick netlist/RUDETUBE_R4.net: NMR limit 0 dB, host 48000 Hz, V/FS 1/1, levels [-29.2, -9.2] dBFS ([-30.0, -10.0] dBu), signal = 85 dB SPL (assumption), error = product - 16x Oracle
+product: --set SW_OD=LO,P_DRIVE=0.05,SW_FUNC=MID,P_BIAS=0.5,SW_LPF=LO,P_OUT=0.1 ; SW_OD=LO,SW_FUNC=MID,P_BIAS=0.5,SW_LPF=LO,P_DRIVE=1,P_OUT=1 | --linearize - (Oracle: full circuit)
+  2x: worst NMR   -14.5 dB @   3308 Hz (cymbal noise 5-16 kHz @ -30 dBu, SW_OD=LO,SW_FUNC=MID,P_BIAS=0.5,SW_LPF=LO,P_DRIVE=1,P_OUT=1) | +6 dBFS stable | CPU 23.70 % | PASS
+=> os-pick: use --os 2 in dk bridge (lowest OS under the masking threshold on these signals; lone test sines not asked, see --strict)

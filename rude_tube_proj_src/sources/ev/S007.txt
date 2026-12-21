@@ -1,0 +1,107 @@
+# source: https://wiki.diyrecordingequipment.com/projects/rude-tube-distortion-effect/
+# class: web  fetched: 2026-12-18  plan: PC0B3
+# capture: tool=kit-fetch status=200 via=direct attempts=direct:200:1894B text_bytes=1894 img_content=5 body_sha=884b98b4990c90a22aef4d4c7d43618983a918ea70e92a480faff42be261387f
+# quote: The Rude Tube is a line-level, valve distortion unit based on the vintage REDD 47 microphone preamp.
+# img: sources/ev/S007_img1.jpg sha=2072d053b30e91d6db5ed56a1fbb590ed6d94cd5ae40af4fe11f4d4db85207a0 dims=1024x768
+# img: sources/ev/S007_img2.jpg sha=5215f68ddbef5a0e89a7ae40552b5a8aab2c6a64f6d0c7e6dc8adee6b571f922 dims=1024x768
+# img: sources/ev/S007_img3.jpg sha=db504a4e346612ff612881ecc0d78383602a56eb0b2e4d620e74da93e19d625b dims=1024x768
+# img: sources/ev/S007_img4.jpg sha=814ccb540c3830c03f2fb78223708d65008afa4947e80cda544699504533ac91 dims=2048x1536
+# ---
+Rude Tube Distortion Effect - DIYRE Wiki
+This is an archive of the DIYRE wiki which was updated from 2010-2020.
+ Skip to content
+ Primary Menu
+DIYRE Wiki
+Blog
+ Store
+ Blog
+ About
+ Close Menu
+Wiki
+Store
+About
+Search
+Categories 
+500/51x
+Component
+Case
+Discrete Opamp
+Front Panel
+Microphone Component
+Digital
+Controller
+Converter
+Dynamics Processor
+Diode Bridge Compressor
+FET Compressor
+Gate/Expander
+Misc Compressor
+Opto Compressor
+VariMu Compressor
+VCA Compressor
+Zener Compressor
+Effect
+Equalizer
+Guitar Amp
+American Amp
+British Amp
+Low Watt Amp
+Solid State Amp
+Guitar Pedal
+Boost Pedal
+Compressor Pedal
+Distortion Pedal
+EQ Pedal
+Fuzz Pedal
+Tone Pedal
+Tremolo Pedal
+Microphone
+Condenser Microphone
+Ribbon Microphone
+Mod
+Compressor Mod
+Converter Mod
+Microphone Mod
+Preamp Mod
+Monitoring
+Headphone Amp
+Metering
+Power Supply
+Preamp
+API Preamp
+Clean Preamp
+Configurable Preamp
+Jensen Preamp
+Misc Preamp
+Neve Preamp
+Tube Preamp
+Synthesizer
+Utility
+DI
+MS Matrixing
+Reamp
+Summing
+Zener Compressor
+Rude Tube Distortion Effect 
+Projects > Rude Tube Distortion Effect
+The Rude Tube is a line-level, valve distortion unit based on the vintage REDD 47 microphone preamp. The designer posted the schematic, and there are currently plans to make a run of PCBs.
+Features:
+Drive and bias controls
+Switch between triode, pentode, and peak filter modes
+DI input
+Switchable low-pass filter
+No negative feedback
+PCBs Include:
+Relay bypass
+Separate PSU board
+More Info:
+The designer’s original GroupDIY thread.
+Order PCBs on this GroupDIY thread.
+Category: Effect 
+Added by Peterson Goodwyn on January 29, 2012 and last modified by Peterson Goodwyn on January 29, 2012.
+Post navigation
+← Altec 1588B High-Gain Mod
+D-U87 Vintage Microphone PCB Set → 
+Comments are closed.
+ This wiki is a community project created by DIY Recording Equipment, LLC.
+ Support the wiki by contributing or by shopping at the DIYRE store.

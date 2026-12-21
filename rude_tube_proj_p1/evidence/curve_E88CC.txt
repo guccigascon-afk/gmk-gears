@@ -1,0 +1,4 @@
+# curve-check E88CC card sha256 26e274e4 csv sources/curves/E88CC_plate.csv sha256 229bf14d method missing
+# kind triode | max-err 10 | 26 points | models spice/models.lib
+# max_rel_err = 8.06% | median_rel_err = 3.04%
+=> PASS

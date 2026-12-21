@@ -1,0 +1,147 @@
+# source: https://amperatubes.com/tube/EF86/
+# class: datasheet  fetched: 2026-12-18  plan: PFEF2
+# capture: tool=kit-fetch status=200 via=direct attempts=direct:200:4704B text_bytes=4704 img_content=1 body_sha=d7ea277902f1f493bb0ce8d7613257f3cdbd51b146887541eb08317fe000294f
+# quote: The EF86 (6267) is a small-signal pentode designed specifically for low-noise audio preamplifier service
+# img: sources/ev/S006_img1.png sha=3339ac131bf294e7c1b915f1a46afeb8ccae9f3275fb1f674481dded4b62be05 dims=800x800
+# ---
+EF86 (6267, Z729) datasheet — pinout & specs | AmperatubesSkip to contentAmpera
+DesignArchiveLearnCompareMy projects
+SEARCH⌘K
+ENNoviceDARK
+Ampera
+Pentode · IHT · 9-pin Novalamperatubes.com/tube/EF86
+Home
+›
+Archive
+›
+EF86
+EF86 6267 Pentode Vacuum Tube
+PrintSave to favouritesShare
+PentodeHeater 6.3 V · 0.2 A9-pin NovalMullard·Telefunken 1955
+Pa maxPlate dissipation1 W
+Va maxMax plate voltage300 V
+μAmplification factor38
+gmTransconductance2.2 mA/V
+rpPlate resistance2.5 MΩ
+Load-line workshopSPICE modelsCatalogue photograph · EF86
+Photo credit unlisted in the catalogue.
+Datasheet (PDF)
+The EF86 (6267) is a small-signal pentode designed specifically for low-noise audio preamplifier service, with an internal shielding structure that minimizes hum and microphonics. It was the standard first-stage tube in high-end European hi-fi preamps and is the V1 tube in the Vox AC15 and AC30 Top Boost channels, defining their chimey, three-dimensional clean tone. With a voltage gain of approximately 200 in typical pentode operation, it provides more amplification than any dual triode but demands careful mechanical mounting to control microphonics. Mullard, Telefunken, and Amperex are the sought-after NOS makes; the tube's sensitivity to vibration remains its principal practical challenge in guitar amplifier service.
+EF86
+OverviewEF806SEF94
+Characteristics
+Using this tube
+Replace or compare
+Sources
+Editorial profile and context
+Characteristics
+HeaterIndirectly heatedSpecifications of EF86 — Heater
+Heater voltageVh6.3 Vⓘ
+Heater currentIh0.2 Aⓘ
+Limiting valuesDatasheet maximum ratings — not to be exceededSpecifications of EF86 — Limiting values
+Plate voltageVa max300 Vⓘ
+Screen voltageVg2 max200 Vⓘ
+Plate dissipationPa max1 Wⓘ
+Screen dissipationPg2 max0.2 Wⓘ
+Cathode currentIk max6 mAⓘ
+Grid resistorRg1 max10 MΩⓘ
+Peak plate voltageVao550 Vⓘ
+MechanicalSpecifications of EF86 — Mechanical
+Base9-pin Novalⓘ
+RaritySought-after
+Small signalDatasheet parameters at the reference operating point — not limitsSpecifications of EF86 — Small signal
+Transconductancegm2.2 mA/Vⓘ
+Plate resistancerp2.5 MΩⓘ
+Amplification factorμ g2–g138ⓘ
+CapacitancesSpecifications of EF86 — Capacitances
+InputCg1–all3.8 pFⓘ
+Grid–plateCg1–a0.05 pFⓘ
+OutputCa–all5.3 pFⓘ
+ datasheet cited · ≈ model or editorial reading · catalogue value, no citation attached yet · nothing invented
+Pinout9-pin Noval
+Catalogue assignments · orientation unverified
+1G2
+2IS
+3K
+4H
+5H
+6P
+7IS
+8G3
+9G1Open full pinout →
+Using this tube
+Applications
+Voltage amplifier
+Vox AC15 preampLeak Stereo 20 preamp
+Guitar amp
+Featured in these amplifiers
+Vox AC30 (Top Boost) →
+Vox AC15 →
+Classic circuits
+EF86 Pentode PreampPreamp StageLoad →
+EF86 low-noise pentode preamp stage. Used in Vox AC15/AC30 and many hi-fi phono stages. High gain with characteristic sparkle.
+SEVb 250V · Vg -2V · Vg₂ 140V · RL 100kΩMullard EF86 Datasheet / Vox AC15 Schematic
+Replace or compare
+Direct equivalents
+6267
+Z729
+Versus 6AH6
+μ -5%rp +400%Pd -69%Full comparison →
+Comparisons
+EF86 substitutes & replacement guide →
+Similar tubesView all →
+12SJ7Preamp
+307APower/Output
+310APreamp
+35LR6Sweep / Power
+47Power/Output
+4P1LPower (SET output) — DHT pentode
+5639Video / wideband (power)
+5654RF / Preamp
+Sources
+By Jean-Michel Falligan DevergneReviewed May 29, 2026Active model : Koren pentode
+Manufacturer datasheets
+6 manufacturer datasheets cross-checked for EF86 / 62676 verifiedShow the 6 datasheets
+Triode-connectedMazda-Belvu1968 (date 1-68)
+Vg1-5 V
+Ia4 mA
+gm2 mA/V
+µ33EF86 DatasheetLocal mirror · PDF
+SPICE models
+Revision and verification status
+SourceMullard·Telefunken
+Reviewed2026-05-29
+StatusDataModelCalc
+ModelKoren pentode
+SUB
+SPICE models
+1 downloadable · 1 engine-matching+
+Editorial profile and context
+Charactereditorial reading, not a measurement?Specifications of EF86 — Character
+Gain38%≈
+Power3%≈
+Drive0%≈
+Linearity81%≈
+History
+Introduced1955
+ManufacturerMullard·Telefunken
+EraGolden Age
+Listening folklore — not electrical data
+“The audio preamp pentode.”
+Tone depends on circuit, operating point, transformer, speaker and feedback.
+METRIX TESTER
+Test this tube on a Metrix
+Report an error
+Export
+Ampera — Vacuum Tube Design Companionamperatubes.com
+Ampera
+The vacuum tube design companion. From theory to circuit.
+ArchiveCompareLearnAbout
+315 tubes · 276 SPICE models · 55 guides
+Catalog updated · 2026-05-19
+Popular tubes
+12AX7EL346L6GCKT88300B12AU7EL846V62A35U4GAll 315 →
+Popular guides
+LoadlinesBiasingPush-PullSET designOutput transformersSPICE simulationAll 55 →
+ReferenceAll tubesAmp tube chartsCompare tubesSubstitutesDatasheetsGlossaryTube timeline|Version française
+Legal NoticeAccessibilityData qualityReport an error© 2026 Ampera. All rights reserved.

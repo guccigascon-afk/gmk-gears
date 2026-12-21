@@ -1,0 +1,6 @@
+# gmk 0.16.31 ear | A results/b3_func_MID.csv | B results/b3_func_HI.csv
+Gain/FR rộng băng (1 oct)     10.855 @     108 Hz  SỬA
+Đỉnh hẹp                       0.342 @      20 Hz  GHI (ABX nếu cần)
+Dip hẹp                        0.065 @     698 Hz  BỎ QUA
+Pha (20 Hz-20 kHz)            31.445 @    1582 Hz  GHI (sửa nếu nhánh này cộng Blend)
+=> SỬA
