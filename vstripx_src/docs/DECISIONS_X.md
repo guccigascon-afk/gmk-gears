@@ -1,4 +1,4 @@
-# V-STRIP X 0.1.0-r5 (kit 0.16.1; r3 gate table below is historical) | Sổ
+# V-STRIP X 0.1.0-r5 (kit 0.16.31, runtime e9ad4ad8; r3 gate table below is historical) | Sổ
 
 Strip = composition of locked donors. No netlist of its own: each block keeps its donor's netlist/ledger. Gate here = donor
 byte identity + per-block identity gates + strip gates. Evidence: `evidence/` (source sha of all `source/*` = 20caf8b6 at
@@ -122,6 +122,7 @@ LA502 GR theo tần số: hardware 10 / 5,5 / 2,5 dB ở 1 / 10 / 20 kHz (cực 
 ## 2026-12-15 · TS500 class-A output (đồng bộ donor)
 Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, verify_x PASS (`evidence/verify_x_classA_20261215.txt`). Âm ở mức nóng đổi: hết kẹp một phía.
 
-## 2026-12-22 · Wave 2 runtime & TS500 C54/C64 sync (`gmk_dk_runtime.h=f58b3ff7`)
-- Đồng bộ `gmk_dk_runtime.h` (`f58b3ff7`), `mp573_dk.h` (`dc8fd130`), `mp573_trim.h` (`33a50951`) và `ts500/{ModelData.h,RawBlocks.h}` (C54/C64 pole + `resetTape` `clr(t.u12)` trong `Strip.h`): `cmp` và `same_files.py` PASS trên GitHub Actions CI.
-- Ghi chú chứng cứ: các số chạy cục bộ trước đồng bộ C54/C64 (không có file log riêng trong `vstripx_src/evidence/`) được thay bằng kết quả kiểm tra trực tiếp của GitHub Actions CI trên PR #8 (`ctest`, `verify_x.py`, `sound_probe.py`, `same_files.py`, `bench`, `pluginval` s10, ASan/UBSan).
+## 2026-12-22 · Wave 2 runtime sync (`gmk_dk_runtime.h=f58b3ff7`)
+- Đồng bộ `gmk_dk_runtime.h` (`f58b3ff7`), `mp573_dk.h` (`dc8fd130`), `mp573_trim.h` (`33a50951`): `cmp` 7/7 OK, `same_files.py` PASS.
+- Release Linux (JUCE 8.0.12): `ctest` 3/3 PASS (`native_check`, `sc_check`, `callback_check`), `verify_x.py` PASS (`polarity-null -137.72 dB`, `sc-audio 0.0000 dB`), `sound_probe.py` rc=0, `bench 48000 5` = `18.322%` (<= 35%), `pluginval` strictness 10 (`xvfb-run -a`) SUCCESS.
+- ASan/UBSan: `native_check` và `sc_check` PASS (`callback_check` vượt ngưỡng 10 phút trên VM 2 core).
