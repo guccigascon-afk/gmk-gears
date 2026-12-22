@@ -72,7 +72,7 @@ inline constexpr double kInputDcHz=1.0;   // unused since 0.1.6 (T1 magnetising 
 // inductive reactance and core saturation"). Evidence: Sound Skulptor forum (JPK reference unit + 4 builders), see
 // tests/bench_jpk.cpp and Project doc claude/TS500_HW_EVIDENCE_FORUM.md.
 // Circuit layer (HD1 linear, pending HD1 value in netlist):
-//   kHeadC [FIT on JPK TP3/TP2 1 kHz]: coil divider rho = c Zf_inf Y(s) -> Rdc ~1.1 ohm, 7.4 mH @100 Hz, 3.6 mH @ 1 kHz.
+//   kHeadC [FIT on JPK TP3/TP2 1 kHz]: coil divider rho = c Zf_inf Y(s) -> Rdc ~1.1 ohm, 7.4 mH @100 Hz, 3.6 mH @1 kHz.
 // Target-fit layer (UNVERIFIED, switch kHd1CoreFit / RawBlock::coreFit):
 //   kCoreSatH [FIT 0.1.4: least squares on Christoph tilt + 5-unit SAT Mid/Lo, Hi/Lo]: tanh saturation of the core.
 //   Data constrain Hs >= ~1.4 only (cost flat above 1.7): HD1 is near-linear in TP2 2-6 VAC; above that extrapolated.
