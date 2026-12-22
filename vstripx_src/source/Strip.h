@@ -95,7 +95,7 @@ struct Voice {
         vdl::RawBlock::clr(t.loC6); vdl::RawBlock::clr(t.loC7);
         vdl::RawBlock::clr(t.hiC6); vdl::RawBlock::clr(t.hiC7);
         vdl::RawBlock::clr(t.midC6); vdl::RawBlock::clr(t.midC7);
-        vdl::RawBlock::clr(t.de);
+        vdl::RawBlock::clr(t.de); vdl::RawBlock::clr(t.u12);
         for (int k = 0; k < 3; ++k) {
             vdl::RawBlock::clr(t.cut[k]); vdl::RawBlock::clr(t.boost[k]); vdl::RawBlock::clr(t.lp[k]);
             t.on[k] = t.bon[k] = t.lon[k] = true;

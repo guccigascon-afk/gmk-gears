@@ -9,6 +9,7 @@
 
 namespace vdl {
 inline int gmkPots(const Targets& t, char* buf, int n) noexcept {
+    if (!buf || n <= 0) return 0;
     const float d = std::isfinite(t.driveDb)
                         ? std::clamp(t.driveDb, ts500::kDriveMinDb, ts500::kDriveMaxDb)
                         : 0.0f;
@@ -31,9 +32,9 @@ int main(int argc, char** argv) {
         const std::string k(argv[i], static_cast<size_t>(eq - argv[i]));
         if (k == "drive" && v >= -24.0f && v <= 36.0f) t.driveDb = v;
         else if (k == "output" && v >= -48.0f && v <= 24.0f) t.outputDb = v;
-        else if (k == "mode" && v == static_cast<int>(v) && v >= 0 && v < vdl::kModes) t.mode = static_cast<int>(v);
-        else if (k == "speed" && v == static_cast<int>(v) && v >= 0 && v <= 2) t.speed = static_cast<int>(v);
-        else if (k == "eq" && v == static_cast<int>(v) && v >= 0 && v <= 2) t.eq = static_cast<int>(v);
+        else if (k == "mode" && v >= 0.0f && v < static_cast<float>(vdl::kModes) && v == static_cast<float>(static_cast<int>(v))) t.mode = static_cast<int>(v);
+        else if (k == "speed" && v >= 0.0f && v <= 2.0f && v == static_cast<float>(static_cast<int>(v))) t.speed = static_cast<int>(v);
+        else if (k == "eq" && v >= 0.0f && v <= 2.0f && v == static_cast<float>(static_cast<int>(v))) t.eq = static_cast<int>(v);
         else if (k == "bypass" && (v == 0.0f || v == 1.0f)) t.bypass = (v == 1.0f);
         else if (k == "measurement" && (v == 0.0f || v == 1.0f)) t.measurement = (v == 1.0f);
         else return 2;
