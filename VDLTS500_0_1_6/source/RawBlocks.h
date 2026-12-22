@@ -13,7 +13,7 @@
 namespace vdl {
 using ts500::ClampBank;
 struct RawBlock {
-    ts500::Bq dcIn,pre,loC6,loC7,hiC6,hiC7,midC6,midC7,cut[3],boost[3],lp[3],de;
+    ts500::Bq dcIn,pre,loC6,loC7,hiC6,hiC7,midC6,midC7,cut[3],boost[3],lp[3],de,u12;
     ts500::InputTransformer t1;ts500::CoilCurrent coil;ts500::CoreHysteresis core;ts500::HeadError headErr;
     const vdl341::Curve* stage[kModes]{};const vdl341::Curve* railBuf=nullptr;vdl341::Adaa2 adaa[kModes],aMid;vdl341::Fir3 fir,firMid;
     // 14/12: Mid is clamp ADAA2 -> C6/C7 -> rail ADAA2 -> droop FIR (3 samples at the OS rate + the shared FIR);
@@ -47,6 +47,7 @@ struct RawBlock {
         for(int k=1;k<3;++k){const double C2=kLpC2[k],A1=R33*(C35+2*C2),A2=R33*R33*C2*(C38+C35);
             lp[k].setLP2matched(1.0/std::sqrt(A2),std::sqrt(A2)/A1,fs);}
         {const double g=R36/R35,t1=R37*C39;de.set2(g,g*t1,0,1,t1+R36*C40+R36*C39,t1*R36*C40,fs,wHf);}
+        {const double t=R40*(C54+C64);u12.set1(1.0+R40/R39,t,1.0,t,fs,wHf);}   // U12a non-inv + C54/C64 47p feedback pole
         for(int k=0;k<3;++k)on[k]=bon[k]=lon[k]=true;
         coil.prepare(fs,headC);core.prepare();headErr.prepare(fs,headC);
         for(int m=0;m<kModes;++m)stage[m]=&bank.stage[m].curve;
@@ -89,7 +90,7 @@ struct RawBlock {
         double l=0;for(int k=0;k<3;++k)if(lw[k]>0){if(!lon[k]){clr(lp[k]);lon[k]=true;}l+=double(lw[k])*lp[k].run(bump);}else lon[k]=false;   // U10b
         const double tp6=de.run(l);                                // U11a
         if(tap){tap[0]=v;tap[1]=vu2;tap[2]=pb;tap[3]=bump;tap[4]=l;tap[5]=tp6;}
-        const double tp7=2.0*double(p2)*tp6;                       // P2 (OUTPUT) + U12a x2
+        const double tp7=u12.run(double(p2)*tp6);                  // P2 (OUTPUT) + U12a (x2, C54/C64 47p)
         constexpr double kZ=kT2PriDcr+kT2SecRefl,kK=1.0+kT2PriDcr/kT2SecRefl;   // T2 seen from TP7
         const double vneg=std::max((kClassAIq+im/kK)/(1.0/kZ+1.0/R40),0.5);      // Q1 cut-off level with the stored current
         const double ca=tp7>=0?rail(tp7,kClassAPosV,kClassAKnee):-rail(-tp7,vneg,kClassAKnee);          // Q1 / U13 class-A limits
