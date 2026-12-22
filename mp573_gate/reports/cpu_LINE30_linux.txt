@@ -1,5 +1,5 @@
 # netlist netlist/MP573_R2.net sha256 42b27d1c
-# dsp sha256 dsp/source/gmk_dk_runtime.h=37340a63 dsp/source/mp573_dk.h=dc8fd130 dsp/source/mp573_trim.h=33a50951 spice/models.lib=bcbf996b
+# dsp sha256 dsp/source/gmk_dk_runtime.h=f58b3ff7 dsp/source/mp573_dk.h=dc8fd130 dsp/source/mp573_trim.h=33a50951 spice/models.lib=bcbf996b
 # cmd: g++ -O3 -std=c++17 -Idsp/source dsp/bench/cpu_bench.cpp -o /tmp/mp573_cpu_bench && /tmp/mp573_cpu_bench
-# note: 21/12 rerun runtime 37340a63 (4-core VM). Same definition as G2 (DK core MIC10 fit, 1 channel, 1 kHz 0 dBu, internal 96k, min of 5, no JUCE oversampler). 3 runs: 15.46/15.40/15.41%. Interleaved on same VM vs 20641ceb (15.51/15.41% vs 37340a63 15.62/15.51%): zero runtime regression (evalDc/swapDynWithDc only runs at init/gainAt); absolute delta vs earlier 7.95% is host CPU speed.
-rate 48000: 15.40% @ 48k
+# note: 22/12 Wave 2 rerun runtime f58b3ff7 (Linux, under flock). Same definition as G2 (DK core MIC10 fit, 1 channel, 1 kHz 0 dBu, internal 96k, min of 5, no JUCE oversampler). 3 runs: 7.69/7.82/7.79%.
+rate 48000: 7.69% @ 48k
