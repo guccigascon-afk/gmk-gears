@@ -6,3 +6,6 @@ __pycache__/
 _kit/
 gearmodkit/
 .gmk_bak/
+*_lp.wav
+*.tmp
+*.bak*
