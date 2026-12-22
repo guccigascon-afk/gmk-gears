@@ -47,7 +47,7 @@ inline constexpr double kOutStageGain=4.0;
 //  T2 magnetising current im builds a DC bias when clipping is one-sided, so the swing re-centres by itself.
 //  kT2Lm = 10 H is the same PLACEHOLDER the Oracle uses (T2 part unmeasured); RL = 10k (typical balanced input) [U].
 // P2 (OUTPUT, 10kB) sits before U12a: plugin output <= 0 dB acts as P2.
-inline constexpr double R42=39,R40=5600,R43=1000,kT2PriDcr=5.2,kT2SecDcr=23.0,kLoadAssumed=10000,kT2Lm=10.0;
+inline constexpr double R39=5600,R42=39,R40=5600,R43=1000,C54=47e-12,C64=47e-12,kT2PriDcr=5.2,kT2SecDcr=23.0,kLoadAssumed=10000,kT2Lm=10.0;
 inline constexpr double kClassAIq=1.25/R42;
 inline constexpr double kT2SecRefl=(kT2SecDcr+R43*kLoadAssumed/(R43+kLoadAssumed))/4.0;
 inline constexpr double kClassAPosV=10.3;
