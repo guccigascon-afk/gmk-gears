@@ -1,0 +1,6 @@
+none | RTSan rc=0 clean sum 4.87682 | rt_guard rc=0 alloc=0 free=0 sum 4.87682
+malloc | RTSan rc=43 Intercepted call to real-time unsafe function `malloc` in real-time context! | rt_guard rc=1 alloc=96 free=0 sum 4.87682
+mutex | RTSan rc=43 Intercepted call to real-time unsafe function `pthread_mutex_lock` in real-time context! | rt_guard rc=0 alloc=0 free=0 sum 4.87682
+fopen | RTSan rc=43 Intercepted call to real-time unsafe function `fopen` in real-time context! | rt_guard rc=0 alloc=0 free=0 sum 4.87682
+usleep | RTSan rc=43 Intercepted call to real-time unsafe function `usleep` in real-time context! | rt_guard rc=0 alloc=0 free=0 sum 4.87682
+new | RTSan rc=43 Intercepted call to real-time unsafe function `malloc` in real-time context! | rt_guard rc=1 alloc=192 free=0 sum 4.87682

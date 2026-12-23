@@ -1,0 +1,15 @@
+simd|fast math simd header;vectorized exp log avx2;newton solver simd;simd wrapper c++20
+oversampling|polyphase halfband;oversampling audio library;adaa antialiasing;resampler simd
+netlist2cpp|circuit to dsp;guitar pedal simulation c++;tube amp simulation c++;state space circuit audio;analog circuit emulation plugin
+bom|bom checker electronics;component list diff;bom validation
+op-compare|bias point check;spice measurement assert;dc operating point python
+opto-xfmr|audio transformer spice;output transformer model;photoresistor model;opto compressor model;saturation core model fit
+profiling|perf stat c++ library;dsp benchmark;realtime audio profiler;hyperfine
+juce-template|audio plugin boilerplate;vst3 template cmake;juce cmake ci
+validate|audio plugin test harness;clap validator;audio null test;audio measurement cli;thd analyzer
+listening|ab test audio plugin;loudness matched ab;abx comparator
+evidence|artifact manifest hash;claims evidence yaml;agent proof of work verification
+mcp|pspice mcp;vst mcp;schematic mcp;oscilloscope mcp
+erc|netlist checker;schematic review agent;circuit review skill
+sources|gear schematic collection;tube datasheet;wayback download cli
+netimage|circuit image to spice;schematic digitization;netlistify

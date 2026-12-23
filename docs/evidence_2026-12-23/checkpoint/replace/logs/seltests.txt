@@ -1,0 +1,52 @@
+test_bjt_models orig rc=0 2s 0 FAIL-lines | PASS: test_bjt_models (BC850C, BC550C, 2N6488 curves + manifest provenance)
+test_bjt_models control rc=0 3s 0 FAIL-lines | PASS: test_bjt_models (BC850C, BC550C, 2N6488 curves + manifest provenance)
+test_bjt_models patched rc=0 2s 0 FAIL-lines | PASS: test_bjt_models (BC850C, BC550C, 2N6488 curves + manifest provenance)
+test_bjt_models patchedm rc=0 2s 0 FAIL-lines | PASS: test_bjt_models (BC850C, BC550C, 2N6488 curves + manifest provenance)
+test_card_12ax7 orig rc=0 8s 0 FAIL-lines | INFO zero-bias rows with Va < 50 V (6), outside the fitted region, not judged: -4.26..-1.0
+test_card_12ax7 control rc=0 7s 0 FAIL-lines | INFO zero-bias rows with Va < 50 V (6), outside the fitted region, not judged: -4.26..-1.0
+test_card_12ax7 patched rc=0 6s 0 FAIL-lines | INFO zero-bias rows with Va < 50 V (6), outside the fitted region, not judged: -4.26..-1.0
+test_card_12ax7 patchedm rc=0 6s 0 FAIL-lines | INFO zero-bias rows with Va < 50 V (6), outside the fitted region, not judged: -4.26..-1.0
+test_cli_bad_input orig rc=0 15s 1 FAIL-lines | PASS test_cli_bad_input: 47 cases (one FAIL line, rc != 0, no traceback, no hang)
+test_cli_bad_input control rc=0 17s 1 FAIL-lines | PASS test_cli_bad_input: 47 cases (one FAIL line, rc != 0, no traceback, no hang)
+test_cli_bad_input patched rc=0 16s 1 FAIL-lines | PASS test_cli_bad_input: 47 cases (one FAIL line, rc != 0, no traceback, no hang)
+test_cli_bad_input patchedm rc=0 17s 1 FAIL-lines | PASS test_cli_bad_input: 47 cases (one FAIL line, rc != 0, no traceback, no hang)
+test_coverage_matrix orig rc=0 15s 15 FAIL-lines | test_coverage_matrix: PASS
+test_coverage_matrix control rc=1 19s 22 FAIL-lines | 
+test_coverage_matrix patched rc=1 15s 22 FAIL-lines | 
+test_coverage_matrix patchedm rc=0 18s 15 FAIL-lines | test_coverage_matrix: PASS
+test_dsp_stamp orig rc=0 9s 0 FAIL-lines | PASS (X0, X1, X1b-h, X2, X2b-e, X3, X3b caught; controls pass)
+test_dsp_stamp control rc=1 8s 7 FAIL-lines | 
+test_dsp_stamp patched rc=1 8s 7 FAIL-lines | 
+test_dsp_stamp patchedm rc=0 8s 0 FAIL-lines | PASS (X0, X1, X1b-h, X2, X2b-e, X3, X3b caught; controls pass)
+test_m2_curve_pentode orig rc=0 10s 4 FAIL-lines | m2 curve/pentode: PASS
+test_m2_curve_pentode control rc=0 11s 4 FAIL-lines | m2 curve/pentode: PASS
+test_m2_curve_pentode patched rc=0 11s 4 FAIL-lines | m2 curve/pentode: PASS
+test_m2_curve_pentode patchedm rc=0 11s 4 FAIL-lines | m2 curve/pentode: PASS
+test_release_attacks orig rc=0 10s 0 FAIL-lines | PASS (43/43 adversarial & governance checks caught)
+test_release_attacks control rc=1 8s 23 FAIL-lines | 
+test_release_attacks patched rc=1 9s 23 FAIL-lines | 
+test_release_attacks patchedm rc=0 9s 0 FAIL-lines | PASS (43/43 adversarial & governance checks caught)
+test_slim_portable orig rc=1 2s 2 FAIL-lines | FAIL: make_slim.py builds
+test_slim_portable control rc=1 3s 2 FAIL-lines | FAIL: make_slim.py builds
+test_slim_portable patched rc=1 5s 2 FAIL-lines | FAIL: make_slim.py builds
+test_slim_portable patchedm rc=1 5s 2 FAIL-lines | FAIL: make_slim.py builds
+test_n5_gate_hardening orig rc=0 1s 0 FAIL-lines | PASS (N5: freeze is named as the release arbiter; hand-typed evidence is listed)
+test_n5_gate_hardening control rc=1 0s 2 FAIL-lines | 
+test_n5_gate_hardening patched rc=1 0s 2 FAIL-lines | 
+test_n5_gate_hardening patchedm rc=0 1s 0 FAIL-lines | PASS (N5: freeze is named as the release arbiter; hand-typed evidence is listed)
+test_gate_integrity orig rc=0 6s 0 FAIL-lines | PASS (gate integrity G1-G5, G7)
+test_gate_integrity control rc=1 0s 1 FAIL-lines | 
+test_gate_integrity patched rc=1 1s 1 FAIL-lines | 
+test_gate_integrity patchedm rc=0 5s 0 FAIL-lines | PASS (gate integrity G1-G5, G7)
+test_audit_indeterminate orig rc=0 0s 0 FAIL-lines | PASS
+test_audit_indeterminate control rc=0 0s 0 FAIL-lines | PASS
+test_audit_indeterminate patched rc=0 0s 0 FAIL-lines | PASS
+test_audit_indeterminate patchedm rc=0 0s 0 FAIL-lines | PASS
+test_ospick_rules orig rc=0 61s 6 FAIL-lines | PASS H2 ospick empty array guard: kept=[] (want [])
+test_ospick_rules control rc=0 63s 6 FAIL-lines | PASS H2 ospick empty array guard: kept=[] (want [])
+test_ospick_rules patched rc=0 62s 6 FAIL-lines | PASS H2 ospick empty array guard: kept=[] (want [])
+test_ospick_rules patchedm rc=0 63s 6 FAIL-lines | PASS H2 ospick empty array guard: kept=[] (want [])
+test_anchor_signal_path orig rc=0 0s 0 FAIL-lines | PASS test_anchor_signal_path (6 checks)
+test_anchor_signal_path control rc=0 1s 0 FAIL-lines | PASS test_anchor_signal_path (6 checks)
+test_anchor_signal_path patched rc=0 0s 0 FAIL-lines | PASS test_anchor_signal_path (6 checks)
+test_anchor_signal_path patchedm rc=0 1s 0 FAIL-lines | PASS test_anchor_signal_path (6 checks)

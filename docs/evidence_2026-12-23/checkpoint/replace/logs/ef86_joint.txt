@@ -1,0 +1,12 @@
+fixture card: Ia median 2.48 max 26.0 % | Ig2 median 8.7 % | gain error -11.05..-0.10 dB rms 6.24 | Ik error +6..+25 %
+    41.06 1.07 647.3 2469 216.3 12.15
+Ia+Ig2 only: Ia median 2.68 max 24.5 % | Ig2 median 9.4 % | gain error -5.39..+0.61 dB rms 2.95 | Ik error +5..+21 %
+    39.013 1.1015 725.42 2715.7 239.18 10.819
+joint: Ia median 2.94 max 29.1 % | Ig2 median 9.0 % | gain error -0.36..+0.66 dB rms 0.30 | Ik error -1..+11 %
+    35.833 1.1847 902.71 3109.3 270.62 10.777
+scipy joint 5.3 s
+fitted on every 2nd table row, error on the others dB [ 0.33  0.17  0.75 -0.63 -0.38 -0.09]
+fitted on the 100k block, error on the 220k block dB [-4.19 -3.82 -3.31 -2.83 -2.3  -2.21]
+optuna 1500 trials 41 s cost 2.73; scipy joint cost 3.85
+optuna best: Ia median 2.01 max 43.0 % | Ig2 median 183.0 % | gain error -0.23..+0.38 dB rms 0.24 | Ik error -31..-19 %
+    36.624 1.2367 879.99 1199.7 206.46 15.789

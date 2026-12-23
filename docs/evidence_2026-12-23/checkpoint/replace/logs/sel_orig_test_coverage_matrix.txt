@@ -1,0 +1,34 @@
+n4 K1 NPN part on a PNP card -> FAIL (dk op): PASS
+n4 K1 NPN part on a PNP card -> FAIL (spice op): PASS
+n4 K2 BJT part on a TRIODE card -> FAIL (dk op): PASS
+n4 K2 BJT part on a TRIODE card -> FAIL (spice op): PASS
+n4 K3 diode part on an NPN card -> FAIL (dk op): PASS
+n4 K3 diode part on an NPN card -> FAIL (spice op): PASS
+n4 K4 ZENER part on a card without BV -> FAIL (dk op): PASS
+n4 K4 ZENER part on a card without BV -> FAIL (spice op): PASS
+n4 K0 control: NPN part on an NPN card passes (dk op): PASS
+n4 K0 control: NPN part on an NPN card passes (spice op): PASS
+n4 K0 control: plain D part on a D card passes (dk op): PASS
+n4 K0 control: plain D part on a D card passes (spice op): PASS
+n4 T1 TRIODE card without KG1/KP/KVB/EX -> FAIL (dk op): PASS
+n4 T1 TRIODE card without KG1/KP/KVB/EX -> FAIL (spice op): PASS
+n4 T2 PENTODE card without KG2 -> FAIL (dk op): PASS
+n4 T2 PENTODE card without KG2 -> FAIL (spice op): PASS
+n4 T0 control: complete tube card passes (dk op): PASS
+n4 T0 control: complete tube card passes (spice op): PASS
+n4 T0 control: complete tube card passes (dk op): PASS
+n4 T0 control: complete tube card passes (spice op): PASS
+n4 E1 dk emit without --config -> FAIL (was rc 0, empty model M=0 NV=0): PASS
+n4 E0 control: dk emit --config MAIN= passes and the model is not empty: PASS
+n4 A1 audit-4b with an unmodelled RELAY in the Oracle -> FAIL unsupported elements: PASS
+n4 A0 control: no unmodelled part -> the guard does not fire: PASS
+n4 V1 check: VERIFIED OPTO (no curve channel) -> WARN line naming it, check still rc 0: PASS
+n4 V0 control: UNVERIFIED OPTO -> no WARN: PASS
+n4 M1 MOSFET in spice -> WARN spice-only (rc 0: ngspice does simulate it): PASS
+n4 M2 MOSFET in dk -> FAIL not modelled (already refused; pinned so it stays refused): PASS
+n4 O1 op-amp without .model OPAMP or .subckt -> WARN generic (dk op): PASS
+n4 O1 op-amp without .model OPAMP or .subckt -> WARN generic (spice op): PASS
+n4 O0 control: op-amp with a card -> no WARN (dk op): PASS
+n4 O0 control: op-amp with a card -> no WARN (spice op): PASS
+
+test_coverage_matrix: PASS

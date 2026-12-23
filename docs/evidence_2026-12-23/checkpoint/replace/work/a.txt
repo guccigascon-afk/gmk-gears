@@ -1,0 +1,2 @@
+* gmk: UNVERIFIED src=x fit_range=Vgs[-3.5,0]V max_err=6.15%
+.MODEL K2N5486 NJF (VTO=-4.112 BETA=7.2621e-04 LAMBDA=0.01)

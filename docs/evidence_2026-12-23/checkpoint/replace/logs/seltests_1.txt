@@ -1,0 +1,14 @@
+test_bjt_models orig rc=0 2s 0 FAIL-lines | PASS: test_bjt_models (BC850C, BC550C, 2N6488 curves + manifest provenance)
+test_bjt_models control rc=0 3s 0 FAIL-lines | PASS: test_bjt_models (BC850C, BC550C, 2N6488 curves + manifest provenance)
+test_bjt_models patched rc=0 2s 0 FAIL-lines | PASS: test_bjt_models (BC850C, BC550C, 2N6488 curves + manifest provenance)
+test_bjt_models patchedm rc=0 2s 0 FAIL-lines | PASS: test_bjt_models (BC850C, BC550C, 2N6488 curves + manifest provenance)
+test_card_12ax7 orig rc=0 8s 0 FAIL-lines | INFO zero-bias rows with Va < 50 V (6), outside the fitted region, not judged: -4.26..-1.0
+test_card_12ax7 control rc=0 7s 0 FAIL-lines | INFO zero-bias rows with Va < 50 V (6), outside the fitted region, not judged: -4.26..-1.0
+test_card_12ax7 patched rc=0 6s 0 FAIL-lines | INFO zero-bias rows with Va < 50 V (6), outside the fitted region, not judged: -4.26..-1.0
+test_card_12ax7 patchedm rc=0 6s 0 FAIL-lines | INFO zero-bias rows with Va < 50 V (6), outside the fitted region, not judged: -4.26..-1.0
+test_cli_bad_input orig rc=0 15s 1 FAIL-lines | PASS test_cli_bad_input: 47 cases (one FAIL line, rc != 0, no traceback, no hang)
+test_cli_bad_input control rc=0 17s 1 FAIL-lines | PASS test_cli_bad_input: 47 cases (one FAIL line, rc != 0, no traceback, no hang)
+test_cli_bad_input patched rc=0 16s 1 FAIL-lines | PASS test_cli_bad_input: 47 cases (one FAIL line, rc != 0, no traceback, no hang)
+test_cli_bad_input patchedm rc=0 17s 1 FAIL-lines | PASS test_cli_bad_input: 47 cases (one FAIL line, rc != 0, no traceback, no hang)
+test_coverage_matrix orig rc=0 15s 15 FAIL-lines | test_coverage_matrix: PASS
+test_coverage_matrix control rc=1 19s 22 FAIL-lines | 

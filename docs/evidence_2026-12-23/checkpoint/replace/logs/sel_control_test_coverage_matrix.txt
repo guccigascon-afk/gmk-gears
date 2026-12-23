@@ -1,0 +1,59 @@
+n4 K1 NPN part on a PNP card -> FAIL (dk op): PASS
+n4 K1 NPN part on a PNP card -> FAIL (spice op): PASS
+n4 K2 BJT part on a TRIODE card -> FAIL (dk op): PASS
+n4 K2 BJT part on a TRIODE card -> FAIL (spice op): PASS
+n4 K3 diode part on an NPN card -> FAIL (dk op): PASS
+n4 K3 diode part on an NPN card -> FAIL (spice op): PASS
+n4 K4 ZENER part on a card without BV -> FAIL (dk op): PASS
+n4 K4 ZENER part on a card without BV -> FAIL (spice op): PASS
+n4 K0 control: NPN part on an NPN card passes (dk op): PASS
+n4 K0 control: NPN part on an NPN card passes (spice op): PASS
+n4 K0 control: plain D part on a D card passes (dk op): PASS
+n4 K0 control: plain D part on a D card passes (spice op): PASS
+n4 T1 TRIODE card without KG1/KP/KVB/EX -> FAIL (dk op): PASS
+n4 T1 TRIODE card without KG1/KP/KVB/EX -> FAIL (spice op): PASS
+n4 T2 PENTODE card without KG2 -> FAIL (dk op): PASS
+n4 T2 PENTODE card without KG2 -> FAIL (spice op): PASS
+n4 T0 control: complete tube card passes (dk op): PASS
+n4 T0 control: complete tube card passes (spice op): PASS
+n4 T0 control: complete tube card passes (dk op): PASS
+n4 T0 control: complete tube card passes (spice op): PASS
+n4 E1 dk emit without --config -> FAIL (was rc 0, empty model M=0 NV=0): PASS
+n4 E0 control: dk emit --config MAIN= passes and the model is not empty: PASS
+n4 A1 audit-4b with an unmodelled RELAY in the Oracle -> FAIL unsupported elements: PASS
+n4 A0 control: no unmodelled part -> the guard does not fire: PASS
+n4 V1 check: VERIFIED OPTO (no curve channel) -> WARN line naming it, check still rc 0: FAIL
+n4 V0 control: UNVERIFIED OPTO -> no WARN: FAIL
+n4 M1 MOSFET in spice -> WARN spice-only (rc 0: ngspice does simulate it): PASS
+n4 M2 MOSFET in dk -> FAIL not modelled (already refused; pinned so it stays refused): PASS
+n4 O1 op-amp without .model OPAMP or .subckt -> WARN generic (dk op): PASS
+n4 O1 op-amp without .model OPAMP or .subckt -> WARN generic (spice op): PASS
+n4 O0 control: op-amp with a card -> no WARN (dk op): PASS
+n4 O0 control: op-amp with a card -> no WARN (spice op): PASS
+
+test_coverage_matrix: 2 FAIL
+- V1 check: VERIFIED OPTO (no curve channel) -> WARN line naming it, check still rc 0 (reason=VERIFIED passed with nothing behind it: curve-check has no OPTO/VCA/OTA/OPAMP/MOSFET kind)
+== gmk 0.16.31 check
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+sources     sources/manifest.tsv: PASS (0 entries)
+models      spice/models.lib: VERIFIED 1
+verified    WARN VERIFIED without a curve-check channel (class has none: datasheet point spec only, no curve evidence): VTL5C3
+netlist     T netlist/T.net 067622ee
+audit       PASS
+check_sync  NOT RUN (no dsp: in Gate, HW phase)
+search_log  empty or absent (required by --release; `sources init` creates it; `sources plan` lists what to open)
+=> FAIL (1)
+
+- V0 control: UNVERIFIED OPTO -> no WARN (reason=negative control)
+== gmk 0.16.31 check
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+sources     sources/manifest.tsv: PASS (0 entries)
+models      spice/models.lib: UNVERIFIED 1 (VTL5C3)
+netlist     T netlist/T.net 067622ee
+audit       PASS
+check_sync  NOT RUN (no dsp: in Gate, HW phase)
+search_log  empty or absent (required by --release; `sources init` creates it; `sources plan` lists what to open)
+=> FAIL (1)
+

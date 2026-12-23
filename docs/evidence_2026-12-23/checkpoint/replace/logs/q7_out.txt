@@ -1,0 +1,40 @@
+## LDR resistance curve data  N=0
+## photoresistor characteristic dataset  N=0
+## vactrol characterization  N=1
+casconed/vactrol_jig	0	none	2026-08-03	Vactrol Characterization Tool
+## VTL5C3  N=2
+little-scale/vactrol-max-external	9	none	2025-06-20	A Max/MSP external that emulates the smooth low pass gate behavior of a VTL5C3 vactro
+elanhickler/soemdsp-sandbox-vactrols	0	NOASSERTION	2026-07-09	Vactrol light-physics fork of soemdsp-sandbox: VTL5C3/VTL5C4 modules grounded in real
+## T4B opto cell  N=0
+## LA-2A model  N=8
+sandfreeapp/analog-obsession-ldc	191	NOASSERTION	2026-12-17	Analog Obsession Ldc is a compressor plugin modeled on the LA-2A for Windows audio ho
+csteinmetz1/neural-2a	24	none	2022-05-02	Neural network model of the analog LA-2A dynamic range compressor
+buiquanghai203/Day20-Track2-ModelServing-Lab_2A202600006	0	none	2026-05-06	
+adamya-aribtek/lab-2A-Diabetes-prediction	0	MIT	2026-02-20	Leakage-aware MLP and Boosting models for diabetes prediction with segment analysis.
+HungDo-19104/Day20-Track2-ModelServing-Lab-2A202600759-DoVanHung	0	none	2026-06-24	
+## NSL-32 optocoupler measurement  N=0
+## light dependent resistor audio attack release model  N=0
+## opto compressor grey box  N=0
+## optical compressor dataset  N=0
+## photoresistor time constant csv  N=0
+## variable mu tube model  N=1
+superdandi/fairchild-670-jsfx	0	none	2026-08-06	Fairchild 670 Vari-Mu Compressor JSFX plugin for REAPER - Authentic tube compressor e
+## remote cutoff pentode spice  N=0
+## 6386 tube  N=0
+## 6BA6 spice model  N=0
+## fairchild 670  N=8
+jordansurya71/uad-fairchild-670	189	NOASSERTION	2026-12-13	For mixing and mastering engineers, Uad Fairchild 670 is the Windows plugin that emul
+huberp/phu-fair-kid-67	1	none	2026-12-22	My attempt on simulating a Fairchild 670 Compressor in DSP
+superdandi/fairchild-670-jsfx	0	none	2026-08-06	Fairchild 670 Vari-Mu Compressor JSFX plugin for REAPER - Authentic tube compressor e
+lata1985/universal-audio-fairchild-670	0	NOASSERTION	2026-12-23	For mixing engineers, Universal Audio Fairchild 670 emulates the vintage tube compres
+briansilberbauer-gamatam/MidSide-670	0	none	2026-10-28	VST3 plugin - Mid/side tube compressor based on Fairchild 670
+## vari-mu compressor  N=10
+davidstokarski/st-comp	3	none	2026-12-23	ST Comp: compressor with 13 styles (FET, Opto, LA-76, Vari-Mu, Upward...) — VST3 / AU
+Snipet/FCompressor	1	GPL-3.0	2026-10-28	All-in-one compressor plugin for macOS (AU, VST3, Standalone): 14 compressor Modes, f
+monsterfeel11-lab/VintageVariMu-Compressor	0	none	2025-11-13	Unreal Engine MetaSound Vari-Mu Compressor Patch
+trondmorset-lab/VariMU660	0	none	2026-11-25	VariMu 660: variable-mu tube compressor plugin (VST3/AU) inspired by the Fairchild 66
+superdandi/fairchild-670-jsfx	0	none	2026-08-06	Fairchild 670 Vari-Mu Compressor JSFX plugin for REAPER - Authentic tube compressor e
+## remote cutoff triode koren  N=0
+## 6ES8 ECC189 tube  N=0
+## uTracer utd tube curves data  N=0
+## tube curve traces csv  N=0

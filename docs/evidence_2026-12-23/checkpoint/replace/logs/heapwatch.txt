@@ -1,0 +1,16 @@
+         -> RT allocs: 0, RT frees: 0, bytes: 0, thread violations: 0
+HEAPWATCH range 0: alloc 0 free 0 (library seen)
+HEAPWATCH range 1: alloc 5408 free 0 (library seen)
+HEAPWATCH range 2: alloc 0 free 0 (library seen)
+HEAPWATCH range 3: alloc 0 free 0 (library seen)
+         -> RT allocs: 0, RT frees: 0, bytes: 0, thread violations: 0
+HEAPWATCH range 0: alloc 0 free 0 (library seen)
+HEAPWATCH range 1: alloc 5408 free 0 (library seen)
+HEAPWATCH range 2: alloc 0 free 0 (library seen)
+HEAPWATCH range 3: alloc 0 free 0 (library seen)
+         -> RT allocs: 0, RT frees: 1, bytes: 0, thread violations: 0
+HEAPWATCH range 0: alloc 0 free 0 (library seen)
+HEAPWATCH range 1: alloc 5408 free 0 (library seen)
+HEAPWATCH range 2: alloc 0 free 0 (library seen)
+HEAPWATCH range 3: alloc 0 free 0 (library seen)
+HEAPWATCH range 0: alloc 11541 free 11424 (library seen)

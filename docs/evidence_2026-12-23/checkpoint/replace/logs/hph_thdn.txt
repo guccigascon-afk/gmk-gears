@@ -1,0 +1,12 @@
+=== DSP Analysis: V-STRIP X ===
+
+[THD+N @ 1000.0 Hz] Fundamental=-5.15 dBFS | THD=15.9763% (-15.93 dB) | Even=-17.78 dB | Odd=-20.54 dB | THD+N=15.9815% (-15.93 dB) | SINAD=15.93 dB | Max Alias Spur=-55.43 dBc
+  H2  ( 2000.0 Hz):  -17.86 dBc
+  H3  ( 3000.0 Hz):  -20.60 dBc
+  H4  ( 4000.0 Hz):  -47.77 dBc
+  H5  ( 5000.0 Hz):  -39.01 dBc
+  H6  ( 6000.0 Hz):  -36.01 dBc
+  H7  ( 7000.0 Hz):  -66.69 dBc
+  H8  ( 8000.0 Hz):  -45.23 dBc
+  H9  ( 9000.0 Hz):  -73.29 dBc
+  H10 (10000.0 Hz):  -54.09 dBc

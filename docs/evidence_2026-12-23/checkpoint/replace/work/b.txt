@@ -1,0 +1,3 @@
+* ngfit median 3.82 max 5.87 sims 59
+.MODEL G2N5486 NJF (VTO=-4.113 BETA=0.00083591)
+* 0.8s
