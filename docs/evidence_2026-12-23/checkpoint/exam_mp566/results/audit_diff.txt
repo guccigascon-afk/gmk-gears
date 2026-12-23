@@ -1,0 +1,57 @@
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+A1                 115.011100   115.011097      +0.0029
+A2                  99.957900    99.957936      -0.0363
+BP                 196.355400   196.355453      -0.0526
+C11N                 0.000000     0.000000      -0.0000
+C5N                  0.000000     0.000000      +0.0000
+C5P                 10.330740    10.330731      +0.0090
+FB2                  0.000000     0.000000      -0.0000
+FBJ                  8.134437     8.134434      +0.0031
+G1                   8.134423     8.134418      +0.0054
+G2                   0.000001     0.000000      +0.0014
+GN                   8.134423     8.134418      +0.0054
+GN2                  0.000001     0.000000      +0.0014
+HV                 225.000000   225.000000      +0.0000
+INN                 -0.000000     0.000000      -0.0000
+INP                 -0.000000     0.000000      -0.0000
+INV                  0.000000     0.000000      -0.0000
+K1                  10.330740    10.330731      +0.0089
+K2                   1.394688     1.394687      +0.0006
+LEDN                -0.000000     0.000000      -0.0000
+N9                  10.330730    10.330730      -0.0000
+NA                  -0.000000     0.000000      -0.0000
+O1                   0.000000     0.000000      -0.0000
+OUT                  0.000000     0.000000      +0.0000
+P2IN                 0.000000     0.000000      -0.0000
+PH                   0.000000     0.000000      +0.0000
+PRIB                -0.000000     0.000000      -0.0000
+PRIM                 0.000000     0.000000      +0.0000
+PRIT                 0.000000     0.000000      +0.0000
+R6B                         -            -            -  floating at DC (capacitors only): no operating point to compare
+R6T                         -            -            -  floating at DC (capacitors only): no operating point to compare
+SEC                 -0.000000     0.000000      -0.0000
+SECM                 0.000000     0.000000      +0.0000
+SM                   0.000000     0.000000      +0.0000
+T2B                  0.000000     0.000000      -0.0000
+T2T                  0.000000     0.000000      -0.0000
+TP1                  0.000000     0.000000      +0.0000
+TP3                  0.000000     0.000000      -0.0000
+TP4                  0.000000     0.000000      -0.0000
+V+                  15.000000    15.000000      +0.0000
+V-                 -15.000000   -15.000000      +0.0000
+ZM                   0.000000    -0.000000      +0.0000
+ZOB                  0.000000     0.000000      +0.0000
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: nonlinear device on signal path (gmk ac leaves Q/J/V/D OPEN; use spice ac)
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -40.0   +50.245   +50.245   0.0000    0.020  solver
+          +50.245   +50.245   0.0000    0.020  model
+  -30.0   +50.245   +50.245   0.0000    0.000  solver
+          +50.245   +50.245   0.0000    0.000  model
+
+=> PASS audit-diff

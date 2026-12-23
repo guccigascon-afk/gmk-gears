@@ -1,0 +1,16 @@
+=> BỎ QUA
+--- THD (4a vs 4b) ---
+# gmk 0.16.31 ear | A /tmp/gmk_4b_ndapzm3t/oracle_4a_2.wav | B /tmp/gmk_4b_ndapzm3t/product_4b_2.wav
+f0 5000.00 Hz | order: A dBc / B dBc
+H2    -63.1 /   -63.2 dBc  (bỏ qua < -60.0)  BỎ QUA
+H3    -96.4 /   -96.8 dBc  (bỏ qua < -67.0)  BỎ QUA
+H4   -123.4 /  -123.3 dBc  (bỏ qua < -72.0)  BỎ QUA
+H5   > fs/2 (25.0 kHz), không đo bậc này; xem dòng Spur
+H6   > fs/2 (30.0 kHz), không đo bậc này; xem dòng Spur
+H7   > fs/2 (35.0 kHz), không đo bậc này; xem dòng Spur
+H8   > fs/2 (40.0 kHz), không đo bậc này; xem dòng Spur
+H9   > fs/2 (45.0 kHz), không đo bậc này; xem dòng Spur
+Spur không hài (alias)  -163.0 @20 Hz /  -154.9 @13000 Hz dBc  (bỏ qua < -80)  BỎ QUA
+# diag ultrasonic spur (> 20000 Hz):  -121.6 @23000 Hz /  -128.9 @23000 Hz dBc
+=> BỎ QUA
+THD -10 dBu: BỎ QUA (KHÔNG phải PASS: mức quá nhỏ để kết luận; mọi hài dưới ngưỡng nghe, cần ít nhất một mức có hài trên ngưỡng)

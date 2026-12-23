@@ -1,0 +1,8 @@
+# gmk 0.16.31 spice thd | netlist netlist/MP566_R1.net sha256 a30e9e7e | set SW2b=LO,RLY1a=HI,RLY1b=HI,SW3a=HI,SW3b=HI,P1=1,P2=1 | models spice/models.lib 3d2f4e2e | map sync_map.tsv | load OUT,0V=10k | rs 0
+# f 1000 Hz | in INP,INN out OUT | 30 periods, last 10 analysed | OPEN: - | models not VERIFIED (source and fit range in the .lib): 12AT7_BR PROXY, LT1206 PROXY, OPA134 UNVERIFIED, Z5V1 PROXY
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-50,0.244,50.244,-91.82,-108.14,-110.57,-112.51,-114.09,-115.44
+-30,20.245,50.245,-71.90,-113.59,-110.41,-112.39,-113.98,-115.32
+-20,28.278,48.278,-58.48,-16.95,-70.47,-33.43,-73.33,-32.74
+0,27.900,27.900,-6.41,-31.51,-11.86,-14.98,-31.78,-16.76
+8,28.846,20.846,-13.58,-11.23,-14.40,-19.97,-15.84,-37.37

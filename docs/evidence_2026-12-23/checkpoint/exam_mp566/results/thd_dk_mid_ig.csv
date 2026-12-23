@@ -1,0 +1,13 @@
+# gmk 0.16.31 dk | netlist netlist/MP566_R1.net sha256 a30e9e7e | set SW2b=LO,RLY1a=HI,RLY1b=HI,SW3a=HI,SW3b=HI,P1=1,P2=1 | models spice/models.lib 3d2f4e2e | map sync_map.tsv | load OUT,0V=10k | rs 0
+# floating at DC (common mode held by GMIN only): -
+# devices 8 (nl dims 10) | states 21 | core (target-fit, UNVERIFIED): off | ignored params (axis b): Z5V1: -; 12AT7_BR: - | pruned signal-dead: 1
+# models not VERIFIED (source and fit range in the .lib): 12AT7_BR PROXY, Z5V1 PROXY
+# f 1000 Hz | in INP,INN out OUT | level at input | 30 periods, last 10 analysed | fs 256000 (256/period)
+# WARN not settled at -20, 0, 8 dBu (last two windows differ > 0.3 dB): raise --per
+# newton: 38400 samples, mean 4.35 it, max 83, not converged 0 | op ok | equilibrated cond(Aw) 1.06e+08
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-50,0.245,50.245,-91.92,-108.14,-110.57,-112.51,-114.09,-115.42
+-30,20.245,50.245,-71.91,-116.02,-110.44,-112.45,-113.98,-115.31
+-20,27.989,47.989,-46.33,-22.42,-45.39,-21.76,-46.33,-26.34
+0,27.891,27.891,-6.45,-31.44,-12.02,-15.25,-31.89,-17.26
+8,28.846,20.846,-13.57,-11.23,-14.39,-19.97,-15.81,-37.48

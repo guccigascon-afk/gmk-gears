@@ -1,0 +1,10 @@
+# gmk 0.16.31 anchor | netlist MP566_R1.net sha256 a30e9e7e | targets targets.tsv sha256 b2c58d9b
+# dsp stamp: none (no dsp_src: in Gate)
+# cmd: gmk.py anchor netlist/MP566_R1.net --targets targets.tsv --root . --in INP,INN --out OUT --set SW2b=LO,RLY1a=HI,RLY1b=HI,SW3a=HI,SW3b=HI,P1=1,P2=1 --rs 150 --load OUT,0V=10k --save evidence/anchor_main.txt
+=== FIT: 1 row(s) ===
+PASS G01  out_dbu     @-60dBu  meas=-10.68 target=-12 (+1.316 dB, tol ±1.5 dB) [spec_ceiling:SS_usermanual-01] MID max gain +48 dB
+=== HOLDOUT (never used for fit): 2 row(s) ===
+PASS G02  out_dbu     @-60dBu  meas=-11.54 target=-12 (+0.465 dB, tol ±1.5 dB) [spec_ceiling:SS_usermanual-01] 15 Hz within 1 dB
+PASS H01  thd_pct     @-38dBu  meas=0.009394 target=0.02 (-6.56 dB, tol floor -72 dBc) [spec_ceiling:SS_usermanual-01] BỎ QUA (< -72 dBc)
+Assumptions: G01: harmonic window >0.3 dB unsettled; H01: harmonic window >0.3 dB unsettled
+=> PASS (fit=1, holdout=2, fails=0)
