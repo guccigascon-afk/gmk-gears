@@ -18,3 +18,4 @@ Neve 1084 H2/H3 against frequency beside the MP573 model	checkpoint/mp573_m4/nev
 MP573 chaos at 15 kHz when clipping	checkpoint/mp573_m4/b_15k/	numerical: trapezoidal step too long at 96 kHz; ngspice with the same step does it too; kit proposal	M4
 MP573 CPU inside V-STRIP X, oversampling, solver tolerance	checkpoint/mp573_m4/c_cpu/	Newton iterations when clipping; step tolerance saves 5 to 10 % of the instructions; the rest needs the kit	M4, ledger 10
 Search by circuit family	family_search.tsv	open, rows added per search	MP573 T2, TS500, Rude Tube output transformer
+Kit exam: MP566 modelled with the slim kit only	checkpoint/exam_mp566/HANDWORK.md	stopped at S4, os-pick FAIL; the list of handwork is the result	kit ledger rows 3b, 3c

@@ -1,0 +1,10 @@
+# sources/manifest.tsv — Gear Mod Kit WP1 source ledger (do not package sources/ binaries into releases)
+# id	kind	target	date	sha256	page	note
+SS_schematic-03	file	sources/pdf/mp566-schematic-03.pdf	2026-12-23	627716e2a21d14b54b6a9c6520220b24ed15ae8bfd4e0b7038d77dbc2bed34f7	1	Sound Skulptor MP566 schematic-03 https://www.soundskulptor.com/skdocs/mp566-schematic-03.pdf
+SS_partslist-03	file	sources/pdf/mp566-partslist-03.pdf	2026-12-23	d1ef77e7eff6cd58bca556f82484a7da8f77126313acf9008595f292d3207e3c	1	Sound Skulptor MP566 partslist-03 https://www.soundskulptor.com/skdocs/mp566-partslist-03.pdf
+SS_usermanual-01	file	sources/pdf/mp566-usermanual-01.pdf	2026-12-23	1937e84cafb7cf18146f294c2238523072584e290362a1664d4e28bb160f3982	1	Sound Skulptor MP566 usermanual-01 https://www.soundskulptor.com/skdocs/mp566-usermanual-01.pdf
+SS_test-guide-01	file	sources/pdf/mp566-test-guide-01.pdf	2026-12-23	d186b7ffc43ade512f096bf3c7e22558b49e363fc1d1e2b66228012b614500e4	1	Sound Skulptor MP566 test-guide-01 https://www.soundskulptor.com/skdocs/mp566-test-guide-01.pdf
+SS_assembly-guide-03	file	sources/pdf/mp566-assembly-guide-03.pdf	2026-12-23	b898f512023cf70c420b4e826b09836d4d4a2997e592b64f8012292d3fea95a6	1	Sound Skulptor MP566 assembly-guide-03 https://www.soundskulptor.com/skdocs/mp566-assembly-guide-03.pdf
+ds_brimar_12at7	file	sources/pdf/brimar_12at7.pdf	2026-12-23	8e0b3ba6fd3d0b5e709d742cc7a69e83bdd403e22773d66052097c1b9c6a8966	3	Brimar 12AT7 VAD/513.3 sec.4 Class A table + RC amplifier worked example https://frank.pocnet.net/sheets/184/1/12AT7.pdf
+ds_lt1206	file	sources/pdf/lt1206.pdf	2026-12-23	3146523e60c0bd1d04c700b14e6dd37216f44c1d6045d44e68d50e8dbcbab58c	1	LT1206 datasheet mirror https://www.datasheets.pl/elementy_czynne/IC/LT/LT1206.pdf
+partslist_z5v1	file	sources/pdf/mp566-partslist-03.pdf	2026-12-23	d1ef77e7eff6cd58bca556f82484a7da8f77126313acf9008595f292d3207e3c	1	parts list: Z5V1 0.5W zener; no curve

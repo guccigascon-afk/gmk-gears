@@ -1,0 +1,13 @@
+# sources/search_log.tsv — one row per source class searched (gmk sources plan|log|grep|fetch|attach|audit fill it; do not hand-write sha)
+# id	class	target	act	date	evidence	sha256	result	note
+S001	web	https://www.soundskulptor.com/en/mic-preamps-di/8-mp566-tube-microphone-preamplifier-for-the-500-series.html	OPENED	2026-12-23	sources/ev/S001.txt	597893a0342303b591a0bc055547a4846651099f9a69a7bcd6b7dbbf0f4af8bb	FOUND	tool=kit-fetch img_content=13
+S002	build-thread	https://www.soundskulptor.com/forum/index.php?action=profile;area=showposts;sa=topics;u=9667	OPENED	2026-12-23	sources/ev/S002.txt	ec974c062909d18821e60cc79cdf70edcf40144e36db5cb6443cffe7ad98f6e8	FOUND	tool=kit-fetch img_content=0
+S003	designer-forum	https://gearspace.com/threads/sound-skulptor-mp566-or-ssl-vhd-preamplifier.1396369/	BLOCKED	2026-12-23	sources/ev/S003.txt	7bf5440b55477202dbde5a641fc1d5241d14fe36f559410722a79254b6fb8260	-	tool=kit-fetch
+S004	datasheet	https://frank.pocnet.net/sheets/184/1/12AT7.pdf	BLOCKED	2026-12-23	sources/ev/S004.txt	cd41236a1c678dd227bf60838a531f00d1c2cca1ba351fd0f8b4758966aea39b	-	tool=kit-fetch
+S005	patent	https://patents.google.com/?q=%22MP566%22	BLOCKED	2026-12-23	sources/ev/S005.txt	480f4d921b1916572e39b9d91d0546ec3e82507bcbfc0e37ed5aa25edab84ed0	-	tool=kit-fetch
+S006	bench	https://realgearonline.com/thread/7133/tube-mic-pre	BLOCKED	2026-12-23	sources/ev/S006.txt	28f087e2b08336c2348d2ece67f7d8d76da40923ed55fb2a1485bb4c61934547	-	tool=kit-fetch
+S007	designer-forum	https://www.soundskulptor.com/forum/index.php?action=profile;area=showposts;sa=topics;u=252	BLOCKED	2026-12-23	sources/ev/S007.txt	7faa94732f3d32768636c062b4bb01ef11b3094081f867b8549ec69a04b52a1b	-	tool=kit-fetch
+S008	datasheet	https://www.ti.com/lit/ds/symlink/opa134.pdf	OPENED	2026-12-23	sources/ev/S008.txt	08a1fe7b2a840b2b90c84d6fa7a9520de50bfeefc31a0fa73573afb46da103b2	FOUND	tool=kit-fetch img_content=0
+S009	bench	https://fr.audiofanzine.com/preampli-lampes/sound-skulptor/mp566/forums/	OPENED	2026-12-23	sources/ev/S009.txt	465dee3daa12e1411623dc3e5a599ce4bd845c1420867c262e47e33b36c386a0	FOUND	tool=kit-fetch img_content=92
+S010	patent	https://worldwide.espacenet.com/patent/search?q=%22Sound%20Skulptor%22	BLOCKED	2026-12-23	sources/ev/S010.txt	47ca7529aface61ccc956524931d298f92557a19d338674084f558040caedd3c	-	tool=kit-fetch
+S011	repo	grep:MP566	OPENED	2026-12-23	sources/ev/S011.txt	c59d3141ed74142b1683d11b0f5b749dfdefd660c8e2b40ae19091cd60abe6ea	FOUND	tool=kit-grep

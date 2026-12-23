@@ -1,0 +1,16 @@
+=> BỎ QUA
+--- THD (4a vs 4b) ---
+# gmk 0.16.31 ear | A /tmp/gmk_4b_wxvo895t/oracle_4a_2.wav | B /tmp/gmk_4b_wxvo895t/product_4b_2.wav
+f0 1000.00 Hz | order: A dBc / B dBc
+H2    -62.7 /   -62.7 dBc  (bỏ qua < -60.0)  BỎ QUA
+H3    -92.1 /   -92.1 dBc  (bỏ qua < -67.0)  BỎ QUA
+H4   -122.8 /  -122.8 dBc  (bỏ qua < -72.0)  BỎ QUA
+H5   -138.7 /  -138.8 dBc  (bỏ qua < -75.9)  BỎ QUA
+H6   -145.6 /  -145.7 dBc  (bỏ qua < -79.1)  BỎ QUA
+H7   -143.6 /  -144.3 dBc  (bỏ qua < -81.8)  BỎ QUA
+H8   -147.7 /  -147.7 dBc  (bỏ qua < -84.1)  BỎ QUA
+H9   -149.4 /  -147.7 dBc  (bỏ qua < -86.1)  BỎ QUA
+Spur không hài (alias)  -164.7 @20 Hz /  -164.5 @20 Hz dBc  (bỏ qua < -80)  BỎ QUA
+# diag ultrasonic spur (> 20000 Hz):  -183.4 @23912 Hz /  -171.7 @21986 Hz dBc
+=> BỎ QUA
+THD -10 dBu: BỎ QUA (KHÔNG phải PASS: mức quá nhỏ để kết luận; mọi hài dưới ngưỡng nghe, cần ít nhất một mức có hài trên ngưỡng)

@@ -1,0 +1,5 @@
+# cmd: python3 -I ../../kit/gear-mod-kit/kit/tools/gmk.py os-pick netlist/MP566_R1.net --models spice/models.lib --map sync_map.tsv --in INP,INN --out OUT --set SW2b=LO,RLY1a=HI,RLY1b=HI,SW3a=HI,SW3b=HI,P1=0.3,P2=0.5 --load OUT,0V=10k --levels -40,-20
+# gmk 0.16.31 os-pick | netlist netlist/MP566_R1.net sha256 a30e9e7e
+os-pick netlist/MP566_R1.net: NMR limit 0 dB, host 48000 Hz, V/FS 1/1, levels [-39.2, -19.2] dBFS ([-40.0, -20.0] dBu), signal = 85 dB SPL (assumption), error = product - 16x Oracle
+product: --set SW2b=LO,RLY1a=HI,RLY1b=HI,SW3a=HI,SW3b=HI,P1=0.3,P2=0.5 ; SW2b=LO,RLY1a=HI,RLY1b=HI,SW3a=HI,SW3b=HI,P1=1,P2=1 | --linearize - (Oracle: full circuit)
+  2x: worst NMR    -7.6 dB @  15270 Hz (cymbal noise 5-16 kHz @ -40 dBu, SW2b=LO,RLY1a=HI,RLY1b=HI,SW3a=HI,SW3b=HI,P1=1,P2=1) | lin -0.11 dB/-1.6 deg, alias -10.7 dB | +6 dBFS stable | CPU 39.38 % | PASS

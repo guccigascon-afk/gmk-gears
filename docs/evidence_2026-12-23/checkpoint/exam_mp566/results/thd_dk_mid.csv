@@ -1,0 +1,14 @@
+# gmk 0.16.31 dk | netlist netlist/MP566_R1.net sha256 a30e9e7e | set SW2b=LO,RLY1a=HI,RLY1b=HI,SW3a=HI,SW3b=HI,P1=1,P2=1 | models spice/models.lib ed7fee37 | map sync_map.tsv | load OUT,0V=10k | rs 150
+# floating at DC (common mode held by GMIN only): -
+# devices 8 (nl dims 10) | states 21 | core (target-fit, UNVERIFIED): off | ignored params (axis b): Z5V1: -; 12AT7_BR: - | pruned signal-dead: 1
+# models not VERIFIED (source and fit range in the .lib): 12AT7_BR UNVERIFIED, Z5V1 PROXY
+# f 1000 Hz | in INP,INN out OUT | level at input | 30 periods, last 10 analysed | fs 256000 (256/period)
+# WARN tube grid driven positive but its .MODEL has no grid current (GG/XI/CG or ISG): V1b Vgk max +3.50 V; level and harmonics above this drive are NOT the real tube. Add GG/XI/CG from a sourced Ig(Vgk) curve, or stay below this level
+# WARN not settled at -50, -40, -30, -20, -10 dBu (last two windows differ > 0.3 dB): raise --per
+# newton: 38400 samples, mean 4.12 it, max 60, not converged 0 | op ok | equilibrated cond(Aw) 1.06e+08
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-50,-0.684,49.316,-90.39,-96.35,-98.84,-100.77,-102.36,-103.69
+-40,9.316,49.316,-82.73,-96.48,-98.83,-100.77,-102.35,-103.69
+-30,19.316,49.316,-72.88,-97.80,-98.81,-100.76,-102.33,-103.66
+-20,27.879,47.879,-26.41,-23.90,-28.82,-24.59,-34.77,-37.26
+-10,27.817,37.817,-7.02,-29.07,-13.96,-19.27,-33.33,-25.56
