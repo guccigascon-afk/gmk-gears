@@ -1,0 +1,279 @@
+#### simd
+## fast math simd header  N=2
+IAA03/IAA03-fast-atan2	3	MIT	2026-01-14	IAA03_fast_math is a single-header math kernel(Atan2 only for now) designed to e
+maithreyanprabhu2907-prog/keisanpp	0	NOASSERTION	2026-12-22	Fast, zero-allocation header-only C++20/26 math library: laz
+## vectorized exp log avx2  N=0
+## newton solver simd  N=1
+mattsignorelli/BatchSolve.jl	11	MIT	2026-12-16	Vectorized, batched root finders and minimizers. Also vectorized finite d
+## simd wrapper c++20  N=3
+TheGogy/simd	1	none	2025-01-27	A simple, optimized, single header file only, wrapper around __m128 for modern C++20.
+mkn/mkn.avx	0	BSD-3-Clause	2026-12-12	C++20 AVX wrappers for manual SIMD
+dsisco11/SimdLib	0	MIT	2026-09-15	SimdLib is a small, templated C++20 library for working with SIMD data and bit-manipu
+#### oversampling
+## polyphase halfband  N=3
+johnhw/halfband	3	none	2017-02-22	Halfband filter in C, based on the music-dsp polyphase filter
+reed-foster/halfband_polyphase_test	1	GPL-3.0	2023-09-18	Synthesizable verilog for 4GS/s decimating halfband FIR filter
+reed-foster/halfband-polyphase-fir	0	GPL-3.0	2023-09-18	cycle-accurate simulation of heavily-optimized FIR implementatio
+## oversampling audio library  N=4
+unevens/oversimple	57	Apache-2.0	2026-05-13	A library for audio oversampling, which tries to offer a simple api while wr
+unevens/hiir	51	WTFPL	2021-11-01	A header only ready to include mirror of the HIIR library by Laurent De Soras, an ove
+ocrdu/Arduino_SAMD21_Audio_Player	19	GPL-3.0	2023-11-24	Simple audio player library for SAMD21G-based Arduinos. Sends an
+jedlamartin/ReSinc	3	MIT	2026-02-16	Header-Only C++ Library for Audio Oversampling and Resampling
+## adaa antialiasing  N=6
+jatinchowdhury18/ADAA	127	BSD-3-Clause	2021-11-29	Experiments with Antiderivative Antialiasing
+maxmarsc/ADAA_wavetable	27	BSD-3-Clause	2024-01-19	Python implementation of " Antiderivative Antialiasing for Arbitrary 
+martinholters/ADAA_Examples.jl	3	MIT	2022-04-28	Example code for "Antiderivative Antialiasing for Stateful Systems"
+OliverLeenders/ADAA	1	GPL-3.0	2024-10-20	Implementation of Anti-Derivative Antialiasing with a tanH-Waveshaper
+otto-soundtoys/dafx25-adaa-for-rnns	0	none	2025-09-12	DAFx25 - Antiderivative Antialiasing for Recurrent Neural Networks
+## resampler simd  N=6
+tphakala/go-audio-resampler	12	LGPL-2.1	2026-12-19	High-quality audio resampling library for Go, based on libsoxr. Polyp
+jukkapoiko/Poikosoft-SoX-Resampler	5	LGPL-2.1	2026-12-20	Poikosoft SoX Resampler | A precision-focused, SIMD-optimized v
+RustedBytes/fast-audio-resampler	4	MIT	2026-12-08	Audio resampling focused on x86/x86_64, AArch64 ARM, and RISC-V CPUs
+jpcima/zita-resampler-simd	0	GPL-3.0	2018-06-10	Vectorized zita-resampler with OpenMP
+YzazUsWvlOcp59913/soxr-resampler-kaiser-window-simd-81349	0	none	2026-11-24	
+#### netlist2cpp
+## circuit to dsp  N=31
+mmsaudio/Cathodyne	5	GPL-3.0	2026-09-02	An interactive audio circuit simulator to play with analog circuits in real time
+braedonsaunders/headroom	4	GPL-3.0	2026-11-25	A circuit-modelled guitar rig: 68 amps, pedals and studio processors solve
+philipjcolangelo/tonestack	3	none	2026-06-12	Hybrid circuit-modeled + neural guitar amp/effects DSP framework, with an o
+kauppila/precifier	2	MIT	2026-04-28	An analog circuit and DSP model for authentic J-to-P bass tone conversion.
+unhexquadium/Teensy-EKG-Arrythmia-Detector	2	none	2018-08-16	This project was centered around detecting someone's EKG an
+## guitar pedal simulation c++  N=3
+Shriisoot/VirtualPedals	5	NOASSERTION	2026-07-16	A next-generation virtual guitar pedal platform built with C++ and JUCE
+MarkusWoeckener/Vintamped	1	GPL-3.0	2026-12-22	Vintamped – Vintage Amp & Pedal Simulation: real-time physical circuit 
+AdamBurakowski/GuitarEffects	0	GPL-3.0	2025-12-14	Python3 simulations and microcontroller C implementations of experimen
+## tube amp simulation c++  N=1
+MarkusWoeckener/Vintamped	1	GPL-3.0	2026-12-22	Vintamped – Vintage Amp & Pedal Simulation: real-time physical circuit 
+## state space circuit audio  N=2
+lucasselvik/Linear-Dynamical-Model-RLC-Circuits	1	none	2026-01-13	Modeling and simulation of RC, RL, and RLC circuits as
+jpb-1729/tube-kmethod-sim	0	MIT	2026-11-23	Two-stage vacuum tube preamp circuit simulator using the K-method (discrete-t
+## analog circuit emulation plugin  N=2
+Celine-audio/Celine	61	NOASSERTION	2026-12-22	Céline (Circuit Emulation Layer for Integrated Nonlinear Equation Solving
+mikcik91/guitar_analog_effect	0	GPL-3.0	2026-12-04	Real-time analog guitar effect circuit emulation plugin (VST3/Standal
+#### bom
+## bom checker electronics  N=2
+RakTikoo/kicad-preflight	0	MIT	2026-12-22	Pre-order checker for KiCad PCB projects — BOM, Gerber package, netlist/ERC-
+zenoutlabs/salam-bomcheck	0	GPL-3.0	2026-10-19	Offline electronics parts-list checker built with Salam. Finds duplicate 
+## component list diff  N=14
+klonnet23/helloy-word	96	none	2022-08-29	    {   "releases": {     "2.0.4": [       "[Fixed] Refresh for Enterprise repo
+nomankhalil/GitHub-Desktop-Overview-Release-Notes-Help-Release-Notes-for-Windows-View-release-notes-for-Ma	10	none	2019-
+Cashcoin123/Cashcoin123	8	none	2026-10-05	# Application card: GitHub Copilot Chat  Learn how to use GitHub Copilot Chat 
+lyvietson95/Android-Architecture-Component-Example	3	none	2019-03-07	This project build on MVVM  with some Architecture 
+Markusdexter/Masterdexter	1	Apache-2.0	2026-12-22	# FLOW BROWSER v1 - MASTER INSTRUCTION # Version: 1.0.0 - December 17,
+## bom validation  N=213
+oaslananka/kicad-mcp-pro	320	AGPL-3.0	2026-12-23	MCP server for KiCad, connecting AI agents to schematic and PCB workflo
+sbom-tool/sbom-tools	279	MIT	2026-12-23	Semantic SBOM/CBOM/AI-BOM diff, quality scoring, and compliance validation for C
+amrali-eg/EncodingChecker	207	MPL-2.0	2026-10-01	A GUI tool that allows you to validate the text encoding of one or more
+CycloneDX/sbom-utility	174	Apache-2.0	2026-12-19	Utility that provides an API platform for validating, querying and mana
+CycloneDX/cyclonedx-core-java	126	Apache-2.0	2026-12-21	CycloneDX SBOM Model and Utils for Creating and Validating BOMs
+#### op-compare
+## bias point check  N=11
+marcgarnica13/ml-interpretability-european-football	13	MIT	2023-06-27	Understanding gender differences in professional E
+reedsfeed/Paperpals3D	1	none	2026-11-21	<!DOCTYPE html> <html lang="es"> <head> <meta charset="UTF-8"> <meta name="viewp
+SimpCorp/openprism	0	none	2026-09-10	point blank fact checking. no room for bias
+ayushbishtdev/ai-bias-testing-checklist	0	none	2026-08-28	24-point AI bias audit checklist, RACI sign-off matrix, and EU
+guangyou0716/meter-eol-check	0	MIT	2026-12-17	Offline CLI: smart-meter end-of-line accuracy test lot report (first-pass 
+## spice measurement assert  N=0
+## dc operating point python  N=6
+jouniverse/micro-circuit	0	MIT	2026-09-19	A small pure-Python circuit solver for exam-style DC operating-point and AC ph
+GUELORD-MWENDERWA/circuit-solver	0	MIT	2026-09-25	SPICE-like circuit simulator using modified nodal analysis: DC operati
+emirerdemir1/netlist-solver	0	MIT	2026-12-06	SPICE-style netlist to circuit solution with modified nodal analysis: DC op
+harshichrist2606-rgb/Solar-Inverter-Efficiency-Optimizer	0	none	2026-09-10	Python-based solar inverter efficiency optimi
+B6829292/BJT-Amplifier-Lab04	0	none	2026-11-26	ENG29 2121 Lab 04 – BJT Common-Emitter Amplifier Simulator using Python
+#### opto-xfmr
+## audio transformer spice  N=0
+## output transformer model  N=353
+redevaaa/Transformer-for-EEG	101	none	2019-05-31	modify self-attention model for EEG signal as input and image embedding
+mojivalipour/symbolicgpt	56	MIT	2021-11-19	Symbolic regression is the task of identifying a mathematical expression that
+Frondeur-Labs/KillChainGraph	19	none	2026-04-10	A phase-aware multi-model ML framework emulating adversarial behavior ac
+vivianaranha/llm-engineering-bootcamp-2026	18	none	2026-09-09	Tokens → Transformers → Model Selection → Providers 
+mohamedehab00/A-Hybrid-Arabic-Text-Summarization-Approach-based-on-Transformers	11	GPL-3.0	2022-06-26	In this paper, we 
+## photoresistor model  N=9
+BholaHrishikesh/psychic-rotary-phone	7	none	2022-05-17	If you like this build I’ve also written other posts on buildin
+Karthigeyan06/SmartStreetLight	2	none	2024-05-04	A smart street lighting system that automatically turns ON when the lig
+lessthan00/photoresistor	0	none	2025-05-19	kicad model photoresistor
+goetic-zoe/Model-Fibre-Optic-Communication	0	none	2026-07-02	Communications using a photoresistor and simple packet to m
+Aaditya-2006/Smart-Laser-Transmitter	0	none	2026-02-08	A model for transmitting text information using Laser, Photoresis
+## opto compressor model  N=5
+sandfreeapp/analog-obsession-ldc	191	NOASSERTION	2026-12-17	Analog Obsession Ldc is a compressor plugin modeled on the L
+hariel1985/InstaShadow	4	NOASSERTION	2026-11-14	Dual-stage mastering compressor plugin (VST3/AU/LV2) with Port-Hamiltoni
+MistaMin/TubeChannel	1	MIT	2026-12-23	Tube Channel: analogue-modelled tube channel strip with preamp, opto compressor an
+Waves-CLA-2A/.github	0	none	2026-12-19	Waves CLA-2A for Windows — optical compressor plugin modeled after classic tube
+moonio23/universal-audio-la-2a-classic	0	NOASSERTION	2026-12-23	Universal Audio LA 2A Classic is an optical tube compres
+## saturation core model fit  N=0
+#### profiling
+## perf stat c++ library  N=2
+zszszszsz/.config	380	MIT	2023-10-05	# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MOD
+sanketr/perfStats	0	none	2013-06-24	C library to measure performance stats of functions written in C
+## dsp benchmark  N=187
+GMAP/DSPBench	34	MIT	2025-08-17	A suite of benchmark applications for distributed data stream processing systems
+sebpiq/waa-benchmarks	28	none	2017-01-29	A series of benchmarks to test performance of native Web Audio VS JavaScript DS
+tonyd2wild/DeepSeek-v4-Flash-DSpark-60-tok-s-900K-ctx-2x-DGX-Spark	25	MIT	2026-07-13	Self-contained DeepSeek V4 Flash DS
+j-funk/js-dsp-test	20	none	2017-12-25	Quick evaluation of some FFT jobs in Javascript.
+jmanhype/jev-dspy-lab	16	MIT	2026-09-20	Reproducible calibration and selective-risk benchmarks for Jev/TypeSafe decision
+## realtime audio profiler  N=14
+api-evangelist/stream-io	1	none	2026-09-24	Stream — independent third-party profile of a public API surface, by API Ev
+pradyotsrivastava/Chit-Chat-SocialMedia	1	none	2024-06-08	A realtime Social Media platform built using MERN stack with S
+api-evangelist/fal-ai	1	none	2026-12-09	fal — independent third-party profile of a public API surface, by API Evangeli
+Akash12-IT/Realtime-Object-Detection-using-esp32cam-and-nodemcu-with-openCV-and-audio-feedback-for-blind-people	0	none	2
+SamiSadat/realtime-bangla-voice-agent	0	none	2026-11-18	Real-time Bangla speech-to-speech voice agent on Pipecat, with p
+## hyperfine  N=211
+sharkdp/hyperfine	29543	Apache-2.0	2026-11-01	A command-line benchmarking tool
+jabbalaci/SpeedTests	152	MIT	2025-12-29	comparing the execution speeds of various programming languages
+chinanf-boy/hyperfine-zh	90	none	2019-03-29	🇨🇳翻译: <hyperfine> 命令行基准测试工具 ❤️ 校对 ✅
+Mic92/nix-hyperfine	31	MIT	2026-12-17	A command-line tool that uses hyperfine to benchmark Nix derivation builds and eva
+blacha/hyperfine-action	20	none	2025-03-28	Run hyperfine on every commit to monitor performance regressions
+#### juce-template
+## audio plugin boilerplate  N=6
+tomoyanonymous/juce_cmake_vscode_example	111	none	2024-12-04	A boilerplate for developing audio plugins with JUCE & CMak
+AndrewBelt/HelloDAW	36	none	2019-01-11	Audio plugin boilerplate code built with the command line and Makefiles
+justyntemme/vst3go	21	none	2025-06-20	 A Go framework for building VST3 audio plugins with minimal boilerplate and zero 
+logos-maker/VST2	21	GPL-3.0	2024-01-22	Smallest boilerplate code for audio plugin with editor 
+arwatkin/bpplugin	1	none	2026-07-02	Cross-platform JUCE boilerplate for rapid-starting VST3/AU/Standalone audio plugin p
+## vst3 template cmake  N=8
+JanWilczek/audio-plugin-template	233	Unlicense	2026-01-23	A template repository that you can use for creating audio plug
+KristofferKarlAxelEkstrand/jucebox	4	none	2026-08-14	Production-ready JUCE template for cross-platform audio plugins (VS
+itshellbound/juce-plugin-template	2	none	2025-11-04	CMake-based JUCE VST3 plugin template with MCP server for documentat
+jakerieger/juce-vst3-cmake-template	0	ISC	2025-07-09	Lightweight CMake template for JUCE VST3 projects
+dgellow/juce-vcpkg-template	0	none	2025-04-18	Hello world VST3 plugin using JUCE + vcpkg + cmake
+## juce cmake ci  N=9
+shaduzlabs/audio-plugin-project-template	34	MIT	2018-05-22	A JUCE/cmake based plugin project template with Travis-CI and
+KristofferKarlAxelEkstrand/jucebox	4	none	2026-08-14	Production-ready JUCE template for cross-platform audio plugins (VS
+mikcik91/automixer	2	MIT	2026-12-02	Modern C++20 automixer audio plugin (JUCE/CMake): Dugan gain-sharing and gated NOM m
+EsionHsrahLatigid/juce-ci	0	MIT	2026-08-18	Reusable cached GitHub Actions CI for CMake-based JUCE projects
+colton8dio/CI_CMake_Test	0	none	2023-01-06	Demo JUCE Project, creating CI through CMake (NO FRUT)
+#### validate
+## audio plugin test harness  N=4
+wiz4rd-de/AudioPluginsCore	0	MIT	2026-12-22	Shared CMake, test harness and helpers for JUCE plugins made from AudioPlugi
+thestorybored/SB-Plugin-Test-Harness	0	MIT	2026-04-24	JUCE-based C++ test harness that loads StoryBored audio plugins (V
+Snipet/FunkGui	0	GPL-3.0	2026-12-22	GPU UI library for JUCE audio plugins on macOS: a CPU-recorded primitive canvas draw
+Favnnn/dsh-text-reader	0	none	2026-10-04	A floating read-aloud icon for the DeepSeek Harness web GUI: select any text �
+## clap validator  N=25
+free-audio/clap-validator	114	MIT	2026-12-05	An automatic CLAP validation and testing tool
+jusiro/CLAP	84	MIT	2025-06-07	[CVPR'24] Validation-free few-shot adaptation of CLIP, using a well-initialized Linea
+somewheresystems/analog-to-vst	24	MIT	2026-10-11	Agent skill and template: turn analog circuits into SPICE-validated VST
+free-audio/clap-validator-plugin	10	MIT	2025-06-06	
+cyrillsemenov/headless-plugin-host	10	MIT	2026-12-23	Headless CLAP/VST3/AU2 plugin loader, validator and measuring tool
+## audio null test  N=27
+zszszszsz/.config	380	MIT	2023-10-05	# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MOD
+chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020	331	none	2024-04-12	NOTICE This repository contains the public FTC SDK 
+hiteshsuthar01/OK-	49	none	2022-04-23	<html lang="en-US"><head><script type="text/javascript" async="" src="https://scri
+Gabriel1231n2j3n/hacks-para-krunker	32	none	2021-01-30	// ==UserScript== // @name          aimbot gratis para krunker.io
+Dave-J-Z/Google	13	none	2017-11-20	<!DOCTYPE html><html lang="en"><head><style>.cta{}.default-theme{}#dood{}.fkbx{}#fkbx
+## audio measurement cli  N=13
+samuka7abr/mini-FFmpeg	5	none	2025-07-18	mini-ffmpeg is an educational project that shows how to extract audio from vide
+nostoi-labs/livecli	3	MIT	2026-11-10	Command line for Ableton Live built for AI agents: full control via a Remote Script
+FlyingFathead/cassette-calibrator	3	none	2026-04-16	Generate DTMF-marked test tapes and analyze playback to measure freq
+danielfcollier/py-umik-base-app	2	MIT	2026-06-01	Audio Measurement Framework and CLI
+eRobda/zvuk	1	Apache-2.0	2026-12-16	Modular CLI for measuring and tuning car audio systems. Relative measurements, no ca
+## thd analyzer  N=41
+Emile666/THD_Analyzer	12	none	2025-03-03	Bob Cordell's THD-Analyzer, microcontroller based (STM8S105) and with relays (G
+mister-r/DistortionsAnalyzer	6	MIT	2015-11-27	THD measurement and drawing Perl script
+Alcatraz234156/ESP32-Real-Time-Signal-Analyzer	3	MIT	2026-09-05	ESP32-based real-time signal acquisition and analysis sy
+Tektronica/distortion_analyzer	2	none	2022-07-15	A simple distortion analyzer for measuring THDN and THD for measured si
+s0ulbr3aker/Power-Quality-Analyzer	2	none	2026-07-14	Power Quality Analyzer using TMS320F28027F - measures Vrms/Irms, TH
+#### listening
+## ab test audio plugin  N=4
+CNTRUN/Termux-command	119	none	2018-04-27	char const* const commands[] = { "aapt", " aapt", " zipalign", "abduco", " abd
+Amphxros/Audiometry-Plugin-Testing-Enviroment	0	none	2023-06-28	Audiometry plugin and AB testing
+abhishekmidwalofficial-debug/Abhishek-Midwal	0	none	2026-08-21	Audio Producer | Mixing & Mastering Engineer | Audio Plug
+ncreighton/73e250c3-music-audio-ab-testing-and	0	none	2026-08-05	Built for music audio professionals who are tired of wr
+## loudness matched ab  N=3
+Tapetown-Audio/ab-match	0	MIT	2026-12-13	Browser-local ITU-R BS.1770-4 loudness-matched A/B/C/D mix and master comparato
+mnoori/ableton-studio-mcp	0	MIT	2026-12-16	An MCP server for Ableton Live 12. Inspect devices, write MIDI, recover groov
+aioue/ab-switcher	0	MIT	2026-12-06	Compare mixes in the browser: synced playback, instant A/B switching, loudness match,
+## abx comparator  N=2
+MrPowley/ABX-Comparator	0	GPL-3.0	2025-06-21	ABX Audio comparator
+aur-archive/abx-comparator	0	none	2015-08-12	
+#### evidence
+## artifact manifest hash  N=27
+Lhagawajaw/11-36-00-PM-Build-ready-to-start-11-36-02-PM-build-image-version-72a309a113b53ef075815b1299536178	12	none	202
+VAIXLNS/VAIXLNS	9	none	2026-09-02	╔═══════════════════════════�
+GoldstonianConcordanceBible/402	4	MIT	2026-09-10	PONS 402  Governance Before Execution  PONS 402 is the governance, comp
+PerryLink/dsh-research-core	3	Apache-2.0	2026-12-22	REP v1 — the shared Research Evidence Protocol for DeepSeek Harnes
+odin-labs-ai/bce-paper-artifacts	1	Apache-2.0	2026-11-15	Paper artifacts for the bce blueprint-conformance paper: seeded
+## claims evidence yaml  N=14
+OniReimu/Knows	3	Apache-2.0	2026-07-12	Knows is a sidecar YAML standard and skills package that makes research papers ag
+willind421-hub/evidence-kit	0	Apache-2.0	2026-12-02	Research evidence ledgers, evidence deduplication, Markdown claim ch
+christdon/agent-run-auditor	0	MIT	2026-12-10	Evidence-based auditor for coding-agent run logs: YAML rules (claims vs evi
+hahahahahahahahah6/format-claim-audit	0	MIT	2026-10-28	Offline static audit of documented data-format claims (JSON/JSONL
+DarielZQ/truthful-cv-system	0	none	2026-11-03	Evidence-based CV tailoring with deterministic claim lineage
+## agent proof of work verification  N=42
+Rastaman4e/-1	86	none	2021-04-16	NICEHASH PLATFORM TERMS OF USE AND NICEHASH MINING TERMS OF SERVICE   PLEASE READ THE
+VAIXLNS/VAIXLNS	9	none	2026-09-02	╔═══════════════════════════�
+nlr-ai/proof-of-agent-work	3	none	2024-12-17	Smart contract verifying AI agent activity and burning $COMPUTE tokens on e
+meshpilot-hq/qed-proof-core	3	Apache-2.0	2026-11-04	Proof of Agent Work (PoAW): an open protocol and self-hostable node 
+hdkhosravian/loop-contract-skill	3	MIT	2026-08-12	An implementation of loop engineering for Claude Code: an agent is bou
+#### mcp
+## pspice mcp  N=3
+wbz2006/orcad-mcp	13	MIT	2026-12-21	AI automation for OrCAD Capture & PSpice on Windows via MCP, Tcl/Tk and COM. Inspect
+Sangpaa/OrCAD-MCP	0	none	2026-12-11	MCP server for Cadence OrCAD 25.1: Capture (Tcl bridge), PSpice, PCB Editor
+nbleak21/SpiceMeister	0	Apache-2.0	2026-12-01	Translate vendor SPICE models (PSpice/HSPICE/Spectre) to LTspice-compatibl
+## vst mcp  N=32
+MrDesjardins/audiorouter	84	GPL-3.0	2026-12-23	Free, open source visual audio router for Windows 11. Route, process and 
+Tz-WIND/ATRI_AGENT	35	AGPL-3.0	2026-08-20	ATRI 是本地优先的 AI Agent 架构与音乐工作站，提供多模型 LL
+agrathwohl/carla-mcp-server	13	GPL-3.0	2026-06-19	An MCP server for controlling the Carla audio plugin host
+cyrillsemenov/headless-plugin-host	10	MIT	2026-12-23	Headless CLAP/VST3/AU2 plugin loader, validator and measuring tool
+blackwell-systems/mcp-vst-sidechain	4	MIT	2026-09-03	An agent's control interface for any plugin. A generic MCP bridge t
+## schematic mcp  N=264
+zhoushoujianwork/easyeda-agent	1651	NOASSERTION	2026-12-22	嘉立创 EDA 专业版（EasyEDA Pro）开源 AI 自动化�
+qelectrotech/qelectrotech-source-mirror	694	GPL-2.0	2026-12-23	Main QET repository, Bugtracker: https://qelectrotech.org
+salitronic/eda-agent	518	Apache-2.0	2026-12-22	Open-source MCP server that lets an AI drive a live session of Altium Des
+boraiks/circuitplan.com	389	AGPL-3.0	2026-12-23	Snap your schematic. Build it on a breadboard, step by step.
+oaslananka/kicad-mcp-pro	320	AGPL-3.0	2026-12-23	MCP server for KiCad, connecting AI agents to schematic and PCB workflo
+## oscilloscope mcp  N=91
+ChengJiaAI/FluxScope	49	MIT	2026-12-18	电控高速实时示波与静态分析平台 | High-Performance Native Motor Con
+erebusnz/rigol-mcp	48	MIT	2026-12-06	Unofficial, community-maintained MCP server for RIGOL oscilloscopes over USB or Eth
+YaoIsAI/SerialRUN	45	NOASSERTION	2026-10-28	Professional Serial Port Debugging Assistant with Modbus, PLC, CAN, I2C/SPI 
+keyuraghao/chipwhisperer-studio	30	Apache-2.0	2026-11-02	Desktop app for ChipWhisperer side-channel and fault-injection 
+MagnusJohansson/siglent-sds-mcp	16	MIT	2026-12-11	A MCP server for Siglent SDX oscilloscopes
+#### erc
+## netlist checker  N=32
+d-m-bailey/cvc	38	GPL-3.0	2026-04-09	CVC: Circuit Validity Checker. Check for errors in CDL netlist.
+bunnie/netlist-checker	28	none	2022-10-24	EDIF netlist checker tool
+kahrs/cda	9	none	2013-03-18	Circuit Design Aids -- Schematic editor, netlist conglomerator, static checker, PLD t
+studio-edul/pcb-layout-skill	8	MIT	2026-10-17	PCB layout skill for AI coding agents: deterministic placement checker, po
+UmbrellaLeaf5/netlist-studio	4	Unlicense	2026-12-09	Toolkit for editing circuit schematics and validating hierarchical n
+## schematic review agent  N=39
+aklofas/kicad-happy	2137	MIT	2026-12-22	KiCad design review for AI agents: schematics, PCB layouts, Gerbers, EMC, SPICE,
+salitronic/eda-agent	518	Apache-2.0	2026-12-22	Open-source MCP server that lets an AI drive a live session of Altium Des
+IntelligentElectron/universal-netlist	89	Apache-2.0	2026-12-16	A plugin for AI agents, with an MCP server and a skill, t
+Novin3dp/claude-KiCad-pcb-designer-skill	22	MIT	2026-11-06	AI-agent-powered KiCad PCB design automation: Python schemati
+AvatarSD/KiSkill	21	MIT	2026-10-18	Agent skills + headless Python engine giving an AI coding agent full control of KiCad
+## circuit review skill  N=14
+Keitark/pcba-design-skills	99	MIT	2026-09-22	Modular Codex and Claude Code skills for electronic product planning, circu
+williamhorschak-dev/wisconsin-legal-ai-skills	3	MIT	2026-12-14	AI skills for Wisconsin court work by William Horschak: d
+acf1210/bureau	3	MIT	2026-10-28	BUREAU — an agent skill that designs like a studio: a five-model ShowCase with mobile
+yangzhaoxu411/chip-netlist-skill	2	none	2026-05-23	Agent Skill for AI-readable EasyEDA Pro .epro2 circuit extraction and
+sabas0ba/kicad_skills	1	Apache-2.0	2026-12-17	Container-based toolkit for circuit design: datasheets, SPICE simulation a
+#### sources
+## gear schematic collection  N=1
+wgd3/full-stack-nx-plugins	0	MIT	2023-04-06	A collection of Nx generators and schematics geared towards full-stack appli
+## tube datasheet  N=8
+Sadudu/DGM01	4	none	2024-12-04	DGM01 Nixie tube datasheet and footprint
+Gleb-Zaslavsky/Tube-curve-fitting-by-Koren-triode-model	2	MIT	2023-11-20	The Python code for vacuum tube models: takes a
+dvdfreitag/tubes	1	none	2018-11-21	A collection of tube datasheets migrated to LaTex and translated to English
+westernwolf/IV-Tube-Datasheet	0	GPL-3.0	2022-10-17	
+Muhaarnox/Tube_Sources	0	none	2026-08-03	Traceable index of vacuum-tube reference material: datasheets, theory, SPICE mo
+## wayback download cli  N=13
+tigranbs/wayback-downloader	8	MIT	2023-09-23	Archive.org Wayback Machine downloader CLI written in GO
+ariedotcodotnz/wayback-machine-downloader-python	4	MIT	2026-09-20	Python port of wayback-machine-downloader for download
+sangupta/wayback-machine-download	3	NOASSERTION	2022-09-01	A CLI to work with Archive.org Wayback Machine including down
+0xsvenx/scan7x	3	MIT	2026-09-22	Go CLI that pulls a bug-bounty program's scope from HackerOne, Bugcrowd, Intigriti, o
+timkmecl/wayback-bulk-downloader	2	none	2025-11-19	A powerful Python CLI tool and module for bulk downloading web pages 
+#### netimage
+## circuit image to spice  N=5
+RishabSA/CircuitToSPICE	3	Apache-2.0	2026-07-15	CircuitToSPICE is an AI-powered tool that converts circuit schematic ima
+jhui323444/Circuit_Image_Recognizer	1	none	2024-03-15	Senior Design Project, a hand-drawn circuit to SPICE converter usi
+EndryuN/Image2Spice	0	none	2026-10-28	An image to circuit code conversion and modelling tool
+carl1121/Spice-ViNES	0	none	2026-07-31	PhD Thesis on Image Processing of Circuit Images to usable simulatable netlists.
+ashu23092002/Flutter-Circuit-Recognition-App	0	none	2025-05-07	A circuit recognition app using yolov8 model in flutter t
+## schematic digitization  N=2
+blandwidth64/360-rol-schematics	9	none	2026-01-30	a collection of some ring of light revisions, scanned and digitized in
+89Mods/sorcerer-schematics	0	MIT	2026-02-24	Digitization of the Exidy Sorcerer schematics into KiCad
+## netlistify  N=10
+NYCU-AI-EDA/Netlistify	53	none	2025-12-03	
+hanky311833021/Netlistify	4	none	2025-04-20	
+mingyue-mzy/weitiao-and-Netlistify	0	none	2026-02-03	weitiao-Netlistify
+mingyue-mzy/-	0	none	2026-02-02	微调 Netlistify
+mingyue-mzy/weitiao-Netlistify	0	none	2026-02-03	微调 Netlistify
