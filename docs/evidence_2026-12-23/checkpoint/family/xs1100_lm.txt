@@ -2,3 +2,11 @@
 10.5 Hz: Rs 0 load 600: 4.6 H (4.1..5.3) | Rs 40 load 600: 7.5 H (6.7..8.6) | Rs 0 load 100000: 4.9 H (4.4..5.7) | Rs 40 load 100000: 8.5 H (7.6..9.7)
 15 Hz: Rs 0 load 600: 3.5 H (3.1..4.1) | Rs 40 load 600: 5.7 H (5.0..6.8) | Rs 0 load 100000: 3.8 H (3.3..4.5) | Rs 40 load 100000: 6.5 H (5.7..7.6)
 20 Hz: Rs 0 load 600: 2.9 H (2.5..3.6) | Rs 40 load 600: 4.8 H (4.1..6.0) | Rs 0 load 100000: 3.2 H (2.7..3.9) | Rs 40 load 100000: 5.4 H (4.6..6.7)
+
+# Does the plot apply to the levels in the circuit? Inductance depends on core flux, proportional to V/f.
+#   maker plot, 0 dBu = 0.775 V: 0.039 V/Hz at 20 Hz, 0.074 V/Hz at 10.5 Hz
+#   Rude Tube R7 at the demo level (-12 dBu in, evidence/lf_response_r7.txt gain +22.25 dB at 100 Hz, +26.0 dB at 50 Hz, with 15 H): 2.5 V at 100 Hz = 0.025 V/Hz; 3.9 V at 50 Hz = 0.078 V/Hz
+#   => same flux range, so the maker plot covers this level. Two independent sources: maker 3..9 H, forum unit 24 H series = 6 H parallel.
+# Effect already computed in lf_response_r7.txt (ngspice .ac): 6 H gives a bass peak of +7.4 dB at 69 Hz; the 15 H now in the model gives +5.3 dB at 45 Hz.
+# Against: the designer's own plot (+4.0/+1.8/+0.9/+0.5 dB at 20/30/50/100 Hz) fits only about 35 H; that prototype had its input transformer wired wrong (DECISIONS.md).
+# NEXT: branch from main, TR_OUT_LM 15 -> 6 in rude_tube_proj_src/sync_map.tsv (source rows: XS1100_PLOT.pdf, xs1100_measured), regenerate the DSP, rerun lf response, verify-cpp, audit-4b, CPU. Keep the band 3..9 H in the row.
