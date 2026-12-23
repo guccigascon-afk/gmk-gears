@@ -2,7 +2,7 @@ import numpy as np, glob
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 f=__import__('sys').argv[1];   # pdftoppm -r 300 -gray -f 28 -l 28 -png E88CC_Philips.pdf pc
- im=np.array(Image.open(f).convert('L')); h,w=im.shape; b=im<128
+im=np.array(Image.open(f).convert('L')); h,w=im.shape; b=im<128
 # grid: strongest long rows/cols
 cols=b[int(h*.2):int(h*.8)].mean(0); rows=b[:,int(w*.2):int(w*.8)].mean(1)
 pk=lambda v,t:[int(round(np.mean(g))) for g in np.split(np.where(v>t)[0],np.where(np.diff(np.where(v>t)[0])>1)[0]+1) if len(g)]
