@@ -1,0 +1,84 @@
+# Audit of gearmodkit/docs/USER_PROMPTS.md (read-only, 2026-12-23; no selftest run)
+Paths: K = /home/user/kit-slim/gearmodkit, G = /home/user/gmk-gears. "Today" = in scope of the running session, not counted missing. Behavioural rules are judged on the artifact that enforces them; chat behaviour itself is not verifiable.
+L = line in USER_PROMPTS.md.
+
+| L | Request (short) | Verdict | Evidence |
+|---|---|---|---|
+|9|Kit complete before release; accept TS500 S0-S5|PARTLY|K/STATE.md:5 M-A open; 1.0 not tagged, VERSION 0.16.31; TS500 check PASS per G/HANDOFF.md, "not maxed" K/docs/HANDOFF.md:21|
+|10|Done = command+number, FAIL->PASS, independent check, user builds VST3/pluginval|PARTLY|K/STATE.md:48; CI/pluginval exist; no DAW, no user build recorded (K/STATE.md:47)|
+|11|Kit for many users; DIY donors, forum benches|DONE|K/kit/AGENTS.md, refs/soundskulptor, kit holds 0 gear|
+|12|Usage guide / workflow for kit users|DONE|/home/user/kit-slim/START_HERE.md; K/kit/README.md "Netlist -> plugin"|
+|17|Step by step per STATE, read only relevant files|DONE|K/CLAUDE.md, K/STATE.md:2|
+|18|Self-verify by command|DONE|K/STATE.md:48; CLAUDE.md:5 (rule level only)|
+|19|Don't ask agent-level questions|DONE|K/STATE.md:89; NEXT_AGENT_PROMPT.md:35|
+|20|Missing data: search exhaustively, no snippets|PARTLY|G/mp573_gate and G/rude_tube_proj_src sources/search_plan.tsv: 18/18 rows TODO; TS500/MP573 targets.tsv have no THD row|
+|21|Short answers, no useless tests|DONE|selftest --fast, HEAVY_TESTS (K/STATE.md:55)|
+|22|User never has to repeat|PARTLY|K/docs/USER_PROMPTS.md:93 (PDFs sent twice); goal no longer in STATE|
+|23|Errors file wired into process|DONE|K/CLAUDE.md:5 item 3|
+|24|Gates in Python so AI can't self-certify|DONE|kit/tools/gmk/gate/; test_sources_fetch.py, test_sources_ledger.py (ledger can still be rewritten, STATE.md:26)|
+|25|All user requests in STATE.md|SUPERSEDED|21/12: STATE keeps plan+rules only; history in USER_PROMPTS (STATE.md:112). But STATE.md:8 cites "goal section 1" that lives only in archive (STATE_until_20261221.md:125)|
+|30|Drop multi-chat/coordinator; git+STATE is truth|SUPERSEDED|23/12 subagent delegation (L92); truth=git+STATE kept|
+|31|Work in linked folder, not Claude Code|SUPERSEDED|13/12 and 23/12 repo/branch work|
+|32|Kit first, TS500 after; revise plan|DONE|K/docs/SECONDARY_PROJECTS.md:5; STATE §0c|
+|33|Pause hourly cloud task|DONE|recorded enabled=false in the file itself (not re-checked)|
+|34|Find connector when asked; install only if needed|DONE|AGENT_ERRORS #14; connectors now present|
+|35|Approve all; rebuild lost files, say so|DONE|AGENT_ERRORS #102|
+|36|Ignore 0.1 dB; do missed important items now|DONE|DECISIONS ACCEPT / STATE history (one-off)|
+|37|Count remaining steps; distrust done labels, machine check|DONE|one-off; gate/commands.py:157-171 machine VERIFIED check|
+|38|Use browser/skills to research TS500 bench, DIYRE bundle; save, clean, sync|DONE|G/VDLTS500_0_1_6/docs/TS500_HW_EVIDENCE_FORUM.md; sources/ev|
+|43|Exhausted; work continues while away|DONE|standing: STATE.md:89 (autonomy)|
+|44|Complaint/refund|SUPERSEDED|not a technical item (file says not recorded)|
+|45|Machine-forced browsing; V/FS 51.9 question; exhaust internet|PARTLY|gate done (test_sources_fetch.py); --vfs-out still hand fit 62.326 (STATE.md:56, NEXT_AGENT_PROMPT P2.3)|
+|46|12/12: industry-standard output for staff; strip 1:1; don't neglect kit; fix goal wording; plain language|PARTLY|strip CPU 40% vs 10% target (G/vstripx_src/docs/DECISIONS_X.md:78), no gmk gate, no hardware-1:1; CPU flat unmet; goal section absent from current STATE|
+|47|12/12 lock in; max 1:1 without hardware; keep LA502 hybrid; don't break|PARTLY|LA502 kept (DECISIONS_X); "max 1:1" open: TS500 Mid/Lo +12 null -38/-37 dB, 15 kHz phase (STATE.md:56)|
+|48|13/12 repo inventory first, no PR, LA502/MP573 decisions, list of undone items|PARTLY|no-PR superseded by 23/12; S6_strip.md removed (kit/stages has S0-S5); Windows CI done; open: V-STRIP CPU, alias gate at trim +10/+20 (DECISIONS_X.md "chưa có cổng"), macOS, MU524 harmonics 11-21 dB never ear-rated (no record found)|
+|50|14/12 save all SoundSkulptor donor info, pre-fill soul gaps, URLs, screenshots, measurements|PARTLY|K/refs/soundskulptor: 100 facts, 11 images; QUEUE 219 staff posts with numbers not extracted (README.md:23); EQ573 pictures 404; all UNVERIFIED, not mapped to netlist nodes|
+|54|Go max on TS500 30"/15" mask|DONE|G/VDLTS500_0_1_6/tests/probe_sweep_20261214.txt (path per file)|
+|55|Bypass groupdiy 403; not only TS500|DONE|threads fetched, K/refs/groupdiy_dossier_20261218.md|
+|56|Apply TS500 bench logic to other units|PARTLY|mp573 anchor DC/AC done; MU524 T1 probe (refs/soundskulptor/probe_mu524_t1_20261214.txt); MP573 still UNANCHORED (DECISIONS_MP573.md:166); TrueGrit zip absent (SECONDARY_PROJECTS.md:14)|
+|57|10:44 direction doc for next agent|DONE|K/docs/archive/HET_CO_HANDOFF_20261214.md|
+|59|Nothing waits on Thang; T2 TS500 fix by next agent|DONE|netlist r4 (STATE history, DECISIONS.md)|
+|60|Remove ACCEPT r5, finish list 11|DONE|G/VDLTS500_0_1_6/DECISIONS.md:171-174|
+|61|Kit for V Doan staff (no C++): netlist->plugin; TS500 acceptance; strip 1:1|PARTLY|dk bridge + Windows staff CI job (.github/workflows/ci.yml); gmk doctor: pluginval/JUCE manual install; usage not split staff/maintainer (U1, STATE.md:103 region / gmk.py --help); no macOS, DAW|
+|62|Whole-kit audit first|DONE|K/evidence/audit_tong_20261215.txt|
+|63|2 PDFs + circuit-codex: kit not squeezed|DONE|models.lib tube cards, K kit 0.16.16; remaining uTracer see L93|
+|64|Planned, one thing at a time|DONE|STATE §0c|
+|65|Subagents; check proposal 0.16.17 before kit; no repeated selftest|DONE|STATE.md:17|
+|66|Rescue WIP, continue|DONE|0.16.20+ (CHANGELOG)|
+|67|No lying; list everything undone|DONE|STATE archive "NỢ THẬT"; one-off|
+|68|No selftest loops; one full run per batch|DONE|STATE.md:17; full dispatch run 51214033433 success|
+|69|TS500 frozen; V-STRIP X CPU after Kit 1.0|SUPERSEDED|freeze superseded by 21/12 (L88); V-STRIP CPU still waiting on 1.0|
+|70|No single-ear listening tests; use science thresholds|PARTLY|ear.py/os-pick NMR done; ABX still in kit/README.md:49, ear.py:17 'ABX nếu cần', gate/commands.py:243,349, skills/gmk-dsp/SKILL.md:3|
+|71|Lead audit with sources, then autopilot|DONE|0.16.24 (CHANGELOG)|
+|72|One system, many projects, hardware-like, lightest CPU, minimal work|PARTLY|no new gear has closed the loop (rude_tube check --release FAIL, AB528 parked); CPU floor unmet|
+|73|AB528: schematic->VST3 doesn't work|DONE|0.16.26 (CHANGELOG:65); AB528 itself parked (G/parked)|
+|74|Lowest CPU possible|PARTLY|0.16.27/28; V-STRIP 40%, rude_tube up to 73% at 15k (G/rude_tube_proj_src/DECISIONS.md Wave 2)|
+|75|UAD-like: ~10% CPU on Thang's machine, flat vs saturation|NOT DONE|STATE.md:6,42: flat 4.46x (rude_tube), 11.9x (MP573); no measurement on Thang's machine|
+|76|Exhaust all vendors, rewrite plan, clean; match hardware at any cost; digitize graphs; lowest flat CPU|PARTLY|plan done; digitizer today; search_plan 18/18 TODO; flat CPU unmet|
+|77|Use existing skills/tools, no hardware measurements|DONE|STATE.md:16; kit/TOOLS.md (today)|
+|78|No version bump / freeze until a new gear completes full loop|NOT DONE|VERSION bumped 0.16.28 -> 0.16.31 (CHANGELOG 18-21/12); no new gear completed. Possibly overtaken by wave2b import but no user line lifts it|
+|79|Kit not maxed; settle plan|DONE|STATE archive (MP573 small net measured)|
+|80|Do work 0, then 1-3 under stop conditions|DONE|stopped at V0 as specified (archive STATE §0)|
+|81|Don't ask; decide yourself|DONE|V2-V5|
+|82|Check other ways, no bluffing|DONE|AGENT_ERRORS #152-153|
+|83|Source everything for total audit; save a skill "dsp master"|PARTLY|AUDIT_LEDGER.tsv exists (evidence/table_engine_20261217) and audited 39/39; no dsp-master skill in either repo, git history, or this session's skill dirs (may live only in Thang's claude.ai account: unverified)|
+|84|Research industry methods; lean circuit/code/netlist, with sources|DONE|ledger A21-A25; STATE archive §0 "Gọn mạch"|
+|85|Check ear/alias thresholds not too strict|DONE|0.16.28-29 os-pick 0.a/0.e; evidence/level_rule_20261218|
+|86|Hand to total auditor, verify all claims|DONE|39/39 ledger lines (archive STATE §0)|
+|87|Don't freeze what isn't maxed; how do we know projects/kit maxed|PARTLY|"xong" criteria in archived §2; TS500 not frozen; not measured for any gear (no rung-down search closed); criteria not in current STATE|
+|88|Re-check handoff carefully|DONE|clean subagent handoff (HANDOFF §0 re-checked, f4b05b2/08f3415)|
+|89|Read whole chat, update userprompt, clean, dedupe, fresh-context check|PARTLY|USER_PROMPTS updated; drift remains: STATE.md:69 "full selftest NOT RUN", STATE.md:44 "rude_tube 13/18 FAIL" vs 6; SECONDARY_PROJECTS describes 15/12; NEXT_AGENT_PROMPT P0-P1 stale|
+|90|23/12 auto-approve push/PR/merge; accept MP573 S002-S004; note all|DONE|NEXT_AGENT_PROMPT.md:35; G commit 5ac4532; PR #21/#22 merged|
+|91|23/12 marketplace digitizer; evidence per claim; slim usable by other LLMs|DONE (today)|c31f140, 30dd3e2; kit/TOOLS.md|
+|92|23/12 delegate context-heavy chores to subagents|UNCLEAR|session behaviour; not written in kit/CLAUDE.md (8 lines, no mention)|
+|93|uTracer PDFs: follow .utd -> ExtractModel; record PDF contents|PARTLY|contents+sha recorded (AGENT_ERRORS #157); no ExtractModel/.utd chain anywhere; only trace: one PF86 .utd-derived CSV in G/rude_tube_variants (not in current rude_tube_proj_src)|
+|94|23/12 libs.zip, delegate audit to subagent|DONE (today)|running session; not re-checked|
+|95|23/12 one ledger, autoloaded, nothing forgotten, re-check all old prompts|DONE (today)|running session (ledger #4/#5 = this audit); not re-checked|
+|53|Anticipate: sure? done criteria? in STATE? what do I do now?|DONE|STATE.md:100-113 pre-answered Q&A|
+
+## Agent-promised items with no later closing proof (not separate user requests)
+- STATE.md:40 V3b R+C source at OUT_POT_W: open.
+- STATE.md:6 M-B flat CPU: declared impossible with adaptive Newton; R-WDF comparison never measured (STATE.md:109).
+- Archive STATE 0b: fence bug sources.py/stage.py, board-table vs netlist gate, B1-B9 cleanup: not re-checked here.
+- Archive STATE: clean fresh-context independent test on a new gear never done.
+- SECONDARY_PROJECTS.md:14: MP573 imgur pictures need a human; TrueGrit zip missing.

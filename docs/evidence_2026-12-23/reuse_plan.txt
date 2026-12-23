@@ -1,0 +1,122 @@
+# Kit slimming plan by stage (S0-S5)
+
+`$K`=kit dir, `$G`=`python3 -I $K/tools/gmk.py`. Tools are plain CLIs any LLM agent can run. "proven" = tried on a kit fixture with a measured result. Setup: `apt-get install netgen-lvs ngspice`; `pip install dvc shot-scraper && shot-scraper install`; `cargo install monolith`.
+
+## S0 sourcing and soul map
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Init project | kit (keep) | `$G init <P> --name N --code C --comp-base` | - |
+| Find schematic, datasheet, measurement | agent's own web search (any provider), queries from `$G sources plan` | `$G sources plan --root <P>` | kicad-happy distributor skills (need API keys; no-key LCSC path failed 0/8) |
+| Download PDF | curl + pdftotext | `curl -L -o f.pdf <url>; pdftotext -layout f.pdf -` | `$G sources fetch datasheet <url> --quote "..."` (has wayback fallback) |
+| Capture blocked or JS page | shot-scraper / monolith | `shot-scraper pdf <url> -o p.pdf` ; `monolith <url> -o p.html` | agent browser + `$G sources attach` |
+| Ledger and audit | kit (keep) | `$G sources check --root <P>` | - |
+
+## S1 golden netlist
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Schematic scan/photo to netlist | none usable as tested (see S1 trials); agent reads the image, crop per block | `pdftoppm -r 300 -png s.pdf pg` | Masala-CHAI YOLO weights as a part-count cross-check only |
+| Check the reading | second transcription (other model or session) + netgen; also diff against the BOM | `python3 -I net2lvs.py a.net > a.lvs; python3 -I net2lvs.py b.net > b.lvs; netgen-lvs -batch lvs "a.lvs top" "b.lvs top" nosetup out.txt -blackbox` | `s1_check.py wire-diff` if only net groups exist |
+| BOM check | kit (keep) | `s1_check.py bom-diff <net> <bom.csv>` | - |
+| DC point | kit (keep) | `s1_check.py op-compare <net> <tp.tsv> --mode spice` | - |
+| Curve from graph | WebPlotDigitizer (already in kit) | see TOOLS.md | printed table: `pdftotext -layout` |
+| Model fit and check | kit (keep) | `fit_curve.py ...`; `$G curve-check ...` | - |
+| Lock | kit (keep) | `$G lock <net> --root <P>` | - |
+
+netgen notes: output is a match/mismatch text; treat "Property errors" or "do not match" as FAIL. Resistor/capacitor pins are not permutable in net2lvs.py (a reversed R is flagged).
+
+
+### S1 image-to-netlist trials (round 2, CPU)
+Inputs: fix = rendered ce_bjt (8 parts, 5 non-supply nets B C E OUT GND); b9 = real 948x670 scan `rude_tube_raw/01*/02_mods_and_references/b9fbd1c9*.png`, the source of RUDETUBE_R5 (about 31 R, 22 C, counted by the agent).
+| Tool, licence | fix | b9 scan | Nets usable |
+|---|---|---|---|
+| zc-cc1/pcb-schematic-parser, MIT (ultralytics AGPL); 2 bundled hash checks disabled in a copy | 3/8 parts, 0 nets | 14 boxes (9 named), 11 nets, 9 of them one pin | no |
+| HR-DONK/circuit-recognition (also on Glama), MIT; needed mcp<2, opencv<5, rapidocr_onnxruntime | 6/8 found, one as opamp; no nets | 51 boxes (24 R, 15 C), 2 values | no |
+| SINA weights + its no-LLM netlister (names/values need OpenAI) | 8/8 parts; E, OUT, GND right; B and C shorted | 57 boxes; most R/C get one pin | no |
+| Netlistify, weights from Google Drive, parts boxes supplied by hand, patched to CPU | C1, C2, R2 shorted to one net each; B, E split | not run (needs hand boxes; trained on MOS IC) | no |
+| Masala-CHAI YOLO only (netlist step needs an LLM key) | 11/11 boxes right | 19 R, 9 C of about 31, 22 | detection only |
+| zakaneki, kenantabak detectors | wrong classes or numeric labels | same | no |
+| CircuitSchematicImageInterpreter, MIT | IndexError | not run | no |
+Not run: Unbounder1 (weights are unfetched LFS pointers), CircuitToSPICE (no weights), Image2Net (ships two .pt and no code to form nets in the repo cloned), HF VLM adapters (4-7B models, no GPU). Logs: trials/s1/.
+
+### Double reading + netgen (measured)
+| Page | Reading vs truth |
+|---|---|
+| TS500 page 1 (vector PDF), 52 parts, read before opening TS500.net | 0 part or value errors; 35/35 nets; netgen "match uniquely" (undrawn U2b pins excluded) |
+| MP573 page 1 (vector PDF), 25 R/C, read before opening MP573_R2.net | 25/25 values; 25/27 nets; both differences have no electrical effect (chassis merged into GND in golden; R6 pin 2 joined through a relay contact). R7 is not in golden |
+| Rude Tube MAJ1 schematic (drawing export, 47 BOM rows) vs its own BOM image | 44 agree; 3 differ: R19 has no value on the drawing, C1 20p/22p, C19 100u/10u (source conflicts, not reading errors) |
+NOT measured: two independent readings. One agent context cannot read twice independently and subagents were not allowed. netgen does catch injected differences (100/100 on TS500; a second file with C9, C14 values removed was flagged) but cannot catch an error both readings share. No reading error occurred on these clean pages, so the trial does not show the catch rate on real misreadings, and the low-res scan b9 was not scored blind (R5 had been opened).
+
+**Check for the Rude Tube owner.** RUDETUBE_R5.net differs from its cited sources: C_LPF 680p where both drawings and the MAJ1 BOM show 0.22 uF (netlist comment calls it a typo fix of "68n"); C5 10u where sources show 1u (documented choice, DECISIONS.md line 266). DECISIONS also cites the MAJ1 BOM for values it does not contain (BOM R6 200k and R7 1M against netlist R2 100k and R3 392k; netlist follows b9).
+
+## S2 block mod
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Linear FR before/after | ngspice through kit | `$G spice ac <net> --in IN --out OUT --models <lib> --map <map> --csv pre.csv` | - |
+| Sensitivity | kit (keep) | `$G ac <net> ... --sens 5%` (linear circuits only: transistors are OPEN) | - |
+| THD/GR | ngspice through kit | `$G spice thd ...`; `$G spice gr ...` | `dk thd` / `dk gr` |
+| Audibility verdict | kit (keep) | `$G ear pre.csv post.csv`; for WAV distortion ALWAYS add `--thd` | - |
+
+## S3 oracle DSP (core stays)
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Netlist diff and mutation audit | kit (keep) | `$G audit-diff ...` | - |
+| DSP generate/verify | kit core (keep) | `$G dk verify-cpp ... --oracle-spice`; `$G dk bridge ...` | - |
+| Independent cross-check (optional) | Melange, run separately; GPL incl. generated code, never ship its output | `melange simulate <cir>` (not run) | ngspice oracle |
+
+## S4 product
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| OS choice, null, THD, alias, CPU | kit (keep) | `$G os-pick ...`; `$G audit-4b ...` | - |
+| Second opinion on audibility | zimtohrli (Python; no verdict thresholds) | `zimtohrli.Pyohrli().distance(a,b)` | ear |
+| Build | JUCE via kit | `python3 dsp/run.py build --juce <JUCE>` | - |
+| Validate VST3 | pluginval (keep) | `pluginval --strictness-level 10 --validate <vst3>` | Steinberg validator (not run) |
+| Measure built VST3 (optional) | Conceptual-Machines/plugin-analyser | not run | pedalboard (GPL-3, test harness only) |
+
+## S5 release
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Gate | kit (keep) | `$G check --root <P> --release` | - |
+| Kit integrity | coreutils | `awk '{print $2"  "$1}' $K/MANIFEST \| sha256sum -c --quiet` | - |
+| Stale/forged evidence | DVC (needs one stage per evidence file) | `dvc stage add -n ac -d x.net -d models.lib -O ev.csv "<cmd>"`; `dvc status`; `dvc repro -f` | `$G freeze`, `$G replay` |
+| Install kit into an agent | skills CLI | `npx skills add <repo-or-dir>` | zip |
+
+## (b) Deletion list (recounted)
+Rule: a deletion counts only if every used behaviour is covered or the uncovered part is shown unused. **Proven: 0 lines.** Round 1's "about 300" does not pass:
+| File | Lines | Candidate | Why not proven |
+|---|---|---|---|
+| gate/commands.py `cmd_manifest` | ~150 | sha256sum | `--verify-copies`, `--update` are used by tests, CI and `check` |
+| s1_check.py `cmd_wire_diff` | 106 net | netgen-lvs | needs a netlist, not net groups; MODES/PINS not covered |
+| ac.py `cmd_ac` | 45 | `gmk spice ac` | `--sens` is required by S1/S2 stage docs; both gears call `gmk ac` |
+| make_full.py, make_slim.py | 323 | git archive, skills CLI | not run |
+| test_d2_manifest_copies.py | 244 | goes with cmd_manifest | same |
+| sources fetch/attach helpers | ~150 | shot-scraper, monolith | ledger hash and quote rule not covered |
+| replay.py | 70 | DVC | byte compare, not tolerance compare |
+Candidates if those behaviours are dropped by decision: about 1,090 lines. Separately, `templates/gmk_dk_runtime.h` (3561) is generated from `dk_rt/*.h` and could be built at init (not a reuse gain).
+
+## (c) Stays
+| Part | Evidence |
+|---|---|
+| DSP core ~6,860 lines | owner decision; candidates listed only: Melange (GPL-3 incl. generated code), NDK-Framework (MIT), nodal_model_codegen (MIT), chowdsp_wdf (BSD-3) |
+| gate, stage, approvals, freeze | project verdict rules; DVC/in-toto cover file integrity only |
+| ear, os-pick, audit-4b | kit thresholds; analyzers found report numbers only |
+| fit_curve.py, curve-check | NOT shown to be unique. Round 1's "GitHub returned 0" was a query error. Triode fitters exist (e.g. Gleb-Zaslavsky/Tube-curve-fitting-by-Koren-triode-model, MIT); none tried. Items 4 and 5 were dropped by the coordinator |
+| check_sync, gen_consts, audit_netlist, bom-diff, op-compare, import_cir | tied to .net format; no replacement tried |
+| sources ledger | gh searches "citation ledger" (162 hits), "research provenance hash" (45) show evidence-ledger projects (PerryLink/dsh-research-core, King-Jaeyong/csr2-research-toolkit); none tried, so "nothing does it" is not supported |
+
+## (d) Commands a gear needs, S0 to S5
+Evidence: grep of DECISIONS*, CASE_STUDY, evidence and report text files (source captures excluded) in rude_tube_variants (R; 5 copies of one project) and mp573_gate (M). "Cited" is not proof of "run", and absence is not proof of never run.
+| Stage | Cited by both | R only | M only |
+|---|---|---|---|
+| S0 | sources plan | init, sources fetch, sources audit | study |
+| S1 | check, stage, fit_curve, ac | lock, bom-diff, curve-check, spice op | anchor, spice deck |
+| S2 | audit_mutate, ac | audit-diff, ear | spice thd, spice ac |
+| S3 | check_sync, dk inputs/partition/emit/verify-cpp | dk bridge, gen_consts | dk fr |
+| S4 | audit-4b, doctor | os-pick | - |
+| S5 | - | - | freeze |
+**Used by no gear:** sources init, add, check, log, grep, attach; wire-diff; op-compare; `ac --sens`; abx; spice gr; replay; dsp-stamp; manifest; selftest; capability-audit; import_cir. Several run internally (init calls sources init; check runs manifest and dsp-stamp logic), and stage docs still ask for sources check/attach, `ac --sens`, spice gr, dsp-stamp.
+
+## (e) Dead code in kit/tools
+vulture (confidence 60+): one unused import (bridge_suite.py `time`), two unused variables (core.py `locked_sha`, `hdr_seen`); the three HTMLParser handlers are false positives. Commands that no stage, skill, hook or test needs: `capability-audit` command (12 lines; its helper stays for `check`), `import_cir.py` (47; only TOOLS.md, help and selftest). About 60 lines. `replay` is referenced by tests and freeze, `abx` by AGENTS.md.
+
+## Line totals
+Now 30,926. Proven removable 0; dead code about 60; candidates needing a decision about 1,090; generated bundle 3,561.
