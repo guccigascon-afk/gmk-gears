@@ -1,4 +1,4 @@
-# V-STRIP X 0.1.0-r5 (kit 0.16.31, runtime e9ad4ad8; r3 gate table below is historical) | Sổ
+# V-STRIP X 0.1.0-r5 (kit 0.16.31, runtime 13e7168f; r3 gate table below is historical) | Sổ
 
 Strip = composition of locked donors. No netlist of its own: each block keeps its donor's netlist/ledger. Gate here = donor
 byte identity + per-block identity gates + strip gates. Evidence: `evidence/` (source sha of all `source/*` = 20caf8b6 at
@@ -126,3 +126,7 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 - Đồng bộ `gmk_dk_runtime.h` (`f58b3ff7`), `mp573_dk.h` (`dc8fd130`), `mp573_trim.h` (`33a50951`): `cmp` 7/7 OK, `same_files.py` PASS.
 - Release Linux (JUCE 8.0.12): `ctest` 3/3 PASS (`native_check`, `sc_check`, `callback_check`), `verify_x.py` PASS (`polarity-null -137.72 dB`, `sc-audio 0.0000 dB`), `sound_probe.py` rc=0, `bench 48000 5` = `18.322%` (<= 35%), `pluginval` strictness 10 (`xvfb-run -a`) SUCCESS.
 - ASan/UBSan: `native_check` và `sc_check` PASS (`callback_check` vượt ngưỡng 10 phút trên VM 2 core).
+
+## 2026-12-23 · Runtime sync (`gmk_dk_runtime.h=13e7168f`)
+- Kit P0 (NaN guard `nv == 0` và đường bảng, từ chối bảng cho OPTO/HYST). `mp573_dk.h` không có OPTO, HYST hay bảng; `MP573Engine` render bit-identical với runtime trước (`e9ad4ad8`) ở 1 kHz +4/+14/+18 dBu và 15 kHz +10 dBu.
+- Build / ctest / pluginval V-STRIP X trên runtime này: NOT RUN local, chờ CI.
