@@ -1,0 +1,89 @@
+# Rude Tube (GroupDIY) - R6 hardware baseline: values as drawn on bernbrue's "REDD to CV Mod" (A4, sheet 1 of 1, Rev box empty)
+# Drawing files: rude_tube_raw/01_.../02_mods_and_references/REDD2CULTUREVULTURE MOD.pdf (sharp) = b9fbd1c9-....png (scan of the same sheet).
+# Parts that differ from the drawing, each with its hardware source: P_OUT 50k, L1 100 mH, R_L1 (DCR). Full list: DECISIONS.md, block R6.
+# Signal chain:
+#   Line pad (2k2/220R/2k2) -> T1 (Sowter 3528 1:1.5) -> V1 (EF86) -> 0.47u + LPF 0.22u + 3-step overdrive 3x330k + Drive 1M ->
+#   V2 (6AS6, 10k log bias || 2k5 + meter, 2x6 function switch TR/P1/PK1..PK4) -> 0.47u + output pot + R8 330k / R9 1M6 NFB ->
+#   V3 (parallel E88CC) -> C5 1u -> T2 (Edcor XS1100 4:1).
+
+.section MAIN 1
+J1       EDGE     IO      1=IN_HOT 2=IN_COLD 3=OUT_HOT 4=OUT_COLD 5=0V 6=HT
+
+# --- HT supply as drawn: 290 V, C9A/C9B, one R7 20k feeding V1 and V2, C1A/C1B ---
+C9A      C        10u     1=HT 2=0V
+C9B      C        100n    1=HT 2=0V
+R7       R        20k     1=HT 2=HT_AB
+C1A      C        10u     1=HT_AB 2=0V
+C1B      C        100n    1=HT_AB 2=0V
+
+# --- Line Input Pad + Input Transformer T1 (Sowter 3528, 1:1.5) + Termination & Zobel ---
+R_IN1    R        2k2     1=IN_HOT 2=T1_P_TOP
+R_IN2    R        2k2     1=IN_COLD 2=T1_P_BOT
+R_INSH   R        220     1=T1_P_TOP 2=T1_P_BOT
+T1       XFMR     1:1.5   P_TOP=T1_P_TOP P_BOTTOM=T1_P_BOT S_TOP=T1_SEC S_BOTTOM=0V
+RTERM    R        100k    1=T1_SEC 2=0V
+C13      C        20p     1=T1_SEC 2=ZOB_MID
+R1       R        32k     1=ZOB_MID 2=0V
+R_G1     R        1M      1=T1_SEC 2=0V
+
+# --- Stage 1: V1 EF86 Pentode ---
+V1       PENTODE  EF86    P=V1_P G2=V1_G2 G=T1_SEC K=V1_K
+R2       R        100k    1=HT_AB 2=V1_P
+R3       R        392k    1=HT_AB 2=V1_G2
+C3       C        470n    1=V1_G2 2=0V
+R4       R        2k8     1=V1_K 2=0V
+C2       C        100u    1=V1_K 2=V1_KF
+R5       R        150     1=V1_KF 2=0V
+
+# --- Interstage: 0.47u coupling + switchable LPF 0.22u + 3-step overdrive 3x330k + Drive 1M ---
+C_EF_OUT C        470n    1=V1_P 2=LPF_NODE
+C_LPF    C        220n    1=LPF_NODE 2=LPF_SW
+SW_LPF   SWITCH   SPDT    C=LPF_SW LO=- HI=0V
+R_OD1    R        330k    1=LPF_NODE 2=OD_MID1
+R_OD2    R        330k    1=OD_MID1 2=OD_MID2
+R_OD3    R        330k    1=OD_MID2 2=0V
+SW_OD    SWITCH   SP3T    C=DRV_TOP LO=OD_MID2 MID=OD_MID1 HI=LPF_NODE
+P_DRIVE  POT      1M      HI=DRV_TOP W=V2_G_IN LO=0V
+R_G2IN   R        1M      1=V2_G_IN 2=0V
+R_G2S    R        1k      1=V2_G_IN 2=V2_G
+
+# --- Stage 2: V2 6AS6 Distortion Stage + 2x6 Function Switch (TR, P1, PK1..PK4) ---
+V2       PENTODE  6AS6    P=V2_P G2=V2_G2 G=V2_G K=V2_K
+R_P2     R        100k    1=HT_AB 2=V2_P
+R_G2_2   R        330k    1=HT_AB 2=V2_G2_FEED
+C_G2_2   C        220n    1=V2_G2_FEED 2=0V
+SW_MODE  SWITCH   SPDT    C=V2_G2 LO=V2_P HI=V2_G2_FEED
+C_K10    C        10u     1=K_SW_12 2=0V
+C_PK1    C        680n    1=K_SW_3 2=PK_L_TOP
+C_PK2    C        470n    1=K_SW_4 2=PK_L_TOP
+C_PK3    C        220n    1=K_SW_5 2=PK_L_TOP
+C_PK4    C        100n    1=K_SW_6 2=PK_L_TOP
+L1       L        100m    1=PK_L_TOP 2=PK_L_DCR
+R_L1     R        182     1=PK_L_DCR 2=0V
+SW_KSRC  SWITCH   SPDT    C=V2_K LO=K_SW_12 HI=K_PK_BUS
+SW_PKA   SWITCH   SP3T    C=K_PK_BUS LO=K_SW_3 MID=K_SW_4 HI=K_PK_HI
+SW_PKB   SWITCH   SPDT    C=K_PK_HI LO=K_SW_5 HI=K_SW_6
+P_BIAS   RHEOSTAT 10kA    1=V2_K 2=0V
+R_MTR    R        2k5     1=V2_K 2=0V
+
+# --- Output pot (drawing 100K; designer, 18 Nov 2011: "changed the output pot ... to 50K. Schematic updated") + NFB (R8 330k, R9 1M6) ---
+C_INT    C        470n    1=V2_P 2=OUT_POT_TOP
+P_OUT    POT      50kA    HI=OUT_POT_TOP W=OUT_POT_W LO=0V
+R8       R        330k    1=OUT_POT_W 2=SUM_NODE
+C4       C        22n     1=SUM_NODE 2=V3_G
+R10      R        1M      1=V3_G 2=0V
+R9       R        1M6     1=V3_P 2=SUM_NODE
+
+# --- Stage 3: V3 E88CC Parallel Dual-Triode Line Driver ---
+R25      R        1k      1=V3_G 2=V3A_G
+R26      R        1k      1=V3_G 2=V3B_G
+V3A      TRIODE   E88CC   P=V3_P G=V3A_G K=V3_K
+V3B      TRIODE   E88CC   P=V3_P G=V3B_G K=V3_K
+R11      R        8k25    1=HT 2=V3_P
+R12      R        200     1=V3_K 2=0V
+C6       C        100u    1=V3_K 2=0V
+
+# --- Output coupling C5 1u as drawn + T2 (Edcor XS1100, 4:1). Winding sense is not marked on the drawing: modelled as drawn, top to top ---
+C5       C        1u      1=V3_P 2=T2_P
+R_OUTSH  R        100k    1=T2_P 2=0V
+T2       XFMR     4:1     P_TOP=T2_P P_BOTTOM=0V S_TOP=OUT_HOT S_BOTTOM=OUT_COLD
