@@ -1,0 +1,1 @@
+PASS test_cli_bad_input: 47 cases (one FAIL line, rc != 0, no traceback, no hang)

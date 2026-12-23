@@ -1,0 +1,223 @@
+FAIL:
+F4a unapproved ACCEPT: expected rc=2 ACCEPT_PENDING, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT chờ người duyệt)
+
+F4b baseline --allow-accept: expected rc=0 + top ACCEPT line, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT CHƯA duyệt)
+
+STDERR:
+
+F4c matching APPROVALS.tsv: expected rc=0, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user [APPROVED via APPROVALS.tsv]
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT đã duyệt)
+
+F4d mismatched APPROVALS.tsv SHA: expected rc=2, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT chờ người duyệt)
+
+F4e mismatched APPROVALS.tsv dir: expected rc=2, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT chờ người duyệt)
+
+F4j implicit <Project>/APPROVALS.tsv: expected rc=2 (ignored), got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT chờ người duyệt)
+
+F4f APPROVALS.tsv parent escape ../reports/audit4b_t.txt: expected rc=2 ACCEPT_PENDING, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT reports/audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  reports/audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT chờ người duyệt)
+
+F4g APPROVALS.tsv double parent escape ../../reports/audit4b_t.txt: expected rc=2 ACCEPT_PENDING, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT reports/audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  reports/audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT chờ người duyệt)
+
+F4h APPROVALS.tsv absolute path /reports/audit4b_t.txt: expected rc=2 ACCEPT_PENDING, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT reports/audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  reports/audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT chờ người duyệt)
+
+F4i APPROVALS.tsv valid reports/./audit4b_t.txt: expected rc=0, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT reports/audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user [APPROVED via APPROVALS.tsv]
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  reports/audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT đã duyệt)
+
+A21 control: FAIL expected rc=0 once MODEL GAP recorded, got rc=1
+a.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT CHƯA duyệt)
+

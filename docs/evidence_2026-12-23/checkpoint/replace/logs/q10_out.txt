@@ -1,0 +1,151 @@
+## diode series resistance extraction  N=0
+## bjt spice model fit measured  N=0
+## zener model parameters  N=2
+catalinapesquet/RESEARCH-PROJECT-TEC	0	none	2025-02-26	Classifies cancer cell lines (MDA-MB-231, DU-145, MG-63) using viscoelastic parameter
+tannu64/-Junction-Diode-Characteristics	0	none	2025-03-22	Analysis of terminal characteristics for rectifier and Zener diodes. Includes experim
+## spice parameter fitting scipy  N=0
+## transistor curve tracer model fit  N=0
+## spice python interface  N=8
+zszszszsz/.config	381	MIT	2023-10-05	# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODUL
+rafael1193/spicegui	17	GPL-3.0	2016-09-24	Graphical user interface for circuit simulation on GNU/Linux using ngspice
+flybunctious/The-Game-of-Hog	8	none	2020-09-30	Introduction In this project, you will develop a simulator and multiple strategies fo
+aiden04/spicetify-gui	7	MIT	2023-05-17	A user friendly graphical user interface for spicetify-cli to really bring spotify to
+rdecrescent/PySpice_Solar_Cell	0	none	2025-03-27	A Python interface with PySpice to simulate solar cells and modules with bypass diode
+## libngspice bindings  N=0
+## audio circuit simulation python  N=2
+roytu/impede	2	MIT	2017-03-28	Tool to design guitar pedal circuits with.  The program solves a circuit symbolically
+kurtamohler/caliente	1	none	2020-12-28	Audio circuit simulation in Python using LTSpice
+## thd simulation spice  N=0
+## guitar pedal circuit simulation c++  N=1
+MarkusWoeckener/Vintamped	1	GPL-3.0	2026-12-22	Vintamped – Vintage Amp & Pedal Simulation: real-time physical circuit simulation of 
+## nonlinear state space audio circuit  N=1
+jpb-1729/tube-kmethod-sim	0	MIT	2026-11-23	Two-stage vacuum tube preamp circuit simulator using the K-method (discrete-time nonl
+## port hamiltonian audio  N=1
+danmohd/moog-korg-danish-dafx20in21	0	none	2021-06-30	Audio examples for the DAFx 20in21 paper titled "Applications of Port Hamiltonian Met
+## circuit model compiler audio dsp  N=0
+## nonblocking audio thread checker  N=0
+## instruction count benchmark  N=20
+kaleidawave/depict	7	none	2026-02-28	deterministic evaluation of performance via instruction counting tool
+daksh26022002/manthanproject	6	none	2021-10-31	 Fake News Detection Fake News Detection in Python  In this project, we have used var
+ant-cabezas/Lang-Lab	5	MIT	2026-12-21	Reproducible benchmarks of backend programming languages: bit-exact CPU instruction c
+michitrummer/Compile-Time-HAL	3	Apache-2.0	2026-12-03	Benchmark and reference implementation comparing direct register access, C/C++ HALs, 
+LehuyH/asm-instruction-counter	2	MIT	2024-04-25	Platform Agnostic Assembly Instruction Benchmarking Tool
+## cycles per sample dsp benchmark  N=0
+## c++ performance regression ci  N=5
+DanielWLiu07/voxel-engine	1	MIT	2026-10-01	C++20 / OpenGL 4.1 voxel engine, built as a systems-performance project: cross-chunk 
+Faiyazs07/perf-lab	0	none	2026-12-22	CPU performance-engineering lab: optimized C kernels, benchmark harness, trace analyz
+WenxueWu0216/benchgate	0	none	2026-11-12	Statistical performance-regression gate for CI: C++ benchmarks, Mann-Whitney + bootst
+Prateek-Singh000/GeoCheck-CI	0	MIT	2026-04-02	A robust C++17 geometric engine and Python-driven automation framework designed for h
+Yash-Khadse/windows-trace-battery-analyzer	0	MIT	2026-11-07	Records ETW CPU, context-switch, wakeup and battery traces on Windows, loads them int
+## juce cmake boilerplate  N=3
+tomoyanonymous/juce_cmake_vscode_example	111	none	2024-12-04	A boilerplate for developing audio plugins with JUCE & CMake & VSCode
+Nowpngs/juce-cmake-boilerplate	0	MIT	2024-08-11	Testing Implement JUCE build with CMake as boiler plate
+djbartolini/juce-cmake-boilerplate	0	none	2024-05-13	
+## juce webview template  N=6
+erikparr/juce-webview-template	0	none	2026-03-21	JUCE 8 + React WebView VST3/AU plugin template with async JS <-> C++ bridge
+kmueller/webview-plugin	0	MIT	2025-08-24	Juce WebView Plugin Template
+scottkorchinski/juce-webview-vst-template	0	none	2026-03-12	Reusable JUCE 8 + React WebView starter for building audio plugins with a localhost d
+rainbowcircuit/Template	0	none	2026-12-04	Template repository for JUCE plugins with webview, Lit and THREE.js integration. 
+sean-stapleton-doyle/juce-webview-starter	0	NOASSERTION	2026-12-20	Template for JUCE 8 audio plugins with a WebView (TypeScript + Vite) editor
+## create juce plugin cli  N=1
+Tps-F/JUCE_CLion	1	none	2021-08-06	"Juce_CLion" allows plugins to be created in juce library.
+## audio plugin project scaffold  N=0
+## vst3 analyzer  N=69
+GareBear99/FreeEQ8	58	GPL-3.0	2026-08-01	FreeEQ8 is a professional-grade, free and open-source 8-band parametric EQ plugin for
+JohT/speclet	37	GPL-3.0	2026-12-21	Audio Spectrum Analyzer using Fourier- and Wavelet-Transformation
+tadmn/spectrum	37	MIT	2026-11-13	Free GPU accelerated cross-platform audio spectrum analyzer (VST3, CLAP, AUv2)
+JClones/VST3PluginAnalyzer	12	MIT	2026-11-11	A lightweight VST3 effect analyzer inspired by Christian Budde's VST Plugin Analyzer.
+leozimmerman/essentiaPlugin	6	none	2023-09-04	Vst3 audio analyzer plugin, using Essentia library algorithms
+## plugin frequency response measurement  N=2
+kurumi1ksllq/plugin-lab	1	none	2026-11-29	Plugin Lab - JUCE VST3 plugin measurement host (frequency response, harmonics, compre
+6ix-star/plugin-bench	0	MIT	2026-12-20	Measure what a VST3 plugin actually does: latency, frequency response, THD, attack/re
+## vst plugin automated testing  N=1
+tymcode/aufx-test	1	none	2026-12-02	Automated audio test framework and AU Effects Explorer host for AU/VST plugin testing
+## compressor attack release measurement  N=0
+## abx comparator  N=2
+MrPowley/ABX-Comparator	0	GPL-3.0	2025-06-21	ABX Audio comparator
+aur-archive/abx-comparator	0	none	2015-08-12	
+## listening experiment framework  N=2
+Sfedfcv/redesigned-pancake	291	none	2021-05-16	Skip to content github / docs Code Issues 80 Pull requests 35 Discussions Actions Pro
+edg33/Spatial_Audio_Impact_Analysis	0	none	2025-03-07	Thought experiment final project for Big Data course. Provides a framework for analyz
+## a/b test audio files browser  N=3
+Rynkll696/HH	43	none	2022-07-24	import pyttsx3 import speech_recognition as sr import datetime  from datetime import 
+Gabriel1231n2j3n/hacks-para-krunker	32	none	2021-01-30	// ==UserScript== // @name          aimbot gratis para krunker.io // @description   E
+reedsfeed/Paperpals3D	1	none	2026-11-21	<!DOCTYPE html> <html lang="es"> <head> <meta charset="UTF-8"> <meta name="viewport" 
+## psychoacoustic test python audio  N=0
+## sha256 sources manifest research  N=1
+0thernes/0thernes-research-archive	0	NOASSERTION	2026-12-23	Canonical archive of Alexander S. Donahue's research: one numbered, audited list of r
+## citation verification cli  N=177
+appautomaton/latex-arxiv-SKILL	509	MIT	2026-09-13	A highly customizable agentic harness for arXiv-ready ML/AI review papers (and beyond
+poemswe/co-researcher	153	MIT	2026-12-22	Academic research plugin for Claude Code with literature reviews, systematic reviews,
+AlterLab-IEU/AlterLab-Academic-Skills	108	MIT	2026-12-16	241 evaluated academic Claude/agent skills across 18 research domains — bioinformatic
+triwifarma-commits/sitaka-academic-research-suite	86	MIT	2026-12-22	Zero-hallucination academic research suite for researchers & AI agents. Query 25 scho
+HzaCode/OneCite	68	MIT	2026-08-06	📚 Only Cite what you can verify
+## source archive snapshot hash  N=3
+zszszszsz/.config	381	MIT	2023-10-05	# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODUL
+VAIXLNS/VAIXLNS	9	none	2026-09-02	╔════════════════════════════════════أرى أن هذا أصبح أقرب إلى Blueprint سيادي وليس مج
+PFeynman/webhasher	1	none	2025-06-07	A proof of concept built for a real problem my father faced at work in the public adm
+## evidence log ai agent  N=362
+jin-s13/ai-research-writing-skill	81	MIT	2026-10-18	AI Research Writing Skill (AI论文写作技能) is an agent skill for ML / AI / CV / NLP researc
+YanpengQi7/ai-reliability-copilot	74	MIT	2026-12-23	Evidence-first AI copilot for production incidents: paste an alert, a read-only agent
+nicolasmelo1/logion	40	MIT	2026-10-09	"Does this actually work with my agent?" An open, versioned registry of AI-agent arti
+npapatheodorou/personal-trainer-skill	35	none	2026-06-22	A portable, evidence-based AI personal trainer & nutritionist. Turns any file-capable
+deepeshgupta12/pm-agent-os	8	MIT	2026-11-02	AI Product Management operating system: 16 specialised agents write PRDs, strategy me
+## mcp audio plugin  N=161
+jordanrendric/claude-video-vision	1670	MIT	2026-10-14	Give Claude the ability to watch and understand videos — Claude Code plugin with fram
+tumourlove/monolith	401	MIT	2026-12-20	MCP plugin for Unreal Engine 5.7 & 5.8 — gives AI assistants full read/write access t
+glifxyz/glif-mcp-server	227	MIT	2026-12-18	Glif's hosted MCP server, plugin and skills for creating images, video and audio. Wor
+rosasynthesiz/flstudio-mcp	222	MIT	2026-12-21	FL Studio (Fruity Loops) MCP server: control FL Studio with Claude, Cursor, Codex or 
+MrDesjardins/audiorouter	84	GPL-3.0	2026-12-23	Free, open source visual audio router for Windows 11. Route, process and record your 
+## mcp circuit simulation  N=52
+arwidcool/BetterSPICE	860	NOASSERTION	2026-12-17	Free, open-source circuit simulator that runs while you draw. Wires show their voltag
+w1ne/labwired-core	221	MIT	2026-12-23	Open-source circuit and MCU firmware simulator for mixed-signal co-simulation, determ
+yxy050208/multisim-mcp	78	MIT	2026-12-16	Unofficial MCP server for AI-driven NI Multisim circuit generation, simulation, data 
+clanker-lover/spicebridge	54	GPL-3.0	2026-04-06	MCP server that gives AI assistants direct access to ngspice circuit simulation — des
+kh6570/HAbedini-qspice-mcp	19	NOASSERTION	2026-10-25	An MCP server that brings QSpice circuit simulation to AI assistants, design schemati
+## mcp juce  N=47
+Conceptual-Machines/magda-core	291	GPL-3.0	2026-12-23	An open ecosystem for music production.
+kvoltmer/Audionaut	288	NOASSERTION	2026-12-23	Audionaut professional audio editing, recording and mixing
+luolianst/tsov	52	AGPL-3.0	2026-12-21	An open-source, local-first DAW for making music with AI agents. Arrange in chat or c
+lordillusions/sonora	9	NOASSERTION	2026-12-22	Free, open-source digital audio workstation for macOS, Windows and Linux. Record, arr
+momuandteasteam/aidaw	6	AGPL-3.0	2026-12-23	Headless DAW engine operated through MCP by Codex, Claude Code, and other coding agen
+## mcp schematic  N=264
+zhoushoujianwork/easyeda-agent	1652	NOASSERTION	2026-12-23	嘉立创 EDA 专业版（EasyEDA Pro）开源 AI 自动化：原理图、PCB 布局布线与工程检查，支持 CLI / Agent Skill / MCP。配套 Eda
+qelectrotech/qelectrotech-source-mirror	694	GPL-2.0	2026-12-23	Main QET repository, Bugtracker: https://qelectrotech.org/bugtracker/          Nightl
+salitronic/eda-agent	518	Apache-2.0	2026-12-22	Open-source MCP server that lets an AI drive a live session of Altium Designer, and o
+boraiks/circuitplan.com	390	AGPL-3.0	2026-12-23	Snap your schematic. Build it on a breadboard, step by step.
+oaslananka/kicad-mcp-pro	320	AGPL-3.0	2026-12-23	MCP server for KiCad, connecting AI agents to schematic and PCB workflows, ERC/DRC va
+## juce skill  N=17
+kunitoki/sonic-skills	30	Unlicense	2026-05-21	Modular Markdown-based audio skills for AI agents and developers, covering signal pro
+danielraffel/juce-agent-toolkit	4	MIT	2026-03-14	Standalone installable JUCE workflow skills for Codex, Cursor, Claude Code, and other
+Gourdja/sonic-skills	4	Unlicense	2026-10-12	Review, debug, and implement audio software with this curated collection of Markdown 
+DonutsDelivery/donutstudio	2	MIT	2026-11-19	DonutStudio: a free, closed-source harmonic composition workstation and JI-native MID
+EsionHsrahLatigid/juce-skills	1	MIT	2026-08-11	Portable agent skills for JUCE audio plugin development
+## circuit design skill agent  N=17
+nickkraakman/skidl-skills	29	MIT	2026-04-08	Agentic KiCad PCB design workflow for SKiDL — architect, source, code, and verify cir
+TechRandom/autoeda-skills	13	MIT	2026-12-18	Six agent skills and local KiCad tools for PCB design, component selection, routing, 
+acf1210/bureau	3	MIT	2026-10-28	BUREAU — an agent skill that designs like a studio: a five-model ShowCase with mobile
+zhuangzard/hw-design-agent	2	none	2026-03-29	AI Hardware Design Agent Skill — EDA automation, datasheet verification, medical-grad
+devbisme/skidl-skills	2	MIT	2026-09-24	Agentic KiCad PCB design workflow for SKiDL — architect, source, code, and verify cir
+## claude skill dsp  N=32
+intertwine/dspy-agent-skills	284	MIT	2026-09-06	Production-grade DSPy 3.2.x agent skills + validated end-to-end examples for Claude C
+OmidZamani/dspy-skills	129	MIT	2026-06-23	Collection of Claude Skills for DSPy framework - program language models, optimize pr
+ayukhno/autosound-tuning-skill	19	CC-BY-SA-4.0	2026-12-08	Claude skill for tuning a car-audio DSP with REW — portable method (intake → crossove
+lebsral/DSPy-Programming-not-prompting-LMs-skills	13	none	2026-06-28	AI skills for Claude Code, Cursor, and other coding agents. Build reliable AI feature
+vicentereig/dspy-rb-skill	5	MIT	2025-12-30	Claude Skill for DSPy.rb - Type-safe LLM application development in Ruby
+## agent skills embedded audio  N=8
+sofiaferro/freenove-media-kit-skills	1	MIT	2026-10-07	Comprehensive agent skills for the Freenove Media Kit ESP32-S3 - from zero to product
+jonathanhecl/ollamabot	1	MIT	2026-11-24	Local-first autonomous agent powered explicitly by local models via Ollama. It implem
+devanshtakkar/french-anki-audio	0	none	2026-12-10	Agent skill for French Anki decks with embedded text-to-speech audio
+jjroth89/whatsapp-audio-transcriber	0	MIT	2026-12-11	Forensic and agentic WhatsApp chat audio transcriber with inline timeline embedding (
+Swih/mistral-skill	0	MIT	2026-04-28	Agent Skill (agentskills.io) that activates the mistral-mcp MCP server: OCR, Voxtral 
+## schematics collection guitar pedals  N=5
+Circle-Circuits/circuits	2	none	2024-04-20	A collection of original guitar pedal circuits. 🎸⚡️
+wenzel-hoffman/audio-circuits	2	NOASSERTION	2026-11-19	A collection of schematic designs and modified versions of existing circuits for audi
+plopezgit/pedals	1	none	2026-12-19	A collection of schematics, BOMs, build notes, and finished results for my custom gui
+TimberBiscuit184/Guitar_Pedal_Projects	0	none	2026-12-02	Collection of custom guitar pedal schematics, pcbs, and waveforms
+jrl567/Guitar-Pedal-Kicad-Symbol-Library	0	none	2026-03-09	Collection of KiCad schematic symbols commonly used in guitar pedal design, for convi
+## electronics service manual downloader  N=0
+## circuit archive json  N=0
+## tube datasheet collection  N=1
+dvdfreitag/tubes	1	none	2018-11-21	A collection of tube datasheets migrated to LaTex and translated to English

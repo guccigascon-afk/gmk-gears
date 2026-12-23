@@ -1,0 +1,44 @@
+PASS data spread of Ia at the typical points, two makers' lines vs printed: 6.5 % (tolerance 6.4 %)
+PASS 100 V -1 V Ia mA: 0.4784 vs 0.5 (-4.3 %, tolerance 6.4 %)
+PASS 100 V -1 V gm uS: 1239 vs 1250 (-0.9 %, tolerance 4 %)
+PASS 100 V -1 V rp k: 86.44 vs 80 (+8.0 %, tolerance 12 %)
+PASS 100 V -1 V mu: 107.1 vs 100 (+7.1 %, tolerance 9 %)
+PASS 250 V -2 V Ia mA: 1.161 vs 1.2 (-3.3 %, tolerance 6.4 %)
+PASS 250 V -2 V gm uS: 1618 vs 1600 (+1.1 %, tolerance 4 %)
+PASS 250 V -2 V rp k: 61.61 vs 62.5 (-1.4 %, tolerance 12 %)
+PASS 250 V -2 V mu: 99.68 vs 100 (-0.3 %, tolerance 9 %)
+PASS card = fit of the committed curves, no parameter at a bound: {'MU': 112.8, 'EX': 1.063, 'KG1': 819.9, 'KP': 602.0, 'KVB': 9112.0} 
+PASS ngspice gain and plate voltage read for all 30 table rows
+     Ebb 90 Rp 100k Rs 100k Rk 1700: +0.17 dB vs GE gain 31, Va 53 V
+     Ebb 180 Rp 100k Rs 100k Rk 1000: +0.90 dB vs GE gain 40, Va 101 V
+     Ebb 300 Rp 100k Rs 100k Rk 760: +1.35 dB vs GE gain 43, Va 163 V
+     Ebb 90 Rp 100k Rs 240k Rk 2000: +0.41 dB vs GE gain 38, Va 55 V
+     Ebb 180 Rp 100k Rs 240k Rk 1100: +1.28 dB vs GE gain 46, Va 104 V
+     Ebb 300 Rp 100k Rs 240k Rk 900: +1.38 dB vs GE gain 50, Va 172 V
+     Ebb 90 Rp 240k Rs 240k Rk 3500: -0.01 dB vs GE gain 43, Va 41 V
+     Ebb 180 Rp 240k Rs 240k Rk 2000: +0.92 dB vs GE gain 54, Va 79 V
+     Ebb 300 Rp 240k Rs 240k Rk 1600: +1.15 dB vs GE gain 58, Va 132 V
+     Ebb 90 Rp 240k Rs 510k Rk 3900: +0.41 dB vs GE gain 49, Va 43 V
+     Ebb 180 Rp 240k Rs 510k Rk 2300: +1.21 dB vs GE gain 59, Va 84 V
+     Ebb 300 Rp 240k Rs 510k Rk 1800: +1.07 dB vs GE gain 64, Va 139 V
+     Ebb 90 Rp 510k Rs 510k Rk 7100: +0.13 dB vs GE gain 50, Va 33 V
+     Ebb 180 Rp 510k Rs 510k Rk 4300: +1.15 dB vs GE gain 62, Va 68 V
+     Ebb 300 Rp 510k Rs 510k Rk 3100: +1.23 dB vs GE gain 66, Va 109 V
+     Ebb 90 Rp 510k Rs 1000k Rk 7800: +0.94 dB vs GE gain 53, Va 36 V
+     Ebb 180 Rp 510k Rs 1000k Rk 4800: +1.58 dB vs GE gain 64, Va 73 V
+     Ebb 300 Rp 510k Rs 1000k Rk 3600: +1.21 dB vs GE gain 69, Va 119 V
+     Ebb 90 Rp 240k Rs 240k Rk 0: -1.04 dB vs GE gain 37, Va 29 V
+     Ebb 180 Rp 240k Rs 240k Rk 0: -0.42 dB vs GE gain 53, Va 53 V
+     Ebb 300 Rp 240k Rs 240k Rk 0: -0.09 dB vs GE gain 62, Va 80 V
+     Ebb 90 Rp 240k Rs 510k Rk 0: -1.43 dB vs GE gain 44, Va 29 V
+     Ebb 180 Rp 240k Rs 510k Rk 0: -0.55 dB vs GE gain 60, Va 53 V
+     Ebb 300 Rp 240k Rs 510k Rk 0: +0.06 dB vs GE gain 67, Va 80 V
+     Ebb 90 Rp 510k Rs 510k Rk 0: -4.00 dB vs GE gain 44, Va 17 V
+     Ebb 180 Rp 510k Rs 510k Rk 0: -2.26 dB vs GE gain 61, Va 33 V
+     Ebb 300 Rp 510k Rs 510k Rk 0: -0.96 dB vs GE gain 69, Va 50 V
+     Ebb 90 Rp 510k Rs 1000k Rk 0: -4.26 dB vs GE gain 49, Va 17 V
+     Ebb 180 Rp 510k Rs 1000k Rk 0: -2.35 dB vs GE gain 66, Va 33 V
+     Ebb 300 Rp 510k Rs 1000k Rk 0: -0.69 dB vs GE gain 71, Va 50 V
+PASS GE amplifier table, 18 cathode-bias rows: max 1.58 dB, rms 1.03 dB (tolerance 1.7 dB)
+PASS GE amplifier table, zero-bias rows with Va >= 50 V (6): max 0.96 dB (tolerance 1.7 dB)
+INFO zero-bias rows with Va < 50 V (6), outside the fitted region, not judged: -4.26..-1.04 dB

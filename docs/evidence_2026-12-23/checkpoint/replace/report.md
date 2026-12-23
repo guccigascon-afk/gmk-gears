@@ -55,6 +55,11 @@ Lines: fit_diode.. fit_jfet = 166 (tools/fit_curve.py 101-266); replacement 31. 
 - Same test, limit of both fitters: single parameters are not recovered even when the curve is (zener IS, BV, IBV; BJT RB, RE, ISE). Judge a card by its curve, never by one parameter.
 - The simulator inside ngfit2 also made the test data, so this proves recovery, not that the model form suits a real part.
 
+### 1c. Kit tests on the patched copy
+- `logs/selftest_patched.txt` (patch_kit.py only, sibling folders missing in both copies) shows new FAIL lines against the unmodified copy. Cause: kit/MANIFEST stores the hash of tools/fit_curve.py. Control: a copy with only a comment added to that file also fails (coverage_matrix, dsp_stamp, release_attacks, n5_gate_hardening, gate_integrity).
+- `work/seltests.sh`, sibling folders present: 13 tests that touch fitting or the gates, on the unmodified kit and on both patches plus `gmk.py manifest --update`. Same verdict on all 13: 12 pass on both; test_slim_portable fails on both ("make_slim.py builds"; that script was not in the copies).
+- So a real patch needs `manifest --update` in the same commit.
+
 ## 3. gmk/anchor.py (669)
 It reads targets.tsv (10 columns, fit/holdout rows with sources), measures each row with the DK engine (thd, out level, FR, DC, GR/tau, wav null/FR), applies tolerances and stamps the evidence; `fit-physical` tunes fixture values on fit rows.
 ### Trial: pytest 9.2.0 (MIT) + ngspice through `gmk spice`, 26-line runner work/test_targets.py

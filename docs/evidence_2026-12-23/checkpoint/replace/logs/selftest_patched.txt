@@ -541,3 +541,247 @@ FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/9654601
 
 tests 0.16.32 V3 dk partition --cut-load on: upstream stage loaded by the downstream input network (rude_tube OD null -39 -> -86 dB); off = negative control FAILs: PASS
 tests 0.16.32 V3 runtime: every partition stage sets ydc == dcOutOffset in buildLinear (was only on BJT fast path; table stage pinned output to 0 V, rude cut at EF86 anode -72 V step): PASS
+tests 0.16.32 M-B dk partition --table: stage prepared in the runtime with its live pots; a table the runtime keeps on Newton (2+ nonlinear pot groups) is reported and dropped (rude_tube S3 printed PASS, never ran): PASS
+tests 0.16.32 M-B tube eval interleaved across the tubes of a stage (libm latency overlap, rude_tube 7-14 % less CPU): bit-exact vs -DGMK_TUBE_IL_OFF, path taken: PASS
+tests V2 dk partition: a Zobel chain hung on a cut node stays in a stage (R1 was dropped from both: cut looked reactive, null -35 dB at 15 kHz): PASS
+tests V1 dk verify-cpp judges null at 1k/5k/15k (one verdict per config): reactive-source cut FAILs at 15 kHz, resistive cut PASSes, bad --null-freqs = one FAIL line: PASS
+tests D1 dk verify-cpp binds to shipped generated DK header (no overwrite, rs/load/gnd match, rejects temp/legacy/forged sha in check --release): FAIL  forged # verify-cpp header sha256 fails check --release
+PASS (H1-1) forged header line over /tmp/gmk_vcpp_ + no --outdir fails check --release
+PASS (H1-2) duplicate header line (valid + temp/deadbeef) fails check --release
+PASS (H1-3) fenced # verify-cpp header: with no --outdir fails check --release
+PASS (H1-4) uppercase (TEMP) header marker fails check --release
+PASS (H2-1) legacy report with --outdir /tmp/evil fails check --release
+PASS (H2-2) legacy report with quoted --outdir inside --note fails check --release
+PASS (H2-3) legacy report with duplicate # cmd: (second lacks --outdir) fails check --release
+PASS (H2-4) legacy report with /tmp/gmk_vcpp_ on line 5 fails check --release
+PASS (H2-5) legacy report with --outdir ../outside fails check --release
+PASS (M1-1) wrong filename source/wrong_dk.h with matching sha8 fails check --release
+PASS (M1-2) 2 shipped headers (a_dk.h, b_dk.h): citing c_dk.h with b_dk.h sha8 fails
+PASS (M2-1) sha256 <sha8>deadbeef fails check --release
+PASS (M2-2) positive control full 64-char sha256 passes check --release
+PASS (6a-1) freeze.py _validate_verify_cpp call passes shipped_dk_headers and root
+PASS (6a-2) freeze.py rejects (temp) fresh verify-cpp output for generated DK project
+FAIL (f) handwritten_ref directory exists: missing: /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/handwritten_ref
+FAIL (1):
+ - (f) handwritten_ref directory exists: missing: /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/handwritten_ref
+
+tests W1 Windows: TEMP/TMP with Vietnamese letters -> cl gets an ASCII temp dir (D8018 linker response file): FAIL Traceback (most recent call last):
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_win_ascii_tmp.py", line 12, in <module>
+    m = load(base)
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_win_ascii_tmp.py", line 10, in load
+    p = os.path.join(ROOT, name, 'tools', 'compiler.py'); s = importlib.util.spec_from_file_location('c_' + name, p); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1160, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1218, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/965460109556/scratchpad/replace/kc/VDL_COMP_DSP_Base_1_0_4/tools/compiler.py'
+
+tests 0.16.32 Windows: VsDevCmd env decoded with the OEM code page (mock): FAIL Traceback (most recent call last):
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_win_compiler_oem.py", line 14, in <module>
+    m = load(base); calls = []
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_win_compiler_oem.py", line 8, in load
+    sp = importlib.util.spec_from_file_location('compiler_' + base, os.path.join(ROOT, base, 'tools', 'compiler.py')); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1160, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1218, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/965460109556/scratchpad/replace/kc/VDL_COMP_DSP_Base_1_0_4/tools/compiler.py'
+
+tests 0.16.32 evidence saved as UTF-16/BOM is read correctly by the gate: PASS
+tests 0.16.32 doctor/ngspice-missing messages per OS, doctor writes no evidence into cwd: FAIL FAIL: spice thieu ngspice (Windows): goi y choco, khong apt-get ['FAIL netlist structure:\nnetlist /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/bridge_suite/ce_bjt.net: file not found\n']; spice thieu ngspice (Linux): goi y apt-get ['FAIL netlist structure:\nnetlist /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/bridge_suite/ce_bjt.net: file not found\n']
+
+tests 0.16.32 freeze: null at the numeric floor (<= -120 dB) matches, real drift still caught: PASS
+tests slim package = one open Agent Skill folder that installs and runs outside the repo; graph data must name its digitizer: FAIL   ok   fit: no tool -> rc 1
+  ok   fit: by eye -> rc 1
+  ok   fit: named digitizer -> rc 0
+  ok   fit: table -> rc 0
+  FAIL make_slim.py builds :: /usr/local/bin/python3: can't open file '/tmp/claude-0/s/965460109556/scratchpad/replace/kc/make_slim.py': [Errno 2] No such file or directory
+
+FAIL: make_slim.py builds
+
+tests P1 tools: a CPU bench that dies writes no evidence, bridge_suite default timeout, pdftotext failure in the attempts log, malformed hook payload reported: PASS
+tests P0 freeze: ACCEPT read by the gate parser (sha, reason, fence, last block), re-run rc/stderr read, cpu evidence without a dsp stamp FAILs: PASS
+tests 0.16.32 audit-4b --dsp: --set POT must equal the position the product renders at (handwritten_ref P1): FAIL Traceback (most recent call last):
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_audit4b_pot_probe.py", line 53, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_audit4b_pot_probe.py", line 29, in main
+    rc, out = run('0.5')
+              ~~~^^^^^^^
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_audit4b_pot_probe.py", line 18, in run
+    r = subprocess.run(a, cwd=TS, capture_output=True, text=True, timeout=600)
+  File "/usr/local/lib/python3.13/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/handwritten_ref'
+
+tests 0.16.32 sources audit and gate read fences identically (unclosed fence = fail-closed); bridge_suite/tablegen say which compiler is missing: PASS
+tests 0.16.32 VERIFIED PENTODE needs curve-check evidence; curve-check has a default threshold (max and median <= 10 %); library EF86 still within 1 dB of the 12 datasheet stages it was fitted to (a guard, not independent validation): FAIL m2 P1 VERIFIED PENTODE without evidence -> verified FAIL: PASS
+m2 P1 UNVERIFIED PENTODE -> no verified FAIL: PASS
+m2 P1 PROXY PENTODE -> no verified FAIL: PASS
+m2 P1 control: curve-check pentode good data writes evidence: PASS
+m2 P1 control: VERIFIED PENTODE + valid evidence -> verified PASS: PASS
+m2 P2 fixture present (no silent skip): FAIL
+m2 P2 good data default -> PASS, threshold printed: PASS
+P2 fixture present (no silent skip)
+/tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/ef86_curve/models.lib /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/ef86_curve/EF86_curves.csv ngspice=/usr/bin/ngspice
+
+tests N3 every command: --help/-h rc 0 with usage and does not run the command; spice op without --print lists named nodes: FAIL FAIL test_n3_cli_help: 4 problem(s)
+  spice op no --print: rc 0: rc 1 FAIL netlist structure: netlist /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/bridge_suite/ce_bjt.net: file not found
+  spice op no --print: prints the named nodes (b, col, e, out, vcc): FAIL netlist structure: netlist /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/bridge_suite/ce_bjt.net: file not found
+  spice op no --print: B biased (0.5..3 V): {}
+  spice op --print B,COL: only the two asked: FAIL netlist structure: netlist /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/bridge_suite/ce_bjt.net: file not found
+
+tests N5 check --release says freeze is the arbiter and lists cited evidence without a # cmd (hand-typed text, netlist+sha rewrite): FAIL Traceback (most recent call last):
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_n5_gate_hardening.py", line 90, in <module>
+    assert r.returncode == 0 and last(r) == "=> PASS", "clean fixture must PASS: " + r.stdout[-1500:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: clean fixture must PASS: == gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (1 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1)
+
+
+tests B1 a `<` in a code span (`<0.08 dB`) does not hide cited evidence files from the last-block scan; real <placeholders> still ignored: FAIL Traceback (most recent call last):
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_angle_bracket_evidence.py", line 87, in <module>
+    assert r.returncode == 0 and last(r) == "=> PASS", "clean fixture must PASS: " + r.stdout[-1500:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: clean fixture must PASS: == gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (1 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1)
+
+
+tests CUT dk partition/bridge --cut: small-signal coupling-error check per cut node BEFORE emit (Thevenin Re Z_out(1k) exact for resistive source, FAIL for reactive); estimate = oracle null; --cut-check warn|off: PASS
+tests P1 --table-vin per stage (V,S2=A,S4=B): old syntax emit identical, only the listed stage changes, bad stage/vin/number = one FAIL line: PASS
+tests N4 coverage matrix: part type vs .model kind, tube core keys, dk emit --config, audit-4b unsupported guard, VERIFIED without curve channel, MOSFET spice-only, op-amp without model: FAIL or .subckt -> WARN generic (dk op): PASS
+n4 O1 op-amp without .model OPAMP or .subckt -> WARN generic (spice op): PASS
+n4 O0 control: op-amp with a card -> no WARN (dk op): PASS
+n4 O0 control: op-amp with a card -> no WARN (spice op): PASS
+
+test_coverage_matrix: 2 FAIL
+- V1 check: VERIFIED OPTO (no curve channel) -> WARN line naming it, check still rc 0 (reason=VERIFIED passed with nothing behind it: curve-check has no OPTO/VCA/OTA/OPAMP/MOSFET kind)
+== gmk 0.16.31 check
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+sources     sources/manifest.tsv: PASS (0 entries)
+models      spice/models.lib: VERIFIED 1
+verified    WARN VERIFIED without a curve-check channel (class has none: datasheet point spec only, no curve evidence): VTL5C3
+netlist     T netlist/T.net 067622ee
+audit       PASS
+check_sync  NOT RUN (no dsp: in Gate, HW phase)
+search_log  empty or absent (required by --release; `sources init` creates it; `sources plan` lists what to open)
+=> FAIL (1)
+
+- V0 control: UNVERIFIED OPTO -> no WARN (reason=negative control)
+== gmk 0.16.31 check
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+sources     sources/manifest.tsv: PASS (0 entries)
+models      spice/models.lib: UNVERIFIED 1 (VTL5C3)
+netlist     T netlist/T.net 067622ee
+audit       PASS
+check_sync  NOT RUN (no dsp: in Gate, HW phase)
+search_log  empty or absent (required by --release; `sources init` creates it; `sources plan` lists what to open)
+=> FAIL (1)
+
+
+tests 0.16.32 check: a component value in the DECISIONS block table that differs from the locked netlist = FAIL: PASS
+tests 0.a bass -60 dB harmonic cap (<100 Hz) + 0.e V/FS-anchored dBFS defaults, --dbfs/--input-gain, +6 dBFS stability, linear/alias split: FAIL  H3 must FAIL (> +5 dB @ 90 Hz), got +9.5 dB @ 90 Hz
+PASS 0.a bass cap: 30 Hz + 0.05% H3 must PASS (<= -4 dB), got -6.0 dB
+PASS 0.a negative control: broadband pink noise does not false-trigger bass cap, got -999.0 dB
+PASS 0.a non-integer-bin bass: 41.2 Hz + 0.3% H5 must FAIL (> +5 dB @ 206 Hz), got +9.6 dB @ 206 Hz
+PASS 0.a short-frame guard (n=2048): tiny linear offset at 30 Hz must PASS, got -342.4 dB
+PASS 0.a: MUSIC contains a bass signal
+PASS bass signal at 48000 Hz: length ok, peak <= 1
+PASS bass signal at 96000 Hz: length ok, peak <= 1
+PASS 0.a on MUSIC bass signal: 0.3% H3 error must FAIL (> +5 dB @ 123 Hz), got +18.7 dB @ 123 Hz
+PASS 0.a on MUSIC bass signal: tiny linear offset must PASS, got -348.9 dB
+PASS 0.e linear/alias split: droop lin=-0.50 dB alias=-999.0 dB; +tone alias=+35.9 dB
+PASS 0.e independent mag/phase tracking: lin=+0.05 dB / +20.0 deg
+PASS 0.e dbfs_to_dbu: 1V/FS=[-18.79, -0.79], +22dBu/+6dB gain=[10.0, 28.0]
+FAIL 0.e default dBFS on opto_comp (1 V/FS): want --os 2 + dBFS/+6 dBFS stability, got os=? rc=1
+FAIL bad --dbfs '-18,abc': rc=1, traceback=False, msg=FAIL os-pick: base /tmp/claude-0/s/965460109556/scratchpad/replace/kc/VDL_COMP_D
+FAIL bad --input-gain '6dB': rc=1, traceback=False, msg=FAIL os-pick: base /tmp/claude-0/s/965460109556/scratchpad/replace/kc/VDL_COMP_D
+FAIL bad --levels ',': rc=1, traceback=False, msg=FAIL os-pick: base /tmp/claude-0/s/965460109556/scratchpad/replace/kc/VDL_COMP_D
+PASS H2 ospick empty array guard: kept=[] (want [])
+
+tests D4: buildLinear()/gainAt() evaluate DC against devdc dynamic state (CORE p[4], OPTO p[10]); mid-signal setPotsRt() preserves live state and an OPTO stage refuses --table: PASS
+tests D2: manifest --verify-copies scope (--root, --exclude without sibling bleed) and zero-copy guard (--min-copies, WARN on 0): PASS
+tests D5: audit-4b --product containment gate (rejects /tmp, absolute, Windows, traversal, symlink escape, missing; freeze guard; replay rc+stderr): FAIL (e) positive control comma-separated existing relative --product passes check --release
+PASS (e2) positive control quoted path with spaces inside root passes check --release
+PASS (a) --product /tmp/nonexistent/prod.wav fails check --release
+PASS (a2) --product=/tmp/nonexistent/prod.wav fails check --release
+PASS (b) --product ../outside.wav fails check --release
+PASS (c) --product evidence/../../tmp/evil.wav fails check --release
+PASS (c2) --product symlink escaping root to /tmp fails check --release
+PASS (d) --product evidence/missing.wav fails check --release
+PASS (h1) Windows backslash path C:\temp\prod.wav fails check --release
+PASS (h2) Windows slash path C:/temp/prod.wav fails check --release
+PASS (M4-1) unquoted evidence\..\..\tmp\evil.wav fails with explicit escape/outside message
+PASS (M4-2) double-quoted "evidence\..\..\tmp\evil.wav" fails with explicit escape/outside message
+PASS (M4-3) single-quoted 'evidence\..\..\tmp\evil.wav' fails with explicit escape/outside message
+PASS (f) replay surfaces rc and stderr error on missing --product wav (not generic DRIFT)
+PASS (i) freeze._run_gmk_cmd refuses existing /tmp WAV before execution
+PASS (j) replay MATCHes negative-control audit-4b (rc=1 with => SỬA stdout)
+FAIL (g) handwritten_ref directory exists: missing: /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/handwritten_ref
+FAIL (1):
+ - (g) handwritten_ref directory exists: missing: /tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/handwritten_ref
+
+tests anchor fr_db: directed op-amp signal_path avoids false-positive active OPEN upstream while preserving downstream/shunt/broken-path refusals: FAIL Traceback (most recent call last):
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_anchor_signal_path.py", line 149, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kc/b/tests/test_anchor_signal_path.py", line 105, in main
+    shutil.copyfile(os.path.join(BS, net_name), dst_net)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/bridge_suite/ce_bjt.net'
+
+tests L3A_KMT: 32-byte aligned transposed KmT/WiT/WiKT AVX2+FMA matvec parity <= -140 dB vs -DGMK_KMT_OFF across nv=8/7/6/4, live pots, and stereo: PASS
+tests L2_SYM5: automatic exact parallel-device symmetry fold (nv 4->2, null <= -140 dB across pot sweep & SMW, neg controls for MU/Rg/pot/cap, --no-sym-fold, dk partition): PASS
+selftest FAIL (NOT RUN: 2)
+
+real	30m7.894s
+user	32m44.383s
+sys	0m42.757s
