@@ -260,7 +260,7 @@ VLN   0 92 DC 40
 * gmk: UNVERIFIED src=ds_philips_e88cc range="PROVISIONAL card. Vg=0..-5 V, 3..16 mA (Philips p.C -> sources/curves/E88CC_philips_pC.csv; median 3.2% max 11.6%; below 3 mA up to 40%; second digitisation with WebPlotDigitizer: Ia median 0.4% apart); grid current from 6922EH, other maker"
 .MODEL E88CC TRIODE (MU=33.992 EX=1.243 KG1=212.614 KP=258.339 KVB=1443.845 GG=1.401e-3 XI=1.144 CG=9.43)
 * grid current GG/XI/CG: PROXY = the measured 12AX7 above (dafx11_triode); no 6AS6 grid-current curve found
-* gmk: UNVERIFIED src=ds_ge_raytheon_6as6 range="PROVISIONAL card. Raytheon Vg2=60/80/100 V (sources/curves/6AS6_curves.csv); at 0.4..2.5 mA Ia median 3.8% max 21.6%, Ig2 median 19% max 80%; Tung-Sol sheet reads Ia about 35% higher at Vg2 90 V; Vg3=0 only (4-pin); no Ig2 rise at low Va; grid current PROXY (12AX7)"
-.MODEL 6AS6 PENTODE (MU=30.051 EX=1.352 KG1=704.646 KG2=712.4 KP=168.764 KVB=27.122 GG=6.177e-4 XI=1.314 CG=9.901)
+* gmk: UNVERIFIED src=ds_ge_raytheon_6as6 range="PROVISIONAL card, fitted to Raytheon Vg3=0 (sources/curves/6AS6_curves.csv). In the V2 region of R7 (Vg2 60..120 V, Va 25..200 V, Ia 0.05..2.1 mA): Ia median 12.2% p90 30%, Ig2 median 13.1% p90 67%; around the operating points (Ia 0.8..2.1 mA) Ia 7.9% p90 22%, Ig2 7.6% p90 16%; gm rms 19%. No curves below Vg2 60 V (pentode with BIAS under about 0.2). Vg3=0 only (4-pin); no Ig2 rise at low Va; grid current PROXY (12AX7)"
+.MODEL 6AS6 PENTODE (MU=25.17 EX=1.749 KG1=1387.926 KG2=1648.343 KP=180.04 KVB=36.048 GG=6.177e-4 XI=1.314 CG=9.901)
 
 

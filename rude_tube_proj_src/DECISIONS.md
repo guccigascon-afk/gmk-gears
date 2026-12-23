@@ -27,6 +27,7 @@ ACCEPT_SRC S008: UralTone REDD.47 build guide has 46 photos capped at 11 by kit-
 | R4 | `netlist/RUDETUBE_R4.net` | c22cece7 | 2026-12-18 | R3 |
 | R5 | `netlist/RUDETUBE_R5.net` | 771c1a40 | 2026-12-20 | R4 |
 | R6 | `netlist/RUDETUBE_R6.net` | 7bb426ae | 2026-12-23 | R5 |
+| R7 | `netlist/RUDETUBE_R7.net` | 850ee2a6 | 2026-12-23 | R6 |
 
 ## Đích và cách đo (chốt một lần)
 
@@ -64,7 +65,7 @@ ACCEPT_SRC S008: UralTone REDD.47 build guide has 46 photos capped at 11 by kit-
 | HT Supply Decoupling (`R7` split cho DK 4-stage) | `R7=51k1` (`C1A=10u \|\| C1B=100n`) | R5 thực tế là `R7=20k \|\| 10u` (`C1A=10u`, `C1B=100n`); để tách 4-stage DK partition, netlist tách tương đương thành `R7A=44k \|\| 5u \|\| 50n` (V1) và `R7B=40k \|\| 5u \|\| 50n` (V2) | Node `HT`, `HT_V1`, `HT_V2` | Đã kiểm chứng trong NGSpice: `dưới 0.08 dB` AC delta so với nhánh chung `HT_AB` |
 
 Đã tìm: EMI REDD.47 Manual + Schematic (`EMI_REDD47_Manual.pdf`), General Audio Research REDD.47 BOM+DOC (`Red47_BOM_DOC_v1.2.pdf`), Philips EF86 datasheet (`EF86_Philips.pdf`), JJ & Philips E88CC datasheets (`E88CC_JJ.pdf`, `E88CC_Philips.pdf`), Chandler REDD.47 datasheet (`Chandler_REDD47_datasheet.pdf`), Tung-Sol 6AS6 datasheet (`6AS6_TungSol.pdf`), `TheAnalogMaker/circuit-codex` (GitHub: `ef86.inc`, `ef86.yaml`, `12ax7-calibration.md`), DIYRE Wiki (`rude-tube-distortion-effect`), UralTone build guide (`S008`), **và bản lưu đầy đủ GroupDIY `topic=45502` (`rude_tube_45502_full.md`, 10 trang + 14 ảnh schematic/BOM/PCB/PSU do người dùng cung cấp)**. **Còn thiếu ngoài workspace:** các file binary gốc `sources/raw/*.pdf` (external; dữ liệu trích xuất nằm trong `evidence/` và `DECISIONS.md`) và `groupdiy.com` `topic=47485` (Cloudflare 403).
-Thứ tự block (S2–R5): R6 (`RUDETUBE_R6.net`, `7bb426ae`) là chuẩn phần cứng; R5 lệch bản vẽ ở C_LPF, C5, R7, T2.
+Chuẩn phần cứng: **R7** (`RUDETUBE_R7.net`, `850ee2a6`, board MAJ1). R6 (`RUDETUBE_R6.net`, `7bb426ae`) là biến thể prototype; các bảng Sound brief, Bản đồ và Gap phía trên và dưới còn mô tả R5/R6. R5 lệch bản vẽ ở C_LPF, C5, R7, T2.
 
 ## Gap
 
@@ -242,7 +243,7 @@ Thứ tự block (S2–R5): R6 (`RUDETUBE_R6.net`, `7bb426ae`) là chuẩn phầ
   - `evidence/os_pick_r5.txt` (`os-pick`, `--no-auto`, `4,14 dBu`, cầu monolithic không `--table`): `2x` worst NMR `+11.9 dB` FAIL, công cụ chọn `--os 4`; bản RG hiện tại dùng `kOs=4, kOsMax=4`.
   - Model: `E88CC` `evidence/curve_E88CC.txt` curve-check PASS (max `8.06%`, med `3.04%`); `EF86` `evidence/curve_EF86.txt` FAIL max `52.12%` (med `2.60%`, 40/216 điểm trên 10%, tệ nhất gần cutoff `Vg1=-3.5 V`) và `6AS6` `evidence/curve_6AS6.txt` FAIL max `63.10%` (med `5.24%`, 418/1588 điểm trên 10%, bỏ 845 hàng `Vg3` khác 0) — vẫn `UNVERIFIED`, `BỎ QUA` cho tới khi fit lại đường cong cutoff.
 
-### R6 · Chuẩn phần cứng theo bản vẽ — THEORY (netlist R6 7bb426ae, từ R5)
+### R6 · Biến thể prototype theo sơ đồ "REDD to CV Mod" — THEORY (netlist R6 7bb426ae, từ R5)
 
 | Ref | Cũ → mới | Pin | Lý do / nguồn |
 |---|---|---|---|
@@ -287,6 +288,159 @@ Biến thể đã biết, KHÔNG phải mặc định: `C_LPF` 0,1 uF / 68 nF (b
   - ngspice hội tụ ở cả 6 cấu hình R6, không đổi trị số nào.
 - Phương án đã bỏ: giữ 680p, 10u, R7 chia đôi, đảo cuộn T2 (đều không có nguồn phần cứng).
 - DSP hiện tại vẫn sinh từ R5 + thẻ cũ, CHƯA sinh lại.
+
+### R7 · Chuẩn phần cứng: board sản xuất MAJ1 V1.0 — THEORY (netlist R7 850ee2a6, từ R6)
+
+| Ref | Cũ → mới | Pin | Lý do / nguồn |
+|---|---|---|---|
+| C1 | — → 20p | added | Bản vẽ MAJ1, chép 1:1 |
+| C10 | — → 10u | added | Bản vẽ MAJ1, chép 1:1 |
+| C11 | — → 680n | added | Bản vẽ MAJ1, chép 1:1 |
+| C12 | — → 470n | added | Bản vẽ MAJ1, chép 1:1 |
+| C13 | 20p → 220n | 1: T1_SEC→SWB_6; 2: ZOB_MID→L1_TOP | Bản vẽ MAJ1, chép 1:1 |
+| C14 | — → 100n | added | Bản vẽ MAJ1, chép 1:1 |
+| C15 | — → 1u | added | Bản vẽ MAJ1, chép 1:1 |
+| C16 | — → 10u | added | Bản vẽ MAJ1, chép 1:1 |
+| C17 | — → 100n | added | Bản vẽ MAJ1, chép 1:1 |
+| C18 | — → 22n | added | Bản vẽ MAJ1, chép 1:1 |
+| C19 | — → 100u | added | Bản vẽ MAJ1, chép 1:1 |
+| C1A | 10u → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C1B | 100n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C2 | 100u → 10u | 1: V1_K→HT_AB; 2: V1_KF→0V | Bản vẽ MAJ1, chép 1:1 |
+| C3 | 470n → 100n | 1: V1_G2→HT_AB | Bản vẽ MAJ1, chép 1:1 |
+| C4 | 22n → 100u | 1: SUM_NODE→V1_K; 2: V3_G→C4_R5 | Bản vẽ MAJ1, chép 1:1 |
+| C5 | 1u → 470n | 1: V3_P→V1_G2; 2: T2_P→0V | Bản vẽ MAJ1, chép 1:1 |
+| C6 | 100u → 470n | 1: V3_K→V1_P; 2: 0V→LPF_1 | Bản vẽ MAJ1, chép 1:1 |
+| C7 | — → 220n | added | Bản vẽ MAJ1, chép 1:1 |
+| C8 | — → 470n | added | Bản vẽ MAJ1, chép 1:1 |
+| C9 | — → 220n | added | Bản vẽ MAJ1, chép 1:1 |
+| C9A | 10u → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C9B | 100n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C_EF_OUT | 470n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C_G2_2 | 220n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C_INT | 470n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C_K10 | 10u → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C_LPF | 220n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C_PK1 | 680n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C_PK2 | 470n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C_PK3 | 220n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| C_PK4 | 100n → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| J1 | IO → IO | 1: IN_HOT→XLR_IN_2; 2: IN_COLD→XLR_IN_3; 3: OUT_HOT→XLR_OUT_2; 4: OUT_COLD→XLR_OUT_3; 6: HT→BPLUS; 7: —→DI_TIP | Bản vẽ MAJ1, chép 1:1 |
+| K1P1 | — → SPDT | added | Bản vẽ MAJ1, chép 1:1 |
+| K1P2 | — → SPDT | added | Bản vẽ MAJ1, chép 1:1 |
+| K2P1 | — → SPDT | added | Bản vẽ MAJ1, chép 1:1 |
+| K2P2 | — → SPDT | added | Bản vẽ MAJ1, chép 1:1 |
+| L1 | 100m → 100u | 1: PK_L_TOP→L1_TOP; 2: PK_L_DCR→0V | Bản vẽ, hai BOM, linh kiện thật SFAPI-101K-UL; xem dưới |
+| P_BIAS | 10kA → 10kA | 1: V2_K→SWB_1 | Bản vẽ MAJ1, chép 1:1 |
+| P_DRIVE | 1M → 1M | HI: DRV_TOP→DRIVE_1; W: V2_G_IN→DRIVE_3 | Bản vẽ MAJ1, chép 1:1 |
+| P_OUT | 50kA → 22kA | HI: OUT_POT_TOP→OUTPUT_2; W: OUT_POT_W→OUTPUT_1 | BOM MAJ1 `Log 22K` |
+| R1 | 32k → 100k | 1: ZOB_MID→TRFIN_OUT_1 | Bản vẽ MAJ1, chép 1:1 |
+| R10 | 1M → 70k | 1: V3_G→OVERDRIVE_3 | Bản vẽ MAJ1, chép 1:1 |
+| R11 | 8k25 → 1M | 1: HT→DRIVE_3; 2: V3_P→0V | Bản vẽ MAJ1, chép 1:1 |
+| R12 | 200 → 1k | 1: V3_K→DRIVE_3; 2: 0V→V6AS6_G | Bản vẽ MAJ1, chép 1:1 |
+| R13 | — → 100k | added | Bản vẽ MAJ1, chép 1:1 |
+| R14 | — → 4M7 | added | Bản vẽ MAJ1, chép 1:1 |
+| R15 | — → 330k | added | Bản vẽ MAJ1, chép 1:1 |
+| R16 | — → 470k | added | Bản vẽ MAJ1, chép 1:1 |
+| R17 | — → 50k | added | Bản vẽ MAJ1, chép 1:1 |
+| R18 | — → 330k | added | Bản vẽ MAJ1, chép 1:1 |
+| R19 | — → 9k1 | added | Bản vẽ để trống trị số; BOM MAJ1 `9k1`, thread 49623 #7 "9,1K" |
+| R2 | 100k → 32k | 1: HT_AB→C1_R2; 2: V1_P→0V | Bản vẽ MAJ1, chép 1:1 |
+| R22 | — → 6k8 | added | Bản vẽ MAJ1, chép 1:1 |
+| R23 | — → 1M | added | Bản vẽ MAJ1, chép 1:1 |
+| R24 | — → 1k | added | Bản vẽ MAJ1, chép 1:1 |
+| R25 | 1k → 1M6 | 1: V3_G→NFB; 2: V3A_G→V2_P | Bản vẽ MAJ1, chép 1:1 |
+| R26 | 1k → 200 | 1: V3_G→V2_K; 2: V3B_G→0V | Bản vẽ MAJ1, chép 1:1 |
+| R27 | — → 8k25 | added | Bản vẽ MAJ1, chép 1:1 |
+| R28 | — → 100k | added | Bản vẽ MAJ1, chép 1:1 |
+| R29 | — → 1k | added | Bản vẽ MAJ1, chép 1:1 |
+| R3 | 392k → 1M | 1: HT_AB→DI_3; 2: V1_G2→0V | Bản vẽ MAJ1, chép 1:1 |
+| R5 | 150 → 150 | 1: V1_KF→C4_R5 | Bản vẽ MAJ1, chép 1:1 |
+| R6 | — → 200k | added | Bản vẽ MAJ1, chép 1:1 |
+| R7 | 20k → 1M | 1: HT→HT_AB; 2: HT_AB→V1_G2 | Bản vẽ MAJ1, chép 1:1 |
+| R8 | 330k → 470k | 1: OUT_POT_W→LPF_1; 2: SUM_NODE→OVERDRIVE_2 | Bản vẽ MAJ1, chép 1:1 |
+| R9 | 1M6 → 470k | 1: V3_P→OVERDRIVE_2; 2: SUM_NODE→OVERDRIVE_3 | Bản vẽ MAJ1, chép 1:1 |
+| RTERM | 100k → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_G1 | 1M → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_G2IN | 1M → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_G2S | 1k → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_G2_2 | 330k → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_IN1 | 2k2 → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_IN2 | 2k2 → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_INSH | 220 → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_L1 | 182 → — | removed | DCR của cuộn 100 mH; cuộn 100 uH khoảng 0,2 Ω, bỏ qua |
+| R_METER | — → 200 | added | Điện trở trong của đồng hồ, không có trên bản vẽ: PROXY 200 Ω |
+| R_MTR | 2k5 → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_OD1 | 330k → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_OD2 | 330k → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_OD3 | 330k → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_OUTSH | 100k → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| R_P2 | 100k → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| SWA | — → SPDT | added | Bản vẽ MAJ1, chép 1:1 |
+| SWB1 | — → SP3T | added | Bản vẽ MAJ1, chép 1:1 |
+| SWB2 | — → SP3T | added | Bản vẽ MAJ1, chép 1:1 |
+| SW_DI | — → SPDT | added | Bản vẽ MAJ1, chép 1:1 |
+| SW_KSRC | SPDT → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| SW_LPF | SPDT → SPST | C: LPF_SW→LPF_1; HI: 0V→LPF_2 | Bản vẽ MAJ1, chép 1:1 |
+| SW_MODE | SPDT → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| SW_OD | SP3T → SP3T | C: DRV_TOP→DRIVE_1; HI: LPF_NODE→LPF_1; LO: OD_MID2→OVERDRIVE_3; MID: OD_MID1→OVERDRIVE_2 | Bản vẽ MAJ1, chép 1:1 |
+| SW_PAD | — → SPST | added | Bản vẽ MAJ1, chép 1:1 |
+| SW_PKA | SP3T → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| SW_PKB | SPDT → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| SW_SQUISH | — → SPST | added | Bản vẽ MAJ1, chép 1:1 |
+| T1 | 1:1.5 → — | removed | R7 dùng TR_IN |
+| T2 | 4:1 → — | removed | R7 dùng TR_OUT |
+| TRIM1 | — → 5k@3k | added | Bản vẽ 5K; nấc 3k = 1 mA toàn thang ở Bias max (cách chỉnh của người thiết kế, 10/5/2013), tính bằng thẻ tạm |
+| TR_IN | — → 1:1 | added | Edcor WSM10K/10K, thread 49623 #40, #137, #138 |
+| TR_OUT | — → 2:1 | added | Edcor XS1100, `xs1100_wiring` + `edcor_xs1100_spec`; xem dưới |
+| V1 | EF86 → EF86 | G: T1_SEC→DI_3 | Bản vẽ MAJ1, chép 1:1 |
+| V2 | 6AS6 → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| V2A | — → E88CC | added | Bản vẽ MAJ1, chép 1:1 |
+| V2B | — → E88CC | added | Bản vẽ MAJ1, chép 1:1 |
+| V3A | E88CC → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| V3B | E88CC → — | removed | Không có trên bản vẽ MAJ1, hoặc mang tên khác |
+| V6AS6 | — → 6AS6 | added | Bản vẽ MAJ1, chép 1:1 |
+
+Bản vẽ: `maj1_schematic`. Đổi tên và nối dây nhiều vì R7 chép lại từ đầu theo tên linh kiện trên bản vẽ; R6 giữ làm biến thể prototype (sơ đồ "REDD to CV Mod").
+Người thiết kế: "build it strictly to the schematic" (thread 49623 #218).
+
+**Đọc hai lần** (`evidence/r7_second_reading_2026-12-23.txt`): cùng một agent đọc lại từ ảnh cắt mới sau khi R7 đã lưu, không phải người thứ hai. netgen-lvs: 68 linh kiện, 52 nút ở cả hai bên, khớp duy nhất; 3 lỗi cố ý đều bị bắt.
+
+**Chỗ tài liệu mâu thuẫn.** Bản vẽ thắng. BOM MAJ1 (8/2012) cùng đợt phát hành với bản vẽ, không phải thay đổi thiết kế về sau; `maj1_bom_2025` là bản chép lại của một người ráp.
+
+| Linh kiện | Bản vẽ | BOM MAJ1 | BOM 2025 | R7 | Lý do |
+|---|---|---|---|---|---|
+| C1 | 20p | 22p | 22p | 20p | Bỏ hẳn C1-R2 chỉ đổi 0,1 dB @20 kHz |
+| C11 | 680n | 680n | 68n | 680n | Hai nguồn gốc khớp nhau. 68n biến PK1 thành gần PK4 |
+| C19 | 100u | 10u | 100u | 100u | bernbrue #23: "100 uF/6V is correct!" 10u: −4,3 dB @50 Hz |
+| R19 | trống | 9k1 | 9k1 | 9k1 | Nguồn duy nhất, thread #7 xác nhận |
+| C10 của PSU | 100n | 100n | 470n | — | Không nằm trong netlist |
+| L1 | 100 uH | 100 uH | 100 uH | 100 uH | Xem dưới |
+
+- **L1 = 100 uH.** Bản vẽ, hai BOM, mã linh kiện, và chính người thiết kế (23/8/2012) chỉ cho người ráp PCB cuộn 100 uH. `TK4425-ND` 100 mH là prototype 9/2011. Với 100 uH, PK1..PK4 KHÔNG có đỉnh mid, chỉ là kệ cao: PK1 −8,7 dB @100 Hz, +1,6 @10 kHz; PK4 +8,7 @5 kHz. Với 100 mH: PK1 đỉnh khoảng 630 Hz, PK4 khoảng 1,6 kHz, gain 1 kHz −2,9 / +2,8 dB. Tần số 400…1600 Hz ghi trên sơ đồ prototype chỉ đúng với 100 mH: chủ project nên biết máy ráp đúng bản vẽ khác ý đồ ban đầu.
+- **Biến áp ra = 1:1, không phải 4:1.** `xs1100_wiring` (người thiết kế đăng, #165 "wire it like in my diagram"): hai cuộn sơ cấp song song (1-5, 2-4), hai cuộn thứ cấp nối tiếp (8-9), ra 7 và 10. Bản hãng ghi cách nối này là "Turns ratio 1:1". DCR 104/120/64/56 Ω. Nhãn "4:1" trong thread log sai. Nối 4:1 (sơ cấp nối tiếp, thứ cấp song song) là của prototype, thấp hơn 11,7 dB. Cực tính suy từ bảng nối dây của người ráp.
+- **Biến áp vào = Edcor WSM10K/10K 1:1**, DCR 350/350 Ω. Board không có pad vào (R6 có pad 2k2/220/2k2 và 1:1,5).
+- **B+ = 255 V** (TL783, 47 + 470 Ω và 100k); thread nói khoảng 250 và 260 V. R6 dùng 290 V.
+
+**Kết quả** (thẻ 6AS6 mới; Bias 0,5, Drive 0,15, Output 0,15; `evidence/r7_response_2026-12-23.txt`, `evidence/r7_thd_2026-12-23.txt`)
+
+| | R6 10k | R7 10k | R6 600 | R7 600 |
+|---|---|---|---|---|
+| TR, gain 1 kHz | −5,0 | +12,0 | −6,2 | +7,0 |
+| P1 | +2,9 | +21,2 | +1,7 | +16,2 |
+| P1 + Overdrive | +13,5 | +43,7 | +12,3 | +38,7 |
+| PK1 / PK4 | −1,8 / −5,6 | +19,5 / +9,9 | −2,9 / −6,7 | +14,6 / +5,0 |
+| TR, 50 Hz / 100 Hz | +2,0 / +0,4 | +4,1 / +2,7 | +0,9 / +0,2 | −10,5 / −5,1 |
+| TR +4 dBu, H2/H3/H4 | −47/−63/−95 | −15/−14/−20 | −46/−63/−95 | −17/−14/−21 |
+| P1 +4 dBu, H2/H3/H4 | −22/−46/−67 | −29/−12/−41 | −22/−46/−66 | −31/−12/−32 |
+
+- Méo của R7 ở +4 dBu bắt đầu từ V1: `V1_P` có H3 −14 dB trước khi vào 6AS6, vì không có pad vào. Người thiết kế về sau (10/2012) gợi ý pad 12…20 dB; không có trên board nên không thêm.
+- LPF bật: 1 kHz −46,4 dB (R6 −41,6).
+- **Dải L của TR_OUT** (một cuộn; ẩn số, không chỉnh theo đích). TR, tải 10k, dB @20/30/50/100 Hz: 5 H −23,8/−14,9/−2,3/+4,8; 15 H −13,0/−2,5/+5,0/+1,2; 35 H −4,4/+2,3/+1,4/+0,4. Đỉnh trầm chạy 75 → 44 → 33 Hz. Tải 600 Ω gần như không đổi (50 Hz −10,5…−10,7), vì tải quyết định. `sync_map.tsv` giữ 8 H PROXY. Một XS1100 đo 24 H @100 Hz với hai cuộn nối tiếp, tức khoảng 6 H một cuộn (`xs1100_measured`).
+- Đồ thị của người thiết kế (+4,0/+1,8/+0,9/+0,5 dB @20/30/50/100 Hz; prototype nối nhầm biến áp vào, chuẩn yếu): R7 ở 8 H không khớp; chỉ gần ở 35 H và trên 30 Hz.
+- dk và ngspice: lệch gain ≤ 0,04 dB, H2…H4 ≤ 0,35 dB. Chỉ chứng minh bộ giải.
+- **Còn là phỏng đoán:** thẻ đèn (mọi thẻ UNVERIFIED), L và hệ số ghép hai biến áp, bão hòa lõi (chưa mô hình), cực tính TR_OUT, R_METER, nấc TRIM1, chiều wiper pot ra.
+- DSP vẫn sinh từ R5, CHƯA sinh lại. Chủ project chưa duyệt gì ở đây.
 
 ## CPU (mỗi phiên bản DSP, cùng máy)
 
@@ -375,7 +529,7 @@ Biến thể đã biết, KHÔNG phải mặc định: `C_LPF` 0,1 uF / 68 nF (b
 - **Kiểm bằng nguồn độc lập:**
   - EF86, bảng Mullard (không dùng khi fit; Ra 100k/220k, 200…400 V): gain −0,3…+0,7 dB (thẻ cũ −1,1…−11,1), Ik +1…+15 %. ĐẠT về gain.
   - E88CC, điểm JJ 90 V/−1,3 V: 15,0 mA (sheet 15). ĐẠT.
-  - 6AS6, breadboard của alexc (triode, 245 V, Ra 100k): đo x11…x19, thẻ tạm x23. KHÔNG ĐẠT.
+  - (Thẻ 6AS6 cũ; thẻ mới xem mục "Thẻ 6AS6 đổi theo vùng làm việc R7".) 6AS6, breadboard của alexc (triode, 245 V, Ra 100k): đo x11…x19, thẻ cũ x23 nếu cathode có tụ thoát, x12,7 nếu không. Bài không ghi có tụ hay không.
   - 6AS6, vibrolax (pentode, Rk 220 Ω / 5,2k): đo 1,7 / 0,9 mA, thẻ tạm 1,98 / 1,92. KHÔNG ĐẠT ở bias sâu: Ig2 của thẻ tắt hẳn khi Vg1 < −Vg2/MU.
   - 6AS6, đồ thị Tung-Sol (hãng khác): Ia đo cao hơn thẻ khoảng 35 % ở Vg2 90 V.
   - Không có nguồn độc lập: điện áp mọi nút V1, V2, V3 của máy thật, HT_AB, méo theo mức.
@@ -402,3 +556,24 @@ Biến thể đã biết, KHÔNG phải mặc định: `C_LPF` 0,1 uF / 68 nF (b
 - **EF86 52,12 % là bằng chứng cũ:** 6 hàng −3,5 V từng chép từ −3,0 V; CSV hiện tại đúng, `curve-check` chạy lại: max 25,99 %, median 2,60 %.
 - **6AS6:** GE và Raytheon lệch nhau (cùng điểm −4 V: GE/Raytheon trung vị 1,42), không trộn được. V2 làm việc ở Vg2 22…92 V; chỉ Raytheon có đường Vg2 60/80/100 V.
 - Thêm tham số vào phương trình Koren (độ dốc, gối, điện áp tiếp xúc) đã thử: gain/Ik gần như không tốt hơn. KHÔNG mở rộng engine cho việc này.
+
+### Thẻ 6AS6 đổi theo vùng làm việc R7 (2026-12-23)
+
+`evidence/r7_6AS6_cards_2026-12-23.txt`. Vùng lấy từ `spice op` R7 qua Bias 0…1 và biên độ tín hiệu tới +4 dBu; chỉ so với đường Raytheon.
+
+| | Thẻ cũ (MU 30,051) | Thẻ mới (MU 25,17) |
+|---|---|---|
+| Ia, cả vùng: trung vị / p90 | 5,6 / 26 % | 12,2 / 30 % |
+| Ig2, cả vùng | 97 / 100 % | 13 / 67 % |
+| Ia quanh điểm tĩnh | 3,7 / 13 % | 7,9 / 22 % |
+| Ig2 quanh điểm tĩnh | 63 / 100 % | 7,6 / 16 % |
+| gm, rms | 15 % | 19 % |
+| Gain triode, đo x11 (giả định Rk không có tụ thoát) | x12,7 | x11,6 |
+| R7 TR −10 dBu, 10k: gain, H2/H3 | +12,7; −30,3/−31,5 | +11,4; −30,7/−31,5 |
+| R7 P1 −10 dBu, 10k | +20,9; −20,0/−31,7 | +20,2; −19,4/−32,1 |
+| R7 TR +4 dBu, 10k (400 chu kỳ) | +7,0; −17,7/−13,9 | +5,7; −17,5/−13,9 |
+| R7 P1 +4 dBu, 10k | +12,0; −26,0/−12,2 | +11,8; −29,2/−12,2 |
+
+- Chọn thẻ mới: thẻ cũ gần như mất dòng lưới màn ở bias làm việc, nên điện áp G2 chế độ pentode sai. Đổi lại Ia và gm kém hơn một chút. Vẫn UNVERIFIED.
+- Vùng Vg2 dưới 60 V (pentode Bias dưới khoảng 0,2) không có đường đo: cả hai thẻ đều ngoại suy.
+- Mọi số R5/R6 ghi trước mục này dùng thẻ cũ. Không đổi engine.
