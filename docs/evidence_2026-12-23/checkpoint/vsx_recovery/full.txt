@@ -1,0 +1,20 @@
+mask 0 hot 24 q1:
+  t=   -128 ms  AC   -18.4 dBFS  DC -0.0000  pre -2.010 V fails 0 maxit 4
+  t=    -85 ms  AC   -15.2 dBFS  DC +0.0008  pre 3.448 V fails 0 maxit 4
+  t=    -43 ms  AC   -10.4 dBFS  DC -0.0040  pre -10.501 V fails 0 maxit 100
+  t=      0 ms  AC   -10.4 dBFS  DC +0.0033  pre -10.227 V fails 0 maxit 100
+  t=     43 ms  AC   -14.6 dBFS  DC +0.0027  pre -0.017 V fails 0 maxit 100
+  t=     85 ms  AC   -35.2 dBFS  DC -0.0010  pre -0.016 V fails 0 maxit 100
+  t=    128 ms  AC   -57.1 dBFS  DC -0.0020  pre -0.004 V fails 0 maxit 100
+  t=    171 ms  AC   -73.6 dBFS  DC -0.0001  pre -0.001 V fails 0 maxit 100
+  t=    256 ms  AC   -85.4 dBFS  DC +0.0001  pre 0.000 V fails 0 maxit 100
+  t=    512 ms  AC   -87.4 dBFS  DC +0.0000  pre 0.000 V fails 0 maxit 100
+  t=    768 ms  AC   -17.1 dBFS  DC +0.0000  pre -1.890 V fails 0 maxit 100
+  t=   1024 ms  AC   -15.3 dBFS  DC +0.0000  pre -1.990 V fails 0 maxit 100
+  t=   1280 ms  AC   -15.2 dBFS  DC +0.0000  pre -2.007 V fails 0 maxit 100
+  t=   1536 ms  AC   -15.2 dBFS  DC +0.0000  pre -2.009 V fails 0 maxit 100
+  t=   1792 ms  AC   -15.2 dBFS  DC -0.0000  pre -2.011 V fails 0 maxit 100
+  t=   2048 ms  AC   -15.2 dBFS  DC -0.0000  pre -2.012 V fails 0 maxit 100
+  t=   2304 ms  AC   -15.2 dBFS  DC -0.0000  pre -2.013 V fails 0 maxit 100
+  t=   2560 ms  AC   -15.2 dBFS  DC -0.0000  pre -2.013 V fails 0 maxit 100
+  t=   2816 ms  AC   -15.2 dBFS  DC -0.0000  pre -2.014 V fails 0 maxit 100

@@ -44,3 +44,30 @@ hooks (lock tests, compact, stop)	LATER	CLAUDE.md already reloads the ledger aft
 mull, mutmut	TRY one with M2	mutation testing of the gates; kit has its own audit-mutate to compare	open
 trailofbits skills, gstack	READ	c8b8821 cloned, licence CC-BY-SA-4.0, both named plugins exist, contents not read. Next: read dl/trailofbits_skills/plugins/{differential-review,mutation-testing}	queued
 AFL++, bloaty, clap-validator, melatonin_test_helpers, pamplejuce	NO for now	no CLAP; pluginval and the NaN/reset tests come first	closed
+V4: Capped-Step / New-Iterate Newton (DAFx-15) for V-STRIP X	NO	wrong cause: 0 failed solves, ngspice is silent too; missing effect is B-E breakdown in MP573. See vsx_recovery/README.md	done
+V4: Capped-Step Newton for rude_tube #37	NO	cause was the iteration cap in bridge.py; removed in kit fix/solver-converge, 13 configs x 8 points: 0 failed solves	done
+V4: MP573 T2 = 1:1.7, 6:6:20:20	ACCEPTED	already in MP573_R2.net (42b27d1c). Source S016 p.3 names VTB1847, the part in the unit (V4 quotes VTB1148 and 9049). Measured DCR 8:8/21:21 stays in use, not 6:6:20:20. Against it: BOM 1:1.5 and measured Zout 66 ohm	done
+V4: mark all open coverage rows exhausted = yes	NO	a row closes after 2 rounds without a new candidate; V4 itself brings new ones. Rows updated with the V4 candidates instead	done
+V4: HART does not exist	WRONG	HART was run here on the Rude Tube engine and caught 3/3 planted faults (report.md)	done
+V4: SINTEF/PHSI	NO for now	MIT, README read. Needs observed trajectories; fitted on ngspice+Chan output it can only return the Chan assumption. Reopen with a measured transformer	closed
+V4: Chan core, Sowter 1987 material table	LATER	candidate for M3 (TS500 T2 placeholder) and MP573 T2_SAT; paper not opened here	open
+V4: PolyADAA (DAFx26)	READ	memoryless only, no licence file; P1_OD2 has state. Paper not read	queued
+V4: AA-IIR with compensation, cubic AA-IIR	NO	V4 itself reports both as harmful or useless with state; papers not read here	closed
+V4: jatinchowdhury18/ADAA, libadawata, WDF ADAA	NO	memoryless or single-root nonlinearity; P1_OD2 is several coupled ones	closed
+V4: float64 ADAA rule, re-prime on parameter change	CHECK	TS500 CubicAdaa.h: check in M3	queued
+V4: DEVpnjlim	NO	solver has 0 failed solves without it	closed
+V4: pdf-mcp	NO	pages are already rendered with pdftoppm and read as images	closed
+V4: spicebridge, SpiceMCP, ngspice-mcp	NO	gmk drives ngspice directly from the locked netlist; a server adds a second path. Not run	closed
+V4: hph mcp	NO	the hph command line is enough. hph stays an extra check: its block-size line printed PASS beside a 1.04 difference	closed
+V4: reaper-harness	LATER	Windows only; save/reopen test in Windows CI is the possible gain	open
+V4: plughost, ARC-AudioBench, open_audio_analyzer, plugin-lab, VST3PluginAnalyzer	NO	V4 lists no measurement that pluginval, hph and gmk lack; not run	closed
+V4: Canny, nullius	TRY with M2	Canny README read: hooks for Claude Code and Codex, blocks an unsupported finish. Not run	queued
+V4: factcircuit, Agent-Cockpit, dsh-*	NO	heavier than Canny for the same job; not run	closed
+V4: analog-to-vst, sonic-skills, audio-dsp-skills	DONE	analog-to-vst and audio-dsp-skills already tried (report.md); sonic-skills is a checklist, not tried	done
+V4: juce-agent-toolkit, juce-skills, labwired, aidaw, sheetsdata	NO	V4 rejects them too	closed
+V4: germaniumbjts (MIT)	LATER	no open gear uses OC44 or AC128	open
+V4: 6ES8, ECC189, 6BA6 models and sheets	LATER	needed when a vari-mu gear opens; licences unknown	open
+V4: Princeton MagNet, FEMM matlib, Lundahl, N35A002F, McLyman ch.2	LATER	no Carnhill lamination data in them; candidates for the core shape in M3	open
+V4: vactrol sheet, LA-2A DAFx-12 paper, InstaShadow (GPL-3)	LATER	for an opto gear; none is open	open
+V4: jaes_ferromag	NO	V4 reports demo WAV files only, no code	closed
+V4: TinyFish / Apify / Bright Data ranking	NOTED	not checked here. A page that refuses automated access is not to be worked around	done
