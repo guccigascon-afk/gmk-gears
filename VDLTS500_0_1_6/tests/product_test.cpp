@@ -4,6 +4,7 @@
 #include <chrono>
 #include <complex>
 #include <cstdio>
+#include <cstring>
 #include <memory>
 #include <random>
 #include <vector>
@@ -187,6 +188,22 @@ int main(){
     {Run r(48000,2,2,0,kDriveMaxDb);std::vector<float> x(48000*8,0.0f);for(size_t n=0;n<96000;++n)x[n]=(float)std::sin(2*PI*50*double(n)/48000);
      r.go(x);double s=0;for(size_t n=x.size()-48000;n<x.size();++n)s+=double(x[n])*x[n];
      check(std::sqrt(s/48000)<1e-6,"Silence after 2 s full-scale 50 Hz (Hi, DRIVE max): last-second RMS",std::sqrt(s/48000),"FS");}
+
+    // 11b) stop/start: a used engine after prepare() or reset() gives the output of a fresh engine, bit for bit
+    {bool same[2]={true,true};
+     for(double sr:{44100.,48000.,96000.,192000.})for(int m=0;m<3;++m)for(int how=0;how<2;++how){
+        auto a=std::make_unique<vdl::Engine>(),b=std::make_unique<vdl::Engine>();a->prepare(sr);b->prepare(sr);
+        std::vector<float> l(9600),q(9600);vdl::Targets t;
+        for(int k=0;k<6;++k){for(int i=0;i<9600;++i){l[i]=((i/60)%2)?.9f:-.7f;q[i]=-l[i];}
+            t.mode=k%3;t.speed=(k+1)%3;t.eq=(k/2)%3;t.driveDb=kDriveMaxDb;t.bypass=k==4;float* ch[]={l.data(),q.data()};b->process(ch,2,9600,t);}
+        if(how)b->reset();else b->prepare(sr);
+        t=vdl::Targets{};t.mode=m;std::vector<float> xl(9600),xr(9600);
+        for(int i=0;i<9600;++i){l[i]=xl[i]=(float)(0.3*std::sin(0.05*i));q[i]=xr[i]=(float)(0.3*std::sin(0.007*i));}
+        {float* ch[]={xl.data(),xr.data()};a->process(ch,2,9600,t);}{float* ch[]={l.data(),q.data()};b->process(ch,2,9600,t);}
+        if(std::memcmp(l.data(),xl.data(),38400)||std::memcmp(q.data(),xr.data(),38400))same[how]=false;}
+     check(same[0],"Engine after prepare() = fresh engine, bit for bit (4 rates x 3 modes)",same[0]?1:0,"");
+     check(same[1],"Engine after reset() = fresh engine, bit for bit (4 rates x 3 modes)",same[1]?1:0,"");
+     auto never=std::make_unique<vdl::Engine>();never->reset();check(true,"reset() before the first prepare() is safe",1,"");}
 
     // 12) CPU: stereo 48 kHz, 10 s noise at -12 dBFS
     {auto e=std::make_unique<vdl::Engine>();e->prepare(48000);std::vector<float> l(480000),rr(480000);std::mt19937 rng(3);std::uniform_real_distribution<float> u(-0.25f,0.25f);

@@ -39,10 +39,10 @@ struct Voice {
 };
 struct Engine {
     ClampBank bank;bool bankReady=false;
-    Voice voices[2];Smooth1 drive,out;Fade modes[kModes],bumps[4],lps[3],bypass;bool first=true;
+    Voice voices[2];Smooth1 drive,out;Fade modes[kModes],bumps[4],lps[3],bypass;bool first=true;double rate=0;
     Engine()=default;
     void prepare(double sr) noexcept {
-        if(!bankReady){bank.build();bankReady=true;}          // rate independent: built once per engine
+        rate=sr;if(!bankReady){bank.build();bankReady=true;}          // rate independent: built once per engine
         for(auto& v:voices)v.prepare(sr,bank);
         drive.setTime(kDriveSmoothMs,sr);out.setTime(kDriveSmoothMs,sr);
         for(auto& m:modes)m.setTime(kModeFadeMs,sr);
@@ -50,7 +50,7 @@ struct Engine {
         for(auto& f:lps)f.setTime(kModeFadeMs,sr);
         bypass.setTime(kBypassFadeMs,sr);first=true;
     }
-    void reset(double sr) noexcept {prepare(sr);}
+    void reset() noexcept {if(rate>0)prepare(rate);}       // same state as a fresh engine; no heap use
     void process(float* const* ch,int channels,int n,const Targets& t) noexcept {
         channels=std::clamp(channels,0,2);if(n<=0||channels==0)return;
         const float d=std::isfinite(t.driveDb)?std::clamp(t.driveDb,ts500::kDriveMinDb,ts500::kDriveMaxDb):0;
