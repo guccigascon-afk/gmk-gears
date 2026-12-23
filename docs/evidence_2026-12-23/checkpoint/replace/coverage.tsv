@@ -1,0 +1,23 @@
+step	row	stores_and_queries	candidates	tried	command_and_result	licence	rounds_without_new	exhausted	verdict
+S4	solver/SIMD math for the real-time kernel	GitHub 3 rounds, crates, npm, HF, apt, papers, web, developer index: logs/queries2.tsv row=solver	Highway, Eigen, VCL2, SLEEF, xsimd, libmvec, ISPC, SIMDe, KFR (GPL/commercial), fastops (arrays only), fmath (no licence file), RAMA (MATLAB only)	yes	simd/bench.py + acc.cpp: same null as the hand kernel (-138..-141 dB); Highway 6-19% slower than hand, 2.6-2.9x faster than shipped; ISPC double exp/log/pow call scalar libm (4-6x slower); SIMDe runs the unmodified AVX2 kernel on aarch64 (qemu) at -154 dB	Highway Apache-2.0/BSD-3; Eigen MPL-2.0; VCL Apache-2.0; SIMDe MIT	0 (round 2 brought VCL, fastops, fmath)	no	ADOPT Highway or VCL math, SIMDe for ARM; KEEP the own block solve (Eigen LU 13x slower)
+S4	oversampling / antialiasing	GitHub, crates, npm: logs/queries2.tsv row=solver	hiir, oversimple (wrapper of hiir), ReSinc, chowdsp_utils (per-module licences), ADAA repos (memoryless only)	yes (hiir)	simd/osb.cpp: hiir 10/4/3 5.5 samples delay, 66 ns/sample, alias -160.6 dBc; kit FIR 78.8 samples, 109 ns, -154.5 dBc	hiir WTFPL	0 (round 2 brought oversimple)	no	OPTION: hiir where low latency matters (nonlinear phase); no CPU reason, FIR is 1-2% of the DSP
+S0	source hunting	see report section 2	dsh-rep-verify, csr2, evidence-ledger (left out)	yes	17/17 invalid fixtures rejected, 3/3 valid pass; no fetch or plan	MIT		no	KEEP own sources.py
+S1	schematic image to netlist	PRIOR survey: reuse_report.txt	see pointer	yes (prior)	all tried tools unusable			settled	KEEP reading by eye + ERC
+S1	netlist ERC	see report section 4	SKiDL, spice-lint, KiCad ERC	yes (not KiCad)	SKiDL finds open op-amp supply and shorted outputs the kit misses; misses 5 kinds the kit finds	MIT		no	ADD SKiDL beside the kit check
+S1	BOM compare	queries.tsv		no				no	open
+S3	op compare			no				no	open
+S1	netlist compare	PRIOR survey: reuse_report.txt	netgen-lvs	yes (prior)	netgen 100/100, kit wire-diff 75/100	GPL, run only		settled	ADOPT netgen-lvs
+S2	component models / libraries	PRIOR survey: libs_report_codex.txt, libs_report_pdf.txt, checkpoint/readymade	see pointer	yes (prior)	no better card for the three units			settled	KEEP own cards
+S2	curve digitizing	PRIOR survey: bench_report.txt	WebPlotDigitizer + 4 others	yes (prior)	0.18% median, 2.2% max	AGPL, run only		settled	ADOPT WebPlotDigitizer
+S2	curve fitting: tube	report section 1	8 fitters	yes	none beats the kit without a worse maximum			no	KEEP
+S2	curve fitting: diode/zener/BJT/JFET	report section 1	scipy + ngspice in the loop, datasheet2spice	yes	ngfit2.py: equal within noise on 13 parts, fixes the zener law	BSD		no	PROOF IN KIT COPY pending
+S2	curve fitting: opto / transformer			no				no	open
+S3	DC/AC/THD simulation	TOOLS.md	ngspice, PySpice, spicelib	ngspice in use		BSD		no	open
+S4	netlist to C++ (DK/WDF/state space)	GitHub, developer index, KVR	NDK-Framework, Melange, chowdsp_wdf, LiveSPICE, Halite, MAME netlist, analog-to-vst, valveforge (no generator yet), Cytomic (private)	no				no	open
+S4	profiling / benchmark			no				no	open
+S5	JUCE build templates	queries.tsv	Pamplejuce, JUCE-CMake-Plugin-Template	no				no	open
+S5	plugin validation and measurement	report section 5	pluginval, hph, pedalboard, Plugalyzer	yes (hph, pedalboard)	pedalboard H2..H5 equal gmk ear	hph MIT; pedalboard GPL-3, run only		no	partly
+S5	listening tests	queries.tsv	webMUSHRA and others	no				no	open
+all	evidence / repro tracking	PRIOR survey: reuse_report.txt (DVC)	sha256sum, DVC	yes (prior)	sha256sum 79/79			no	partly
+all	agent skills	npx skills find x10	analog-to-vst, shortwavlabs, sonic-skills, iPlug3	no				no	open
+all	MCP servers			no				no	open

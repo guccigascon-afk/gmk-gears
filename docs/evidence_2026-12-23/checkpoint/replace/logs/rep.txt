@@ -1,0 +1,8 @@
+record     rec-fixture-sealed
+file       /tmp/claude-0/s/965460109556/scratchpad/replace/dl/PerryLink__dsh-research-core/test/fixtures/valid-sealed.rep.json
+file sha256 52c81987a1a3bf731479bf236bcf4a5f8e83d9666fc7c756627cf8bebc5e752f
+manifest   dca3066c319f6fd8a56703a2e7f0ee259019358f3c771c1dc92bd9c64283ed47 (sha256)
+seal       recomputed OK
+snapshots  not checked (pass --objects <dir> to re-hash the stored bytes)
+issues     0 error(s) · 0 warning(s)
+RESULT     verified

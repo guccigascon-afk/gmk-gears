@@ -108,7 +108,33 @@ GUESS from names, descriptions and sizes only. Read before installing:
 - aklofas/kicad-happy spice (MIT); rolandzwaga/krate-audio testing-dsp-analysis (MIT); mcorbett51090/RavenClaude audio-dsp-engineering (MIT)
 Command form printed by the CLI: `npx skills add <owner/repo>`. No `npx skills add` was run.
 
-## Verdicts
+## 8. Solver / SIMD / oversampling (added on resume; scripts simd/, results logs/simd_*.txt, logs/os.txt)
+Method: copy of the CPU study v2 kernel; only its exp/log/atan are swapped (tkm.h). All built with g++ 13 -O3 -march=haswell -maes -mpclmul. Best of 5 interleaved rounds, machine load 2.4-4.4.
+Null = worst channel against the fully converged solver. A null is limited here by 32-bit output, so -140 means equal.
+
+| math library | licence | TR 1k -18 us | TR 15k 0 us | P1_OD2 15k 0 us | null dB (three signals) |
+|---|---|---|---|---|---|
+| shipped DSP | own | 17.74 | 42.06 | 45.15 | -152.2 / -32.2 / -24.6 (failed solves) |
+| hand-written | own | 5.70 | 13.81 | 14.06 | -140.4 / -140.6 / -137.9 |
+| Highway 76ba82a | Apache-2.0 or BSD-3 | 6.16 | 16.36 | 17.20 | same |
+| Eigen (gitlab head) | MPL-2.0 | 6.26 | 16.31 | 16.39 | same |
+| glibc libmvec (Linux only) | LGPL | 6.84 | 14.18 | 15.25 | same |
+| SLEEF 7623d6c | BSL-1.0 | 6.80 | 18.05 | 19.23 | same |
+| xsimd 45f13a7 | BSD-3 | 7.08 | 20.15 | 21.39 | same |
+| VCL2 6675774 (other run; hand 5.63/14.14/14.35) | Apache-2.0 | 5.87 | 15.77 | 16.86 | same |
+| Highway FastExp/FastLog/FastAtan (other run; hand 5.78/13.70/14.84) | same | 5.37 | 12.63 | 13.31 | -92.7 / -111.1 / -107.8 |
+
+- Accuracy, max relative error: hand 2e-14..8e-14, all libraries about 1e-16..4e-16.
+- ISPC 1.22 (apt, BSD-3): rejected. Its double exp/log/atan/pow are calls to scalar libm (`nm` shows them): 19-53 ns per 4 values against 3-6.
+- Small solve: kernel block elimination 36 ns for both channels including forming I+KJ; Eigen partialPivLu 6x6 twice 470 ns, solve only. Keep our own.
+- ARM: SIMDe 587e10c (MIT) compiles gmk_dk_tubes.h UNCHANGED for aarch64 (zig c++ 0.17.1; 13 changed lines in the runtime header). Under qemu: 0 failed solves, null -154 dB or better. Speed on real ARM NOT measured.
+- No library covers the whole kernel (tube law + Newton + state update). What libraries can take over: the 3 math functions (about 45 lines) and the ARM port.
+- MSVC not built.
+- Oversampling: hiir 10/4/3 against the kit FIR: delay 5.5 against 78.8 samples at 1 kHz (8.7 at 15 kHz, so not linear phase), 66 against 109 ns per sample, worst alias -160.6 against -154.5 dBc, both flat to 21.5 kHz.
+- Read, not run: RAMA (MATLAB code only), valveforge (its README says no general solver and no code generator yet), fastops (array API), fmath (no licence file seen), KFR (GPL-2 or paid).
+- KVR thread 620136: Cytomic has a private LTspice-netlist to C++ generator, not published. It names LiveSPICE and Halite as public ones.
+
+## Verdicts (sections 1-7 only; the current table is coverage.tsv)
 | Part | Best candidate | Tested | Net lines | Verdict |
 |---|---|---|---|---|
 | fit_curve diode/zener/BJT/JFET | scipy + ngspice as the model (work/ngfit2.py, own glue) | yes | about -135 | adopt after kit selftest passes with it |
