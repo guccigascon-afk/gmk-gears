@@ -6,7 +6,7 @@ lcapy	TRY	REJECT. Matches ngspice ac within 6e-08 dB; 3 planted netlist faults: 
 Hypothesis	TRY	not run. Next: wrap work/closedloop.py parameters in @given and compare with the 5 fixed seeds	queued
 pyloudnorm	TRY	REJECT by reading, not run: the kit has no loudness code, only one RMS-match line in abx, which feat/kit-diet removes; 0 lines deleted	done
 optuna / nevergrad	TRY optuna only	scipy is enough: joint fit 5.3 s, RC-stage gain error rms 2.95 to 0.30 dB (-0.36..+0.66), Ia median 2.68 to 2.94 %. optuna 41 s, gain rms 0.24 but Ig2 median 183 % (Ig2 was not in its cost). Fitted on the 100k rows only, the 220k rows stay 2.2 to 4.2 dB low, so use both blocks. Next: check card work/ef/joint.lib with gmk.py spice ac (not done)	done
-math_approx, lolremez, Sollya, casadi	TRY math_approx/lolremez	cheap exp/log for early Newton iterations; solver agent	queued
+math_approx, lolremez, Sollya, casadi	NO	README opened: BSD-3, tested mainly in single precision, "most" may be too coarse for double. The solver is double and already 3 to 4 times lighter. lolremez not run, same reason	closed
 llvm-mca	USE	installed (18); solver agent	queued
 RapidCheck / Catch2	COMPARE	not run; dsp-props (BSD-3) already has a block-split check. Next: only if dsp-props is rejected	queued
 schemdraw / netlistsvg	TRY one	only cloned (schemdraw 761f92d, netlistsvg d3518f1 MIT). Next: draw REDD47_R1.net with netlistsvg	queued
@@ -33,16 +33,16 @@ AnalogTapeModel JA solver (GPL-3)	NO for now	kit core already has a hysteresis o
 kfr, vdt, chowdsp_utils GPL modules	NO for now	Highway (permissive) already meets speed; reopen only if it fails	closed
 cmajor, ceres-solver, nlopt, osqp, soxr, r8brain, choc, Signalsmith linear, pffft, FFTConvolver, simdjson, boost multiprecision	NO	no gap in the kit needs them today	closed
 JAES 2021 Ising transformer model (Najnudel, 3 states / 5 parameters)	READ	Partly read. Its parameters were fitted to measurements on a Fasel inductor; needs vin/vout of a real part. Whether B-H curves can replace that is GUESS	done
-Holters & Zolzer DAFx-16 JA	READ	not read: dafx.de reset the connection. Next: https://dafx16.vut.cz/dafxpapers/08-DAFx-16_paper_10-PN.pdf	queued
-ADAA in the state update (Holters DAFx-19)	READ, then TRY	not read, not tried: dafx.de reset the connection. Next: the hsu-hh.de copy, then P1_OD2	queued
-wdf_compiler (DAFx26 paper 23)	READ	not read. Next: https://dafx26.mit.edu/assets/papers/DAFx26_paper_23.pdf	queued
+Holters & Zolzer DAFx-16 JA	LATER	PDF opened, not read in full (sha256 4d31dc6e): core parameters come from literature or a measured inductor. We have no B-H data for the Carnhill or OEP cores	closed
+ADAA in the state update (Holters DAFx-19)	NO for P1_OD2	journal version opened (mdpi 2076-3417/10/1/20): input must be scalar or very low-dimensional. It calls K_u = 2 possibly reasonable and larger K_u infeasible; P1_OD2 couples several nonlinearities. Option for a stage with one or two	closed
+wdf_compiler (DAFx26 paper 23)	NO	PDF opened (sha256 8864f3f0): written in Jai, which is not public; no netlist input yet; its nonlinear library has a triode but no pentode or transformer	closed
 CoreAudioML / RTNeural / GRU-4 make-up (DAFx20in22 paper 35)	LATER	needs recordings of a real unit; none available	open
 Perfetto / Tracy	LATER	RTSan answers the allocation question first	open
 uiCA, asm-differ	LATER	only if llvm-mca is not enough	open
 RapidCheck block sequences	DONE	blocks 1..4096 differ by at most 1.2e-7 in DawDreamer, 0 without a host: no block-size fault	done
 hooks (lock tests, compact, stop)	LATER	CLAUDE.md already reloads the ledger after compaction; locking test files now would stop the TDD work in progress; do with M2	open
 mull, mutmut	TRY one with M2	mutation testing of the gates; kit has its own audit-mutate to compare	open
-trailofbits skills, gstack	READ	c8b8821 cloned, licence CC-BY-SA-4.0, both named plugins exist, contents not read. Next: read dl/trailofbits_skills/plugins/{differential-review,mutation-testing}	queued
+trailofbits skills, gstack	LATER	plugin list read; contents of the plugins not read. Nothing in M3 or M4 needs them	closed
 AFL++, bloaty, clap-validator, melatonin_test_helpers, pamplejuce	NO for now	no CLAP; pluginval and the NaN/reset tests come first	closed
 V4: Capped-Step / New-Iterate Newton (DAFx-15) for V-STRIP X	NO	wrong cause: 0 failed solves, ngspice is silent too; missing effect is B-E breakdown in MP573. See vsx_recovery/README.md	done
 V4: Capped-Step Newton for rude_tube #37	NO	cause was the iteration cap in bridge.py; removed in kit fix/solver-converge, 13 configs x 8 points: 0 failed solves	done
@@ -51,10 +51,10 @@ V4: mark all open coverage rows exhausted = yes	NO	a row closes after 2 rounds w
 V4: HART does not exist	WRONG	HART was run here on the Rude Tube engine and caught 3/3 planted faults (report.md)	done
 V4: SINTEF/PHSI	NO for now	MIT, README read. Needs observed trajectories; fitted on ngspice+Chan output it can only return the Chan assumption. Reopen with a measured transformer	closed
 V4: Chan core, Sowter 1987 material table	LATER	candidate for M3 (TS500 T2 placeholder) and MP573 T2_SAT; paper not opened here	open
-V4: PolyADAA (DAFx26)	READ	memoryless only, no licence file; P1_OD2 has state. Paper not read	queued
+V4: PolyADAA (DAFx26)	NO	memoryless only, no licence file; P1_OD2 has state. Paper itself not opened here	closed
 V4: AA-IIR with compensation, cubic AA-IIR	NO	V4 itself reports both as harmful or useless with state; papers not read here	closed
 V4: jatinchowdhury18/ADAA, libadawata, WDF ADAA	NO	memoryless or single-root nonlinearity; P1_OD2 is several coupled ones	closed
-V4: float64 ADAA rule, re-prime on parameter change	CHECK	TS500 CubicAdaa.h: check in M3	queued
+V4: float64 ADAA rule, re-prime on parameter change	DONE	TS500 CubicAdaa.h: F1, F2, state and quotient are all double, with an integral for close arguments; only the 3-tap FIR after it is float. RawBlocks.h re-primes when a branch is switched on	done
 V4: DEVpnjlim	NO	solver has 0 failed solves without it	closed
 V4: pdf-mcp	NO	pages are already rendered with pdftoppm and read as images	closed
 V4: spicebridge, SpiceMCP, ngspice-mcp	NO	gmk drives ngspice directly from the locked netlist; a server adds a second path. Not run	closed
@@ -71,3 +71,6 @@ V4: Princeton MagNet, FEMM matlib, Lundahl, N35A002F, McLyman ch.2	LATER	no Carn
 V4: vactrol sheet, LA-2A DAFx-12 paper, InstaShadow (GPL-3)	LATER	for an opto gear; none is open	open
 V4: jaes_ferromag	NO	V4 reports demo WAV files only, no code	closed
 V4: TinyFish / Apify / Bright Data ranking	NOTED	not checked here. A page that refuses automated access is not to be worked around	done
+V4.2: VEBO = 5.0 V for BC550C and 2N6488	ACCEPTED as the lower bound	onsemi BC550 (sha256 72b4657a) and 2N6487/D (8288c8c4): both absolute maximum ratings, not breakdown voltages. The real breakdown voltage is still unknown; 6 to 9 V has no source	used in M4
+V4.2: Capped-Step withdrawn, HART corrected, VTB1847 and measured DCR kept	AGREED	same as the answers to V4	done
+V4.2: LICENSE file missing in both public repos	TRUE	GitHub reports no licence for either. Without one, others get no right to reuse the code. The owner chooses	open
