@@ -1,0 +1,35 @@
+# Tube grid current and pentode fit — implementation plan
+
+Goal: the kit can fit a pentode from datasheet curves, and a tube grid no longer pushes a false DC bias into the circuit. Then rude_tube uses both.
+Spec: `gearmodkit/STATE.md` §0c/§0e and `gearmodkit/kit/AGENTS.md`. Measured facts below were taken on 2026-12-23 on this machine.
+
+Facts:
+- Grid law `ISG*(exp(Vgk/(NG*VT))-1)` with the proxy ISG=1e-6 sources up to 1 uA out of every negative grid. rude_tube V3 (two E88CC grids, R10 = 1M) idles at V3_G = +2.000 V instead of about 0 V; with ISG=1e-9 it is +0.002 V and V3_P moves 114.3 -> 146.8 V.
+- TRIODE cards already support GG/XI/CG (Dempwolf & Zoelzer DAFx-11 eq. 11): Ig = GG*(ln(1+exp(CG*Vgk))/CG)^XI. It is one-sided, so it has no reverse leakage. PENTODE cards do not support it.
+- `fit_curve.py` has verify --kind pentode but no `pentode` fit command.
+- `gearmodkit/fixtures/ef86_curve/EF86_curves.csv`: the six rows Vg1=-3.5, Vg2=140 are copies of the Vg1=-3.0 rows. The corrected currents (mA) for Va 15,25,35,45,55,65 are 0.6449, 0.7853, 0.8485, 0.8885, 0.8916, 0.9013.
+
+## Global Constraints
+- Strict TDD: watch every new test fail for the right reason before the fix. Never loosen a threshold, skip or delete a test.
+- Cards without GG must give bit-identical results to today (engine, ngspice deck, emitted C++).
+- Runtime source is `gearmodkit/kit/templates/dk_rt/*.h`; never hand-edit `templates/gmk_dk_runtime.h`: run `python3 -I gearmodkit/kit/tools/bundle_runtime.py`. After any kit file change run `python3 -I gearmodkit/kit/tools/gmk.py manifest --update`.
+- C++17, header only, no allocation/lock/exception on the audio path, `-Wall -Wextra -Werror` clean.
+- Register every new test in `gearmodkit/kit/tools/gmk/selftest.py` next to its neighbours. Tests finish in about a minute.
+- No model name, person name or e-mail in code, comments or commits. Do not create new .md files. Do not touch STATE.md / HANDOFF.md / NEXT_AGENT_PROMPT.md (the controller edits them).
+- Never invent data. A parameter without a measurement keeps the word PROXY and its source.
+- Do not push. Do not touch `main`. Commit messages end with:
+  Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01CYuYe3MLANfSyq6qSJPumU
+
+## Task 1: PENTODE grid current GG/XI/CG, and a warning for false grid bias
+Files: `kit/tools/dk_engine.py`, `kit/tools/gmk/spice.py`, `kit/tools/gmk/dk/{common,emit,setup}.py`, `kit/templates/dk_rt/*.h` (device kind 9), new test `kit/tests/test_tube_grid_current.py`.
+1. PENTODE accepts optional GG, XI, CG with the same meaning, defaults and precedence over ISG as TRIODE (reuse the triode code path or helper; do not duplicate the formula if a shared helper is natural). It must work in: Python DK engine (current and Jacobian), voltage limiting, the ngspice deck, `dk emit` / runtime C++ (scalar, SIMD and stereo paths, interleaved tube evaluation if it covers pentodes), and `dk match` / ignored-parameter reporting.
+2. In `dk op`, `dk thd`, `dk bridge`, `dk partition` and `dk verify-cpp`: print one `WARN` line naming the tube, the grid node voltage error and the card parameter when, at the operating point, the reverse saturation current of an ISG grid (Vgk < 0) moves that grid by more than 10 mV compared with the same circuit without that reverse current. Say what to do: use GG/XI/CG, or a smaller ISG. Exit code is unchanged.
+3. Tests: (a) pentode Jacobian equals finite differences with GG on; (b) DK `thd` equals `spice thd` with GG on, grid driven positive (gain within 0.1 dB, each harmonic above -90 dBc within 1 dB); (c) C++ null against the Python oracle <= -120 dB with GG on, mono and stereo; (d) a circuit with a 1M grid leak and ISG=1e-6 prints the WARN and the DC error is about 1 V per uA, with GG it does not warn and the grid is within 10 mV of 0; (e) a card without GG emits the same numbers as before the change.
+
+## Task 2: `fit_curve.py pentode`
+Files: `kit/tools/fit_curve.py`, `kit/tests/test_fit_pentode.py`, `kit/tests/test_m2_curve_pentode.py` and `fixtures/ef86_curve/EF86_curves.csv`.
+1. Correct the six fixture rows listed in Facts, add a comment line in the CSV saying what was wrong, and let `test_m2_curve_pentode.py` follow the data (the default 10 % threshold must still FAIL: the real maximum is 25.99 %, median 2.60 %).
+2. Add `python3 -I fit_curve.py pentode <data.csv> --name T_NAME --src SRC_ID [--source TEXT] [--vg2 MIN:MAX] [--verify-spice]`. It fits MU EX KG1 KP KVB to the Ia rows by least squares on log current ratio, then KG2 to the Ig2 rows with the other parameters fixed (no Ig2 rows: say so and stop with rc 1, never guess). Rows with Vg3 != 0 are skipped and counted. `--source` keeps only the rows whose source_curve contains TEXT. It prints the card with a `* gmk: UNVERIFIED src=... range="..."` line (real ranges, point count, median and maximum error for Ia and Ig2).
+3. When the CSV mixes sources that disagree (same Vg1 within 0.03 V, same Vg2, Va within 3 V, at least 10 pairs, median ratio off by more than 10 %) print one WARN line per pair of sources with the ratio.
+4. Tests: recover known parameters from synthetic data within 1 %; the EF86 fixture fit has median Ia error <= 4 %; `--source` and `--vg2` filter; missing Ig2 fails with one clear line; the disagreement WARN appears on a synthetic two-source file and not on a consistent one.

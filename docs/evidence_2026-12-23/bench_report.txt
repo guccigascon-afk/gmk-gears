@@ -1,0 +1,88 @@
+# Bench: curve digitizers and tube model fitters (2026-12-23)
+B=/tmp/claude-0/s/965460109556/scratchpad/bench. No git repo was edited. venv: B/venv (numpy scipy opencv-headless pillow pymupdf matplotlib plotdigitizer pandas pyyaml).
+
+## A. JJ E88CC p2 raster crop (B/jjr.png = page at 3x, offset 860,390)
+Truth: the PDF's Bezier paths (B/score.py, reuses dt/jjcmp.py). Error = vertical relative Ia error, Ia>1 mA.
+Calibration px (B/common.py): x0=51.009, x150=668.925, y5=531.399, y20=78.442. Per-curve boxes and label masks are in common.py, read by eye.
+Commands: `venv/bin/python drive.py atom|qbfs|huang|thu`, then `venv/bin/python score.py out/<name>.csv`.
+
+| tool | commit, licence | needs | variant | series | median % | max % |
+|---|---|---|---|---|---|---|
+| atomisticskills general-plot-digitizer | 5a870a58 2026-12-09 MIT | agent-written metadata.json, or GOOGLE/OPENAI key | whole plot | 21 points on one grid line | no scorable points | - |
+| same | | | box per curve, --allow-black, text masks | 6 (Vg-2, -4 lost) | 1.27 | 743 |
+| quantumbfs digitize-plots (engine PlotDigitizer LGPL-3.0+) | 5b2a706 2026-08-29 MIT | manual 2+2 refs; one curve per run | whole | 1 | 1.17 | 69 |
+| same | | | box whited out per curve | 7 | 15.2 | 942 |
+| huangjn58 scientific-plot-digitizer | 165b2b3 2026-05-21 MIT | manual calibration JSON | whole, dark mode | 1 | 18.2 | 730 |
+| same | | | ROI per curve | 7 | 33.6 | 743 |
+| rimagination thu-digitizer (digitize_line_chart.py) | 4fe39cb 2026-12-21 MIT | manual anchors, one colour per series | sample | 7 | 42.8 | 705 |
+| same | | | continuity | 7 | 8.95 | 695 |
+| WebPlotDigitizer `run`, algorithm curves | 78cfbf8 2026-12-19 AGPL-3.0 | seed point per curve | whole plot box | 7 | 0.18 | 2.2 |
+| same | | | box per curve | 7 | 0.17 | 2.6 |
+
+Failures, verbatim:
+- atomistic per box Vg-2: "Extracted 1 points ... Very few curve pixels (1 points). Try higher --tolerance or --upscale 2 / Error: Pixel-to-data transformation failed".
+- quantumbfs on a truly cropped image: "plotdigitizer.py: error: argument --location/-l: expected one argument" (negative calibration pixel), hence whiting out instead.
+- None of the four separates same-colour curves from a same-colour grid; max errors are jumps onto grid lines.
+- Not tried: extra flags beyond those listed; thu's other candidate scripts and its PDF vector inspector (read: it is routing only, extracts nothing).
+WPD specs: out/wpd/{whole,perbox}.json; `node ../dt/WebPlotDigitizer/scripts/digitize/cli.js run <spec> --out <dir> --export csv`.
+
+## A2. Hard scans
+### Philips E88CC page C (PDF p28): completes
+1. `cli.js prepare E88CC_Philips.pdf --pages 28 --scale 4.1667 --out hard/e88`
+2. PIL: rotate ROTATE_270, crop (180,100,1800,1190) -> hard/e88rot.png
+3. threshold <128, MaxFilter(5) then MinFilter(5) (removes 2-3 px grid, keeps curves) -> hard/e88open.png
+4. hard/mk.py writes noig.json: manual axes x1(95.6,991)=0 x2(1506.1,992.7)=300 y1(95.6,991)=0 y2(96.3,56.7)=20, algorithm curves, distance 120, ignoreGrid false, seeds (x,911)
+5. `cli.js run noig.json --out r_open --export csv`; `venv/bin/python -I cmp.py r_open/*.csv`
+Result (13 s run): 357/375 reference points covered; dVa at equal Ia median 0.15 V, p95 0.42, max 0.7 V; Ia rel (>1 mA) median 0.45 %, p95 2.05, max 3.5 %. The reference CSV is the team's own script, so this is agreement, not truth.
+Without step 3: ignoreGrid true covered 2/375; false covered 0/375.
+`draft --clean` on e88rot.png: "clean: nothing to do", tick labels misread ("750200"), so axes must be manual.
+### Philips EF86: not run
+Local EF86_Philips.pdf is the January 1970 edition: 4 pages of tables, no curves. The CSV's source (roehren-museum.de) is refused by the proxy (403); not fetched another way. WPD `prepare` also renders its CCITT 1-bit pages blank (pixel range 255..255); pymupdf renders them. Mullard EF86 pp4-7 has curves but no reference: not run.
+
+## B. EF86 fit
+CSV: 216 Ia rows, 50 Ig2 rows. Conversion fit/mkutd.py -> ef86_all.utd / ef86_clean.utd.
+The .utd format needs Is on every row; the CSV has Ig2 only at Va=250, so Is was interpolated against Vg1 per Vg2 (log-linear extrapolation below range) and held constant in Va. This is an approximation.
+Outliers (6): Vg2=140, Vg1=-3.5, Va=15..65 (1.0917 1.1719 1.2708 1.3317 1.3909 1.4008 mA): a copy of the -3.0 V curve. Other possible suspects, NOT removed: Vg2=100 Vg1=-3 Va=355..485 (step 0.187 -> 0.27..0.29).
+Command: `python fit_utd_model.py -m derk -o x.cir ef86_clean.utd` (ran, 2 s); scoring fit/eval.py imports the same functions.
+CLI loss is absolute mA^2 on Ia and Is.
+
+Relative |Ia error| %, median / p95 / max. Columns: fitted on; scored on.
+| model | all; all (216) | all; clean (210) | clean; all | clean; clean |
+|---|---|---|---|---|
+| Koren card (kit models.lib, not refitted) | 2.60/22.8/52.12 | 2.48/20.1/25.99 | - | - |
+| derk | 1.17/40.8/65.65 | 1.12/40.7/65.65 | 1.24/25.7/47.25 | 1.16/19.5/35.18 |
+| derke | 2.88/43.0/54.01 | 2.77/41.2/54.01 | 2.97/27.0/53.77 | 2.83/20.0/30.57 |
+| derk-se | 1.16/40.8/65.74 | 1.12/40.8/65.74 | 1.18/26.3/48.68 | 1.12/19.8/36.21 |
+| derk, relative loss (my scipy, not the tool) | - | - | 1.64/15.3/48.92 | 1.59/11.7/30.84 |
+| derke, relative loss (same) | - | - | 2.86/12.5/51.38 | 2.83/11.2/28.42 |
+Ig2 on the 50 real points, median/max %: card 8.7/33.8; derk (clean) 6.5/89.3; derke 6.4/85.9; derk-se 6.7/90.4; relative-loss derk 17.4/61.5, derke 86.6/243.
+Verdict: derk and derk-se beat the card on median, no Reefman fit beats its 25.99 % max on the same 210 points. Worst derk points are low current (Vg2=100 Vg1=-3; Vg2=140 Vg1=-4), about 0.07 mA.
+ngspice check of the emitted derk subckt at 3 points matched Python to 4 digits.
+The parser takes only 8-column rows; 9-column uTracer6 files (grid current) would be silently skipped.
+
+### VTSpicer (MIT, e42afd6 2026-09-26): runs headless
+`node fit/vts.mjs` imports lib/tube.js fitToTargets. Units are AMPERES (first run in mA was wrong; vts2.log is from that mistake, ignore). Started from tool defaults, MU=38, 5 restarts, plate+screen.
+| formula | clean fit, clean score Ia median/p95/max | Ig2 median/max | time |
+|---|---|---|---|
+| koren | 2.29/66.1/80.0 | 4.0/35.5 | <1 s |
+| karpov | 2.61/19.3/32.4 | 4.2/100 | 16 s |
+| ridge | 3.18/38.4/73.8 | 5.0/63.2 | 80 s |
+Full table: fit/vts.log.
+
+### Reefman ExtractModel 4 (read via Firecrawl; container curl is refused for dos4ever.com)
+- Page: https://www.dos4ever.com/uTracer3/uTracer3_pag14.html ; installer link https://www.dos4ever.com/uTracer3/ExtractModel4.msi (listed, NOT downloaded or run)
+- Manual https://www.dos4ever.com/uTracer3/EM4_Examples.pdf ; theory https://www.dos4ever.com/uTracer3/EM4_Theory.pdf
+- OS: Windows .msi; manual also says cmd window "or an XTerm under Linux" (only the .msi is linked). Needs gnuplot. Fortran. No licence statement found on page, manual or theory.
+- Input: .utd files (uTracer3 or 6; uTracer6 adds a grid current column) plus a .ini.
+- Grid current: model DerkG, triodes and approximately pentodes; not beam tetrodes.
+- Published parameters for EF86/6AS6/E88CC/12AX7/12AU7: none found in page text, manual or theory (PF86 appears as figures only; numeric "tables" the scraper makes from figures are not data). The LTspice library inside the .msi was not inspected.
+
+### Measured .utd data found (https://github.com/audio-projects/tube-models/tree/HEAD/src/test-assets, 618a459, no LICENSE file)
+ECC81, ECC82, ECC83 (155-186 rows, Is=0), pf86_triode (217 rows, triode-strapped; already in gmk as PF86_triode_utracer.csv). No 6AS6, E88CC or pentode-mode EF86/PF86. GitHub code search for the .utd header: 17 files, these two repos only. https://audio-projects.us/tube-models/ may hold more uploads: not checked.
+Koren triode fit (fit_utd_model functions, B/trio.py), median/max %: ECC81 1.00/27.9, ECC82 0.80/75.0, ECC83 1.87/65.2, PF86 triode 0.85/14.2.
+
+### Other fitters seen (not run)
+- Tube-Models (web, .utd upload): https://audio-projects.us/tube-models/ , https://github.com/audio-projects/tube-models
+- Koren triode Python: https://github.com/drabastomek/tube_ltspice
+- Bill Elliott parameter finder, described at https://www.normankoren.com/Audio/Tube_params.html
+- uTracer Amp Designer Suite (design aid): https://boffin.nl/tubes/utad.html

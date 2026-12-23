@@ -1,0 +1,317 @@
+# Source run, 2026-12-23
+
+Full log (queries, URLs, quotes): results.tsv. Downloaded copies: ds/, img/. Repos were not modified.
+
+Notes: similar parts are labelled as such. Quotes come from scraped or downloaded pages; search-summary claims were not counted as FOUND. Some rows share queries. Local rows (grep/project) have no web queries.
+
+## MP573 (18 rows)
+
+### PAD89 : FOUND
+Q1,Q5=BC550C; Q6=2N6488; MJE15032C/BD139C/BC850C not in netlists (sources/ files only; BC850C also in spice/models.lib)
+
+- Quote: 'Q6    NPN      2N6488   C=A2_OUT B=A2_E5 E=A2_E6' (R1 line 116)
+- Source: mp573_gate/netlist/MP573_R1.net, R2.net
+- Feeds: netlist check: three planned datasheet parts are not netlist parts
+
+### PEAA6 : BLOCKED
+no project_search tool in this session
+
+- Quote: -
+- Source: -
+- Feeds: -
+
+### P79B3 : NOT FOUND
+threads located (64044, 33492, 40529, 82935, 91993); no new measured value in 64044
+
+- Quote: -
+- Source: https://groupdiy.com/threads/setup-sound-skulptor-mp573.64044/
+- Feeds: -
+
+### P2C7D : NOT FOUND
+no MP573 build or measurement thread on diyaudio
+
+- Quote: -
+- Source: (search results)
+- Feeds: -
+
+### P60CA : NOT FOUND
+only a measurement procedure (1 kHz 0.5 VAC in, max no-clip out); no numeric results seen
+
+- Quote: -
+- Source: https://gearspace.com/threads/801124 (board/diy-.../801124-sound-skulptor-mp573.html)
+- Feeds: -
+
+### P8454 : FOUND
+builder DC points A-L, two units. Low: A2.6 B4.1 C22.6 D13.6 E2.1 F12.9 G1.0 H4.0 I0.4 J3.5 K22.9 L2.9; High: 2.6,4.1,22.5,13.5,2.1,12.9,1.0,4.1,0.4,3.5,22.7,3.0
+
+- Quote: thread 101 (Dolbah, 2021): 'TP1 = 1,3 VAC ... output transformer yellow wire: 49,3 VAC' for a 2.0 VAC signal (high unit; gain switch setting NOT stated)
+- Source: https://www.soundskulptor.com/forum/index.php?topic=101.0
+- Feeds: targets.tsv: two extra DC sets (spread); gain anchor unusable without switch position
+
+### P495A : NOT FOUND
+-
+
+- Quote: -
+- Source: (search results)
+- Feeds: -
+
+### P9D86 : NOT FOUND
+no numbers
+
+- Quote: -
+- Source: gearspace 801124, 956044
+- Feeds: -
+
+### P8DA6 (audiosciencereview) : FOUND
+no ASR/Tape Op test. SOS bench (already in project manifest S018): max input +20/+17/+3 dBu at 1k/50/20 Hz; BW +-1 dB 10 Hz->40 kHz at max gain
+
+- Quote: 'maximum input at 50Hz is a reasonable +17dBu, while it's only +3dBu at 20Hz' (SOS body text; no distortion criterion stated)
+- Source: https://www.soundonsound.com/reviews/sound-skulptor-mp573-lunchbox
+- Feeds: T1_SAT check (KNOWN, not new)
+
+### P8DA6 (groupdiy/bench) : FOUND
+MP573 output impedance 66 ohm at 1 kHz (measured by JPK, exact unit); VTB1847 DCR 8.2/6.9/21.9/21.8; VTB9045 25.5/25.5/135.8/135.4 (topic 101)
+
+- Quote: 'The real output impedance at 1kHz (just measured) is 66 ohms.' (topic 536 reply #1); 'Yellow-Orange : 8,2 ohms Red-Brown : 6.9 ohms Blue-Green : 21,9 ohms Violet-Black : 21,8 ohms' (topic 101)
+- Source: https://www.soundskulptor.com/forum/index.php?topic=536.0
+- Feeds: output-Z anchor (new); T1_DCR/T2_DCR confirmation
+
+### P8E5B : NOT FOUND
+no patent for MP573 or the Neve topology identified (US3530392A appeared; assignee not checked, not attributed)
+
+- Quote: -
+- Source: (search results)
+- Feeds: -
+
+### P1B0A : FOUND
+MJE15032 (NOT the 'C' suffix, which no source defines): hFE min 70@0.5A,5V; 50@1A; 10@2A; fT min 30 MHz
+
+- Quote: '(IC = 0.5 Adc, VCE = 5.0 Vdc) 70' ; 'Current Gain - Bandwidth Product ... 30' (p.2, Rev.7 Dec 2024)
+- Source: https://www.onsemi.com/pdf/datasheet/mje15032-d.pdf
+- Feeds: models.lib only if the part is ever used
+
+### P45F3 : NOT FOUND
+no 'BD139C' grade. Similar part: ST BD139-16 hFE 100-250, -10 63-160 (150 mA, 2 V)
+
+- Quote: 'BD139-10 63 160 / BD135-16/BD139-16 100 250' (ST hFE groups table)
+- Source: https://www.st.com/resource/en/datasheet/bd139.pdf
+- Feeds: none until the suffix is identified
+
+### P630A : FOUND
+hFE(C) 420-800; fT 300 MHz typ; Cob 3.5 typ/6 max pF; NF 1.4 typ/3 max dB (30-15000 Hz row)
+
+- Quote: 'C ... 420 ~ 800' ; 'Cob Output Capacitance ... 3.5 6.0 pF' ; 'BC550 1.4 3.0' (p.2)
+- Source: https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf
+- Feeds: BC550C .model sanity (BF, CJC, noise)
+
+### PFE73 : FOUND
+BC850C hFE 420/520/800; Cc 2.5 pF typ; fT min 100 MHz; NF max 4 dB (already a local copy in sources/ds)
+
+- Quote: 'BC849C; BC850C 420 520 800' ; 'collector capacitance ... VCB = 10 V; f = 1 MHz - 2.5 - pF'
+- Source: https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/BC850_NPN%20BJT_Nexperia.pdf
+- Feeds: BC850C model (part not in netlist)
+
+### PEA3F : FOUND
+VTB9045: ratio 1+1:2+2, DCR 24+24:130+130 (guide) / 25 per primary,140 sec (Woods); THD ~0.042 % (20 Hz, -50 dBu, per Woods text); ~2 dBr HF rise at 22 kHz. No inductance/leakage published
+
+- Quote: guide: 'DC Coil Resistances: P1+P2:S1+S2 = 24+24:130+130 (Ohms)'; Woods: 'approximately 0.042% for the VTB9045' and 'approximately 2dBr at 22kHz for the VTB9045' (Results; secondaries in series 1:4)
+- Source: https://www.barryrudolph.com/recall/manuals/carnhill_design_guide.pdf ; https://eprints.hud.ac.uk/id/eprint/35000/1/FINAL%20THESIS%20-%20Louis%20Woods.pdf
+- Feeds: T1 LF THD and HF FR check; T1_DCR
+
+### P00F4 : FOUND
+VTB1847: gapped, ratio 1+1:1.7+1.7, DCR P1:P2:S1:S2 = 6:6:20:20 (approx.). No inductance under DC, no leakage
+
+- Quote: 'DC Coil Resistances: P1:P2:S1:S2 = 6:6:20:20 (Ohms) All values are approximate' (guide, VTB 1847 page)
+- Source: https://www.barryrudolph.com/recall/manuals/carnhill_design_guide.pdf
+- Feeds: T2_DCR nominal; T2_LM stays FIT
+
+### P3FC5 : FOUND
+maker spec: max out +27 dBu; gain 0..+70 dB (+76 in 300 ohm); EIN -126.5 dBu (Zin 0, 0-30 kHz); FR <1 dB 10 Hz-50 kHz (+40 dB, Zin 150); THD <0.008 % (1 kHz,+40 dB)
+
+- Quote: spec table: 'EIN | Zin=0Ω Bandwidth=0-30kHz | -126.5dBu'
+- Source: https://www.soundskulptor.com/en/mic-preamps-di/1-mp573-microphone-preamplifier-for-the-500-series.html
+- Feeds: noise anchor (EIN not found in project .md/.tsv); FR/THD/max-out already used
+
+## Rude Tube / REDD.47 (18 rows)
+
+### P2B22 : FOUND
+files per keyword: EF86 36, E88CC 28, 9970 7, 9980 7, V2 12, NFB 11, LPF 9, BLOCKED 7, DIYRE 7, BOM 10, A83B 6, A92B 6
+
+- Quote: file counts only; the EMI manual is already a local source (DECISIONS.md lines 13, 33)
+- Source: rude_tube_proj_src/
+- Feeds: index of prior knowledge
+
+### P1572 : BLOCKED
+no project_search tool in this session
+
+- Quote: -
+- Source: -
+- Feeds: -
+
+### PC0B3 : FOUND
+description/features only; NO measurements. Says no negative feedback (check against project's R8/R9 local NFB)
+
+- Quote: 'line-level, valve distortion unit based on the vintage REDD 47' ; 'No negative feedback'
+- Source: https://wiki.diyrecordingequipment.com/projects/rude-tube-distortion-effect/
+- Feeds: topology check, no numeric anchor
+
+### P3783 : FOUND
+Sowter-supplied measurement of one 9970 (donor T1): DCR 23.4 / 1635 ohm, L 13.06 H (conditions not stated)
+
+- Quote: 'Brian Sowter kindly gave me the measurements of the 9970 transformer: 23.4R primary; 1635R secondary, 13.06H.'
+- Source: https://groupdiy.com/threads/redd-47-preamp-redd-eq.67537/
+- Feeds: donor R1 T1_DCR_P/S, T1_LM (not R5's Sowter 3528)
+
+### P7D84 : NOT FOUND
+no measurement in results
+
+- Quote: -
+- Source: https://www.diyaudio.com/community/threads/ef86-mic-pre-modulation-redd-e-barbour.268063/ (not opened)
+- Feeds: -
+
+### P2468 : NOT FOUND
+no numbers
+
+- Quote: -
+- Source: gearspace 1113032 (not opened; tube-swap thread)
+- Feeds: -
+
+### PFFFE : FOUND
+prototype RMAA: FR 40 Hz-15 kHz +1.44/-1.84 dB, noise -93.1 dB(A) (reference level not stated; measured BEFORE the input-transformer wiring fix of post #131, Feb 2012). THD never given as a number
+
+- Quote: 'Frequency response (from 40 Hz to 15 kHz), dB +1.44, -1.84, Noise level, dB (A) -93.1.' ; #131: 'for a distortion box quite good THD figures' ; 'overall gain is around 20dB or so' (guess)
+- Source: https://groupdiy.com/threads/the-rude-tube.45502/page-4 (posts #113, #131)
+- Feeds: weak sanity check only
+
+### PA5A8 : FOUND
+CHANDLER recreation, not EMI/Rude Tube: -3 dB 7 Hz/40 kHz; 0.05 % THD (-50 in,+4 out) to 0.15 % (-34 in,+20 out); 0.25 % at +12 dBu -> 3 % at +15 (min gain); max gain 54.1 dB
+
+- Quote: '0.05 percent THD, rising to 0.15 percent THD with a -34dBu input delivering +20dBu' ; 'maximum achievable gain was 54.1dB'
+- Source: https://www.soundonsound.com/reviews/chandler-limited-redd47
+- Feeds: donor-family plausibility only
+
+### P30EE : FOUND
+no dBu sweep. Datasheet A.F. table (Ra 100k,Rg2 390k,Rk 1k): Vb 400..150 V -> gain 140..110, Vo 85..27 Vrms at dtot 5 %. Ra 220k table gain 210..147; triode tables rated at Ig=0.3 uA
+
+- Quote: 'Output voltage (Ig=0.3μ A)' (triode tables); dtot 5 % columns (p.2-4, Jan 1970)
+- Source: https://frank.pocnet.net/sheets/010/e/EF86.pdf
+- Feeds: V1/donor EF86 curve+THD check; grid-current onset anchor
+
+### P50CD : FOUND
+E88CC triode THD 0.094 %, H2 -61.50 dB, H3 -110.06 dB at 10 Vrms into 100k; separate ECC88 line stage 0.03 % at 1 kHz 1 Vrms (different circuit, with local NFB)
+
+- Quote: 'Total Harmonic Distortion at 10Vrms output into 100kΩ'; row 'E88CC | 0.094 | -61.50 | -110.06'; 'gemessener Klirrfaktor von ... 0.03% für eine ... ECC88 ... bei 1 kHz und einer Ausgangsspannung von 1 Veff'
+- Source: https://mvaudiolabs.com/tubes/tube-data-library/ ; https://www.jogis-roehrenbude.de/Leserbriefe/Rabus-VV/linev/linev.htm
+- Feeds: E88CC model H2 check (need their operating point from the measurement-setup page first)
+
+### PDE28 : NOT FOUND
+no THD figure at 20 Hz for 9970
+
+- Quote: -
+- Source: https://www.sowter.co.uk/specs/9970.php
+- Feeds: -
+
+### P64DE : NOT FOUND
+no THD or leakage figure for 9980
+
+- Quote: -
+- Source: https://www.sowter.co.uk/specs/9980.php
+- Feeds: -
+
+### P0AC6 : NOT FOUND
+GB895782A (tried earlier in search_log S009/S010) is an ELECTROLUX refrigeration patent, not REDD. No REDD.47 patent found
+
+- Quote: '895,782. Refrigerating. ELECTROLUX Ltd.' (abstract)
+- Source: https://patents.google.com/patent/GB895782A/en
+- Feeds: drop S009/S010 target
+
+### PFEF2 : FOUND
+Va 250, Vg2 140, Vg1 -2.2 V: Ia 3.0 mA, Ig2 0.6 mA, S 2.2 mA/V, mu g2g1 38, Ri 2.5 Mohm
+
+- Quote: typical characteristics table p.2
+- Source: https://frank.pocnet.net/sheets/010/e/EF86.pdf
+- Feeds: curve_EF86 targets (project already holds an EF86 Philips PDF)
+
+### PCDCB : FOUND
+Vba 100, Vbg +9, Rk 680: Ia 15 mA, S 12.5, mu 33; 'start of grid current' row 0.75 (conditions ambiguous, block context); -Ig max 0.1 initial/1 end uA
+
+- Quote: 'Start of grid current Vg 0.75 VRMS' ; '-Ig max. 0.1 (initial) max. 1 (end of life) µA' (p.2, Dec 1968)
+- Source: https://frank.pocnet.net/sheets/009/e/E88CC.pdf
+- Feeds: E88CC grid-current bound
+
+### PC74A : FOUND
+1:7 (35 % tap); L typ 15 H; DCR 26.3 ohm / 1.62 k; -3 dB 5 Hz-50 kHz (600 source, 50k); max +24.4 dBu at 50 Hz
+
+- Quote: 'PRIMARY INDUCTANCE (Typical) 15 H' ; 'MAX LEVEL at 50 Hz +24.4 dBu'
+- Source: https://www.sowter.co.uk/specs/9970.php
+- Feeds: donor R1 T1_LM (vs measured 13.06 H), DCR, T1_SAT
+
+### P8CC2 : FOUND
+7:1+1; L typ 220 H; DCR 580 / 41 ohm; -3 dB 5 Hz-100 kHz; max +33 dBu at 50 Hz
+
+- Quote: 'PRIMARY INDUCTANCE (Typical) 220 H' ; 'MAX LEVEL at 50 Hz +33 dBu'
+- Source: https://www.sowter.co.uk/specs/9980.php
+- Feeds: donor R1 T2_LM, DCR, T2_SAT
+
+### PD1A0 : FOUND
+original EMI REDD.M47 text (public copy; project already has it locally): 0 dBm matched / +6 dBm low-Z into 200 ohm / 1 Vrms open; about +14 dBm before severe distortion; gain 34/40/46 dB with 200 ohm load; rumble cap 1.8 uF. No numeric THD/noise/FR seen
+
+- Quote: 'The output can be increased to about +14 dBm on overload peaks before severe audible distortion becomes apparent.'
+- Source: https://www.sowter.co.uk/schematics/EMI-REDD47.pdf
+- Feeds: donor level/gain targets (KNOWN to project)
+
+## Priority items outside the plans
+
+### 6AS6 datasheet : FOUND
+RCA 1950, G2 120 V, G1 -2 V, columns G3 = -3 / 0 V: gm(g1-p) 1850/3200 umho; gm(g3-p) 810/470; Ip 3.6/5.2 mA; Ig2 4.8/3.5 mA; rp(G3=0) 0.15 Mohm. No grid current. (graph transcriptions in scrape are OCR, not used)
+
+- Quote: 'Transconductance, Grid No.3 to Plate ... 810 | 470' (data table, read via Firecrawl OCR)
+- Source: http://bunkerofdoom.com/tube/man/hb3/Receiving-Type_Industrial_Tubes/6AS6.PDF
+- Feeds: V2 6AS6 model g3 term (model lacks g3)
+
+### 6AS6 curve tracer : FOUND
+J. Sousa 2010 curve tracer: gm g2 2 mS vs plate 3.6 mS (screen 120 V); vs G3: +1.4 mA/V plate, -0.9 mA/V screen; substantial G3 conduction on positive steps
+
+- Quote: 'a transconductance of +1.4mA/V =+1.4mS for IP, but -0.9mA/V =-0.9mS transconductance for IG2'
+- Source: https://radiomuseum.org/forum/6as6_6as6_suppressor_action.html
+- Feeds: g3 partition behaviour
+
+### 6Zh2P (Soviet analog, SIMILAR part) : FOUND
+g1 electron-current onset voltage: -0.6 (+0.9) V for 6Zh2P, <=1.5 V for -EV
+
+- Quote: 'Напряжение отсечки электронного тока первой сетки отрицательное 0.6 +0.9 ≤1.5 В'
+- Source: https://rudatasheet.ru/tubes/6zh2p/
+- Feeds: V2 grid-current onset (proxy, label as analog)
+
+### 6922EH grid current model : FOUND
+Immler i5 fit to 4 measured EH 6922: kg=760, xg=1.25, Vctg=0.05, VT=0.15, kVT=55m, rTr=1; valid Vg up to 2 V
+
+- Quote: 'measurements done in April 2021' ; '+ kg = 760' ; '+ xg   = 1.25' (post #3162; saved in ds/)
+- Source: https://www.diyaudio.com/community/goto/post?id=6891450
+- Feeds: replaces E88CC PROXY ISG/NG (different manufacturer from JJ/Philips)
+
+### Edcor XS1100 (R5 T2) : FOUND
+one unit, series primary: 10 H at 1 kHz, 24 H at 100 Hz; maker DCR pri 104/120, sec 64/56 ohm; THD+N <0.01 % 1 kHz; 10-50k <1 dB; 7.5 Vrms max
+
+- Quote: 'When connecting the primary in series, I get 10 H between pin 2 and 5 ... This is at 1khz. At 100hz: 24 H.'
+- Source: https://groupdiy.com/threads/getting-a-good-frequency-response-from-a-edcor-xs1100.46200 ; https://www.don-audio.com/Edcor-XS1100_1
+- Feeds: T2_LM (PROXY 40 H), T2_DCR_S (project 60 vs ~30 parallel: verify)
+
+### Sowter 3528 (R5 T1) : NOT FOUND
+404
+
+- Quote: -
+- Source: https://www.sowter.co.uk/specs/3528.php
+- Feeds: T1_LM stays PROXY
+
+### OEP TS500 T2 : NOT FOUND
+no part number in project or forum. LEAD ONLY: A262A6E 1+1:1+1, 150:150, DCR 15/20 ohm, 125 mH per winding (par/ser 3.75/20 vs measured 5.2/23)
+
+- Quote: 'DC Resistance Primary 15ohm, Secondary 20ohm'
+- Source: https://canada.newark.com/oep-oxford-electrical-products/a262a6e/... ; https://www.digchip.com/datasheets/parts/datasheet/2/3203/A262A6E.php
+- Feeds: nothing until identified
+
+## Next steps
+1. Ask the MP573 builder forum (or JPK) for a measured set with switch positions: gain per step, THD vs level at 20 Hz and 1 kHz, FR with source Z. No public source has these.
+2. Replace proxy grid-current constants: E88CC from the Immler 6922EH fit, 6AS6 onset from the 6Zh2P spec (labelled analog); check gm(g3) against the RCA 6AS6 table.
+3. Bench-measure or obtain Lm/leakage for the fitted transformers (Sowter 3528, XS1100, VTB1847 under DC) and identify the TS500 T2 marking from a board photo.

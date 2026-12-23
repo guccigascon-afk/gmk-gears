@@ -1,0 +1,105 @@
+time	tool	part	query	hits	note
+05:06	gh-repositories	tubes	tube spice models	10	
+05:06	gh-repositories	tubes	vacuum tube ltspice library	0	
+05:06	gh-repositories	tubes	uTracer	17	
+05:06	gh-repositories	tubes	ngspice vacuum tube	0	
+05:06	gh-repositories	tubes	koren triode pentode model	0	
+05:06	gh-repositories	tubes	Ayumi Nakabayashi tube	0	
+05:06	gh-repositories	tubes	vacuum tube curve measurement data	0	
+05:06	gh-repositories	REDD47	REDD47	1	
+05:07	gh-repositories	REDD47	REDD.47 preamp	0	
+05:07	gh-repositories	REDD47	EF86 preamp	1	
+05:07	gh-repositories	rude_tube	"rude tube"	0	
+05:07	gh-repositories	rude_tube	culture vulture 6AS6	0	
+05:07	gh-repositories	V72	V72 V76 preamp tube	0	
+05:07	gh-repositories	neve	neve 1073	16	
+05:07	gh-repositories	neve	BA283	1	
+05:07	gh-repositories	neve	neve preamp kicad	0	
+05:07	gh-repositories	neve	neve 1272 	0	
+05:07	gh-repositories	TS500	tape saturation 500 series	0	
+05:07	gh-repositories	TS500	"tape simulator" roger mayer 456	0	
+05:07	gh-repositories	xfmr	jiles atherton transformer audio	1	
+05:07	gh-repositories	xfmr	audio transformer spice model	0	
+05:07	gh-repositories	xfmr	hysteresis audio transformer measurement	0	
+05:07	gh-repositories	captures	NAM captures preamp	1	
+05:07	gh-repositories	captures	neural amp modeler captures	29	
+05:07	gh-repositories	captures	aida-x models	4	
+05:07	gh-repositories	captures	guitarml proteus tone library	0	
+05:07	gh-repositories	bjt	cordell bjt models spice	0	
+05:07	gh-repositories	bjt	kicad spice library	14	
+05:07	gh-repositories	lib	LTspice library bordodynov	1	
+05:08	gh-code	EF86	"SUBCKT EF86"	84	
+05:08	gh-code	EF86	EF86 extension:utd	0	
+05:08	gh-code	EF86	EF86 extension:inc	1402	
+05:08	gh-code	6AS6	"SUBCKT 6AS6"	1	
+05:08	gh-code	6AS6	6AS6 extension:lib	1	
+05:08	gh-code	E88CC	"SUBCKT E88CC"	65	
+05:08	gh-code	E88CC	"SUBCKT 6922"	46	
+05:08	gh-code	E88CC	ECC88 extension:utd	0	
+05:09	gh-code	i5	"Immler" subckt triode	2	
+05:09	gh-code	BJT	"2N6488" extension:lib	17	
+05:09	gh-code	BJT	"BC550C" extension:lib	37	
+05:09	gh-code	xfmr	VTB1847	14	
+05:27	gh-code	6AS6	"SUBCKT 5725"	0	
+05:27	gh-code	6AS6	"SUBCKT 6J2P"	0	
+05:27	gh-code	6AS6	"SUBCKT 6ZH2P"	0	
+05:27	gh-code	6AS6	"SUBCKT E91F"	0	
+05:27	gh-code	6AS6	"6Ж2П" subckt	0	
+05:27	gh-code	6AS6	6AS6 suppressor pentode spice	2	
+05:27	gh-code	xfmr	XS1100 transformer	185	
+05:28	gh-code	xfmr	Edcor inductance subckt	8	
+05:28	gh-code	xfmr	"jiles" "atherton" transformer output ltspice subckt	14	
+22:00	websearch	tubes	Adrian Immler i5 tube models EF86 E88CC ...	17	6922EH only
+22:00	websearch	tubes	Derk Reefman TubeLib.inc EF86 E88CC	18	
+22:15	firecrawl	6AS6	6AS6 5725 pentode measured curves uTracer suppressor	8	radiomuseum only relevant
+22:15	firecrawl	6AS6	6Ж2П ВАХ измерение SPICE модель	10	datasheets only
+22:15	firecrawl	xfmr	Edcor XS1100 measured inductance	12	none on XS1100
+05:31	gh-code	neve	BA283 extension:asc	13	
+05:31	gh-code	V72	V72 EF804 extension:asc	0	
+05:31	gh-code	REDD47	REDD47 in:path	1	
+05:31	gh-code	neve	"1073" preamp transformer extension:cir	0	
+05:31	gh-code	TS500	"roger mayer" 456 tape simulator	3	
+05:31	gh-repositories	TS500	tape machine head emulation analog circuit 456	0	
+05:32	gh-repositories	captures	nam models preamp neve	0	
+05:32	gh-repositories	xfmr	transformer saturation audio plugin	4	
+05:32	gh-repositories	xfmr	audio transformer measurements	0	
+05:32	gh-repositories	6AS6	culture vulture saturation plugin	0	
+22:50	hf-models	captures	culture vulture	0	
+22:50	hf-datasets	captures	culture vulture	0	
+22:50	hf-models	captures	1073	20	
+22:50	hf-datasets	captures	1073	13	
+22:50	hf-models	captures	nam capture	1	
+22:50	hf-datasets	captures	nam capture	0	
+22:50	hf-models	captures	preamp	0	
+22:50	hf-datasets	captures	preamp	0	
+05:34	gh-code	BJT	"SUBCKT 2N6488"	0	
+05:34	gh-repositories	BJT	bjt spice models measured	0	
+05:34	gh-repositories	BJT	transistor curve tracer data	0	
+05:34	gh-code	xfmr	"VTB1847" subckt	0	
+05:34	gh-code	xfmr	Sowter transformer subckt	13	
+05:34	gh-code	xfmr	Carnhill transformer spice	6	
+05:34	gh-repositories	MP573	sound skulptor	0	
+05:34	gh-code	MP573	"MP573"	7384	
+05:34	gh-code	TS500	"TS500" "sound skulptor"	20	
+05:34	gh-code	REDD47	"REDD.47" EF86 E88CC	13	
+05:34	gh-code	REDD47	"redd47" subckt	0	
+05:35	gh-code	V72	"V72" EF804 preamp subckt	0	
+05:35	gh-repositories	V72	telefunken v72	0	
+05:35	gh-code	rude_tube	"rude tube" 6AS6	0	
+05:35	gh-repositories	rude_tube	6AS6	0	
+22-23	websearch	6AS6	6AS6 tube measured triode connected mu gm curve tracer CV2522 5725	10	radiomuseum TEK575 photos; no mu
+22-23	websearch	6AS6	6Ж2П 6J2P 6AS6 suppressor LTspice model uTracer triode mode	17	diyaudio #3828 triode card
+22-23	websearch	6AS6	Thermionic Culture Vulture measured harmonics THD 6AS6	10	none
+22-23	websearch	EF86	Immler EF86 pentode LTspice i4 p3	19	no EF86
+22-23	websearch	Edcor	Edcor XS1100 15k:600 measured primary inductance 20Hz	17	none new for XS1100
+22-23	websearch	Edcor	Edcor XS1100 XSM impedance sweep saturation THD core loss	16	groupdiy 86479: Edcor 600:600 L(f,V)
+22-23	websearch	Edcor	groupdiy Transformer Measurements Edcor XS1100 XSM Jensen Cinemag Sowter Carnhill	19	
+22-23	websearch	Sowter/Edcor/Carnhill	Jiles-Atherton model measured hysteresis LTspice audio transformer	10	methods only
+22-23	websearch	Carnhill	VTB1847 VTB9049 measured inductance leakage DCR distortion	19	no VTB1847
+22-23	websearch	OEP	OEP A262A6E A262A3E Z3002E measured inductance distortion	10	datasheets
+22-23	websearch	neve	Neve 1073 BA283 LTspice asc download groupdiy	19	zip in thread 89285, cheaps73, NYAN-EQ (EQ)
+22-23	websearch	REDD47/V72	REDD.47 V72 V76 LTspice EF86 E88CC asc	18	no file
+22-23	websearch	captures	TONE3000 NAM Culture Vulture / Rude Tube / REDD.47	20	CV Super 15 found
+22-23	websearch	captures	NAM Neve 1073 tone3000	19	several
+22-23	websearch	captures	Sound Skulptor TS500 MP573 NAM Roger Mayer 456	19	none
+22-23	websearch	captures	Chandler REDD.47 NAM capture / IR / Quad Cortex	17	5935 found

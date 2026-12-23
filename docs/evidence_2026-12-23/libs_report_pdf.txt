@@ -1,0 +1,83 @@
+# libs audit (PDFs, gemini requested, Amplifier_Operational)
+
+Refs: kit = VSTRIPX_FINAL_ALL origin/feat/v1-kit-and-vstripx; gears = gmk-gears origin/main.
+"Identical" = sha256 equals the row in gearmodkit/kit/tools/sources/manifest.tsv. The kit PDFs are no longer in git at that ref (only manifest.tsv), so identity is by recorded hash. 13 files match; AUDIT_BRIEF's "13 of 22" count agrees.
+Excluded: circuit-codex-main.zip, both uTracer PDFs.
+"lib" = gearmodkit/kit/models/audio_std.lib, "man" = manifest.tsv.
+
+| File (libs/libs/) | sha256 | What it is, pages | Identical / recorded | Kit took | Not taken and useful (page) |
+|---|---|---|---|---|---|
+| 12AX7A.pdf | 1f3390eacfa5 | RCA 12AX7-A, DATA 1-2, 10-60, 4 pp, 1-bit scan | no | nothing | equivalent noise+hum 1.8 uV rms (p1); Cgp 1.7, Cgk 1.6, Cpk 0.46/0.34 pF (p1); plate curves (p3 raster); mu/gm/rp vs Vg at Eb 100/200/300 (p4 raster) |
+| 12ax7.pdf | ae9eb5dd074f | GE 12AX7 ET-T509B 6-53, 4 pp, 300 dpi 1-bit scan | no | nothing | p2: RC-amplifier table (Rp, Rs, Rg1, Ebb 90/180/300, Rk, gain at 2 Vrms out, Eo at 5 % THD) = circuit-level large-signal oracle; gm/rp/mu vs Ip at Eb 100 (p2) and 250 (p4); plate and transfer curves (p3, raster, clean, digitisable) |
+| 12ax7-rca1962.pdf | 5cc8e8699cb2 | RCA 12AX7 1-62 (plate charts dated 1947), 4 pp, scan | yes, man ds_rca_12ax7 | two Ia points (lib:242-244) | gm 1250/1600, rp 80k/62.5k on the SAME p1 table; capacitances; p3 plate and p4 mu/gm/rp curves (raster) |
+| 1498851.pdf | 4ec8f3432c2d | PerkinElmer/Excelitas VTL5C3/5C4, catalogue pp45-46, 2 pp | no | nothing | the genuine maker sheet. p1 table: 1 mA 30k, 10 mA "5 ohm", 40 mA "1.5 ohm" as printed (contradicts own curves; a lost "k" is my inference). p2 raster curves: R vs I for 4 light histories, turn-on/off vs time, LED I-V |
+| vtl5c3.pdf | 5081cc7bbccc | COOLAUDIO (clone vendor) VTL5C3, InDesign, 2 pp | yes, man ds_pe_vtl5c3, labelled "PerkinElmer" | table points 10k/1k/500, dark 10M, 2.5/35 ms (lib:246-247) | p2 curves (same artwork as PerkinElmer) disagree with the p1 table the card was fitted to; p1 ratings table has swapped fields (isolation 2.0 V, LED breakdown 2500 Vrms) |
+| 1539.pdf | bc7976d89336 | Lundahl LL1539 output transformer 2:1+1, 1 p | no | nothing | DCR 20 ohm per half and per secondary, secondary leakage 0.6 mH, no-load Z >2k at 50 Hz +20 dBu, max +24 dBu at 20 Hz (600 ohm), 20 Hz-60 kHz +/-0.3 dB, loss 1 dB, balance >65 dB; mixed-feedback drive circuit (R=10k) |
+| 1620_3_7_9202.pdf | aa7fbb9b6e96 | Lundahl tube OPTs LL1620/1623/1627/9202, P. Lundahl, 4 pp, vector | no | nothing | turns ratios, DCR, leakage L 1.9-20 mH, Lp 9-570 H vs air gap and DC current, 0.9 T operating point, V max at 30 Hz, LL1623 example 7 Hz-25 kHz +/-0.5 dB, 2 deg at 20 Hz, 13.5 deg at 20 kHz (pp2-4). No B-H or THD curves |
+| Datasheets - Lundahl Transformers.pdf | 53fd2527f1e0 | web print of Lundahl datasheet index, 9 pp | no | nothing | link list only (LL5402 = 5402.pdf etc). No data |
+| 1N4148.pdf | 2b299c44fd1d | Vishay 1N4148/1N4448 doc 85521 rev 4, 4 pp | yes, man ds_vishay_1n4148 | VF@10mA; Fig 2 IF-VF -> curves/1N4148_if_vf.csv; lib 1N4148/1N914 | Fig 1 VF vs Tj (p2), Fig 4 IR vs VR (p3), trr 4/8 ns (p2; card TT=20n gives roughly TT*ln2 = 14 ns, estimate only) |
+| hal-00811215.pdf | 21f88b45a7c1 | Cohen & Helie, "Measures and models of real triodes", Acoustics 2012, 7 pp | no (kit uses a different paper, Dempwolf DAFx-11) | nothing | improved Koren eq. 11 (p3 of PDF body, paper p1194): adds Vct and f(Vpk)=sqrt(Kvb+Vpk^2)+Kvb2*Vpk for low Vpk / Vgk>0; grid current depending on Vpk; measured Cgp about 1.6-1.8 pF (p1196). NO fitted parameter values printed except textbook Koren; measured curves are thumbnail size (p1194), not digitisable |
+| THAT_2181-Series_Datasheet.pdf | 826b802a9b3b | THAT 2181A/B/C, doc 600030 rev 03, 12 pp | yes, man ds_that_2181 | 6.1 mV/dB, -60..+40 dB (lib:249-250) | tempco +0.33 %/C (p2, p5); THD table (p3); noise -98/-88 dBV; gain/freq and noise vs gain (p4); THD vs level/frequency (p6); current limits and IIN+IOUT 2.5 mA max (p2; card I_MAX=2e-3); application circuits (p3, p9) |
+| THAT 2181 Series ... THAT Corporation.pdf | ba952c8a847c | product web page print, 3 pp, EOL notice | no | nothing | nothing beyond the datasheet |
+| lm13700.pdf | 8b2239a8b976 | TI SNOSBW2F, 36 pp | yes, man ds_ti_lm13700 | gm=19.2*Iabc, Iabc<=2 mA (lib:252-253) | Rin 10/26k, peak Iout 500 uA at 500 uA, gm spread 6700-13000 uS (p5); Cin/Cout, Rout, bias voltage curves (pp7-8); linearising diodes (p10, not modelled); buffer; AGC/VCA/VCF circuits with values (pp12-28) usable as test fixtures |
+| ne5532.pdf | d9ab074bb64a | TI SLOS075K, 23 pp | yes | A0, GBW (lib:256-257) | SR 5 V/us (p4) is in the comment but NOT in the card; noise 5 nV/rtHz; Isc 38 mA; Ri 300k |
+| ne5534.pdf | 8df0a04b9b16 | TI SLOS070D, 27 pp | yes | A0, GBW (lib:258-259) | SR 13 (Cc=0) / 6 (22 pF) V/us (p6) not in card; swing 26 Vpp into 600 ohm (p5); Zo 0.3 ohm; noise; compensation curves |
+| gemini requested/1N5817-D.PDF | c8f1245242ec | onsemi, 8 pp | yes | lib:63-65 (curve CSV) | temperature, leakage, capacitance curves |
+| gemini requested/2N3904-D.pdf | 618ea38ec0b3 | onsemi, 9 pp | yes | lib:74-76 | noise figure, h-parameters (hoe gives VAF; card uses generic 100), fT/capacitance curves |
+| gemini requested/2N3906-D.PDF | 7895038c4556 | onsemi, 9 pp | yes | lib:77-79 | same |
+| gemini requested/BC550-D.PDF | aede5cb8d2dd | onsemi BC546-550, 8 pp | yes | lib:95-99, 107-109 | noise, Cob, hFE classes |
+| gemini requested/BC556B-D.PDF | 484ae9cf72cf | onsemi, 9 pp | yes | lib:101-112 | noise, capacitance |
+| gemini requested/sbos058b.pdf | ede0a2dfc224 | TI OPA134/2134/4134, 35 pp | yes | TI macromodel verified (lib:152-240) | THD+N and noise curves as oracle for the macromodel |
+| Amplifier_Operational/.lib | 52bddf85c477 | KiCad legacy SYMBOL library, 107 symbols | no | nothing | pinouts only; no SPICE models, no data. Could cross-check the kit's hand-written op-amp pin tables |
+| Amplifier_Operational/.dcm | 87bd581459c9 | KiCad descriptions + datasheet URLs | no | nothing | URL list only |
+
+The BJT cards' typical-table numbers were not re-checked beyond the manifest/lib notes.
+
+## Card spot checks
+
+### 12AX7 (lib:244; same card gears rude_tube_proj_src/spice/models.lib:199)
+Computed from the card with the kit's own equation:
+
+| point | Ia card / sheet | gm card / sheet | rp card / sheet |
+|---|---|---|---|
+| 100 V, -1 V | 0.500 / 0.5 mA | 800 / 1250 umho (-36 %) | 102.6k / 80k (+28 %) |
+| 250 V, -2 V | 1.200 / 1.2 mA | 1600 / 1600 | 61.5k / 62.5k |
+
+RC amplifier (GE p2), small-signal gain, card vs GE (GE measured at 2 Vrms output):
+Ebb 90: 15.1/31 (-6.3 dB; ngspice .ac gives 15.095) and 24.4/53 (-6.7 dB). Ebb 180: 36.0/46 (-2.1 dB). Ebb 300: 49.6/50, 60.6/64.
+"curve-check 0.00% err" rests on the two Ia points only; no 12AX7 curve CSV found in the kit.
+Feasibility refit (6 targets Ia/gm/rp; parameters hit my bounds MU=120, EX=1.1, so NOT a final card): MU=120 EX=1.1 KG1=708.3 KP=518.2 KVB=10147 gives Ebb 90: 31.0 and 53.5 (0.0/+0.1 dB); Ebb 180/300 then +1.0..+1.5 dB.
+
+### VTL5C3 (lib:247; also fixtures/ts500_l36, bridge_suite)
+| quantity | card | datasheet |
+|---|---|---|
+| R at 1 mA | 10.0k | curves about 26k-55k (digitised at 1.03 mA) |
+| R at 10 mA | 1.0k | curves about 2.0k-3.5k |
+| R at 40 mA | 500 | curve ends about 1.0k-1.2k (read by eye) |
+| turn-off 10 mA -> 100k | about 150 ms (from TAU_R=35 ms on the control state) | 35 ms max (table) |
+| LED Vf at 20 mA | 2.23 V | 1.65 typ, 2.0 max (PerkinElmer p1); curve about 1.65 V |
+Tagged VERIFIED, source is a clone vendor's sheet. Any result that depends on absolute opto resistance or release is suspect.
+
+### Op-amps
+dk_engine.py:296 OPAMP_DEF SR=1e7; NE5532/NE5534/TL072/LM4562 cards (lib:257-263) carry no SR, so dk/setup.py:116 and spice.py:289 use 10 V/us when rails exist. Datasheet: NE5532 5, NE5534 6 (22 pF). The comments on TL072/LM4562 say 20. Audible effect at normal audio level is expected to be small (not measured).
+
+### THAT2181, LM13700
+6.1 mV/dB and 19.2*Iabc match (THAT p2; TI p5 typ 9600 uS at 500 uA). No mismatch.
+
+### Manifest notes vs lib
+man line 4 says 1N5817 sim=0.291/0.419/0.560 V, lib says 0.177/0.313/0.477. man line 5 says 2N3904 sim=293.5, lib says 206. One of each pair is stale.
+
+## Open problems: what these files do and do not solve
+- TS500 T2 K / Lm placeholder: the part is OEP (gears VDLTS500_0_1_6/docs/TS500_HW_EVIDENCE_FORUM.md:24), not Lundahl. Nothing here replaces the measurement. LL1539 is a worked example for a transformer card, not a substitute.
+- +12 dBu distortion, 15 kHz phase: no file here addresses TS500 directly (OPA2134 sheet only via THD curves).
+- HYST/core: no B-H or THD-vs-level data in any of these files.
+- Pentodes, EF86, 6AS6, E88CC: nothing in these files.
+- Grid current: hal gives an equation form, no parameters.
+
+## Ranked actions
+1. Refit 12AX7 on gm/rp/curves (GE p2-p4, RCA p1); add GE p2 table as a regression test. Removes up to 6.7 dB stage-gain error at low B+.
+2. Refit VTL5C3 to the curves of 1498851.pdf p2; re-record source (PerkinElmer), drop VERIFIED until done; fix release definition and LED. Removes 2-5x resistance and about 4x release error.
+3. Add SR= to the op-amp cards (5e6, 6e6, ...). One-line change.
+4. Add Cgk/Cgp/Cpk (or explicit capacitors in tube netlists) for Miller roll-off in high-impedance stages.
+5. Transformer card template from LL1539 / LL1623 data, to test the XFMR code against published response and phase.
+6. Gate: a card cannot be VERIFIED from typical points alone when gm/rp/curves exist in the cited source.

@@ -1,0 +1,52 @@
+
+Subcircuit summary:
+Circuit 1: top                             |Circuit 2: top                             
+-------------------------------------------|-------------------------------------------
+c (25)                                     |c (25)                                     
+P_4700_3 (1)                               |P_4700_3 (1)                               
+P_1000_3 (1)                               |P_1000_3 (1)                               
+P_5000_3 (1)                               |P_5000_3 (1)                               
+Q_bc550c_3 (5)                             |Q_bc550c_3 (5)                             
+Q_2_6488e_09_3 (1)                         |Q_2_6488e_09_3 (1)                         
+r (44)                                     |r (44)                                     
+RLY1A_k_3 (1)                              |RLY1A_k_3 (1)                              
+RLY1B_k_3 (1)                              |RLY1B_k_3 (1)                              
+RLY2A_k_3 (1)                              |RLY2A_k_3 (1)                              
+RLY2B_k_3 (1)                              |RLY2B_k_3 (1)                              
+RLY3A_k_3 (1)                              |RLY3A_k_3 (1)                              
+RLY3B_k_3 (1)                              |RLY3B_k_3 (1)                              
+SW1_k_3 (1)                                |SW1_k_3 (1)                                
+SW4A10_k_2 (1)                             |SW4A10_k_2 (1)                             
+SW4A20_k_2 (1)                             |SW4A20_k_2 (1)                             
+SW4A30_k_2 (1)                             |SW4A30_k_2 (1)                             
+SW4A40_k_2 (1)                             |SW4A40_k_2 (1)                             
+SW4A50_k_2 (1)                             |SW4A50_k_2 (1)                             
+SW4A60_k_2 (1)                             |SW4A60_k_2 (1)                             
+SW4B30_k_2 (1)                             |SW4B30_k_2 (1)                             
+SW4B40_k_2 (1)                             |SW4B40_k_2 (1)                             
+SW4B50_k_2 (1)                             |SW4B50_k_2 (1)                             
+SW4B60_k_2 (1)                             |SW4B60_k_2 (1)                             
+SW4C10_k_2 (1)                             |SW4C10_k_2 (1)                             
+SW4C20_k_2 (1)                             |SW4C20_k_2 (1)                             
+SW4C30_k_2 (1)                             |SW4C30_k_2 (1)                             
+SW4C40_k_2 (1)                             |SW4C40_k_2 (1)                             
+SW4C50_k_2 (1)                             |SW4C50_k_2 (1)                             
+SW4C60_k_2 (1)                             |SW4C60_k_2 (1)                             
+SW4D50_k_2 (1)                             |SW4D50_k_2 (1)                             
+SW4D60_k_2 (1)                             |SW4D60_k_2 (1)                             
+T1_k_8 (1)                                 |T1_k_8 (1)                                 
+T2_k_8 (1)                                 |T2_k_8 (1)                                 
+Number of devices: 105                     |Number of devices: 105                     
+Number of nets: 65                         |Number of nets: 65                         
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: top                             |Circuit 2: top                             
+-------------------------------------------|-------------------------------------------
+(no pins)                                  |(no pins)                                  
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes top and top are equivalent.
+Circuits match uniquely.

@@ -1,0 +1,12 @@
+what	where	state	used in
+2 uTracer PDFs (sha256 28fae071, fb431785)	kit docs/AGENT_ERRORS.md #157; TOOLS.md .utd row	read in full	12AU7 grid current card; PF86 .utd used to compare fitters
+libs.zip PDFs (sha256 2bb03dff)	libs_report_pdf.txt	read in full	12AX7, VTL5C3, NE5532/NE5534 cards
+libs.zip circuit-codex	libs_report_codex.txt	read in full	14 CC0 tube cards; 4 circuits not yet used as DC anchors
+Digitizers and tube fitters, measured	bench_report.txt; kit TOOLS.md	done	WebPlotDigitizer is the kit's digitizer; EF86 card
+Existing tools for S0-S5	reuse_report.txt, reuse_plan.txt	done	netgen for netlist comparison
+Tool trials, second batch, skill shortlist	checkpoint/replace/	paused	milestone 2
+Ready-made models and captures	checkpoint/readymade/	done	captures not downloaded yet
+Hardware source searches	sources_run_report.txt	done	rude_tube, MP573
+MP573 and TS500 drawing audit	checkpoint/srcaudit/	done	milestones 3 and 4
+CPU prototype	checkpoint/cpu/	paused	milestone 1
+Audit of the owner's past requests	prompt_audit.txt	done	kit ledger rows 20-27
