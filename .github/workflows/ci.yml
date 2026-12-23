@@ -4,7 +4,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Private repo: minutes are limited (Windows counts double). Pushes and PRs run the 1-minute gate job only.
+  # Plugin builds run by hand, once per PR on its final commit: Actions > CI (gears) > Run workflow.
   workflow_dispatch:
+    inputs:
+      scope:
+        description: "Plugin builds to run"
+        type: choice
+        default: all
+        options: [all, windows, linux]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -55,16 +63,11 @@ jobs:
 
   vstripx-build:
     name: V-STRIP X (${{ matrix.os }})
+    if: github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-24.04
-            platform: linux
-            pluginval_asset: pluginval_Linux.zip
-          - os: windows-2022
-            platform: windows
-            pluginval_asset: pluginval_Windows.zip
+        include: ${{ fromJSON(inputs.scope == 'windows' && '[{"os":"windows-2022","platform":"windows","pluginval_asset":"pluginval_Windows.zip"}]' || inputs.scope == 'linux' && '[{"os":"ubuntu-24.04","platform":"linux","pluginval_asset":"pluginval_Linux.zip"}]' || '[{"os":"ubuntu-24.04","platform":"linux","pluginval_asset":"pluginval_Linux.zip"},{"os":"windows-2022","platform":"windows","pluginval_asset":"pluginval_Windows.zip"}]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -194,6 +197,7 @@ jobs:
 
   ts500-windows:
     name: TS500 VST3 (Windows artifact)
+    if: github.event_name == 'workflow_dispatch' && inputs.scope != 'linux'
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
