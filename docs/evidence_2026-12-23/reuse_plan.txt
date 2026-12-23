@@ -1,0 +1,91 @@
+# Kit slimming plan by stage (S0-S5)
+
+`$K`=kit dir, `$G`=`python3 -I $K/tools/gmk.py`. Tools are plain CLIs any LLM agent can run. "proven" = tried on a kit fixture with a measured result. Setup: `apt-get install netgen-lvs ngspice`; `pip install dvc shot-scraper && shot-scraper install`; `cargo install monolith`.
+
+## S0 sourcing and soul map
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Init project | kit (keep) | `$G init <P> --name N --code C --comp-base` | - |
+| Find schematic, datasheet, measurement | agent's own web search (any provider), queries from `$G sources plan` | `$G sources plan --root <P>` | kicad-happy distributor skills (need API keys; no-key LCSC path failed 0/8) |
+| Download PDF | curl + pdftotext | `curl -L -o f.pdf <url>; pdftotext -layout f.pdf -` | `$G sources fetch datasheet <url> --quote "..."` (has wayback fallback) |
+| Capture blocked or JS page | shot-scraper / monolith | `shot-scraper pdf <url> -o p.pdf` ; `monolith <url> -o p.html` | agent browser + `$G sources attach` |
+| Ledger and audit | kit (keep) | `$G sources check --root <P>` | - |
+
+## S1 golden netlist
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Schematic scan/photo to netlist | NO runnable tool: agent reads the image (crop per block) | `pdftoppm -r 300 -png s.pdf pg` | SINA if OpenAI + Google Vision keys exist (not run) |
+| Check the reading | two independent transcriptions + netgen | `python3 -I net2lvs.py a.net > a.lvs; python3 -I net2lvs.py b.net > b.lvs; netgen-lvs -batch lvs "a.lvs top" "b.lvs top" nosetup out.txt -blackbox` | `s1_check.py wire-diff` if only net groups exist |
+| BOM check | kit (keep) | `s1_check.py bom-diff <net> <bom.csv>` | - |
+| DC point | kit (keep) | `s1_check.py op-compare <net> <tp.tsv> --mode spice` | - |
+| Curve from graph | WebPlotDigitizer (already in kit) | see TOOLS.md | printed table: `pdftotext -layout` |
+| Model fit and check | kit (keep) | `fit_curve.py ...`; `$G curve-check ...` | - |
+| Lock | kit (keep) | `$G lock <net> --root <P>` | - |
+
+netgen notes: output is a match/mismatch text; treat "Property errors" or "do not match" as FAIL. Resistor/capacitor pins are not permutable in net2lvs.py (a reversed R is flagged).
+
+## S2 block mod
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Linear FR before/after | ngspice through kit | `$G spice ac <net> --in IN --out OUT --models <lib> --map <map> --csv pre.csv` | - |
+| Sensitivity | kit (keep) | `$G ac <net> ... --sens 5%` (linear circuits only: transistors are OPEN) | - |
+| THD/GR | ngspice through kit | `$G spice thd ...`; `$G spice gr ...` | `dk thd` / `dk gr` |
+| Audibility verdict | kit (keep) | `$G ear pre.csv post.csv`; for WAV distortion ALWAYS add `--thd` | - |
+
+## S3 oracle DSP (core stays)
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Netlist diff and mutation audit | kit (keep) | `$G audit-diff ...` | - |
+| DSP generate/verify | kit core (keep) | `$G dk verify-cpp ... --oracle-spice`; `$G dk bridge ...` | - |
+| Independent cross-check (optional) | Melange, run separately; GPL incl. generated code, never ship its output | `melange simulate <cir>` (not run) | ngspice oracle |
+
+## S4 product
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| OS choice, null, THD, alias, CPU | kit (keep) | `$G os-pick ...`; `$G audit-4b ...` | - |
+| Second opinion on audibility | zimtohrli (Python; no verdict thresholds) | `zimtohrli.Pyohrli().distance(a,b)` | ear |
+| Build | JUCE via kit | `python3 dsp/run.py build --juce <JUCE>` | - |
+| Validate VST3 | pluginval (keep) | `pluginval --strictness-level 10 --validate <vst3>` | Steinberg validator (not run) |
+| Measure built VST3 (optional) | Conceptual-Machines/plugin-analyser | not run | pedalboard (GPL-3, test harness only) |
+
+## S5 release
+| Action | Tool | Command | Fallback |
+|---|---|---|---|
+| Gate | kit (keep) | `$G check --root <P> --release` | - |
+| Kit integrity | coreutils | `awk '{print $2"  "$1}' $K/MANIFEST \| sha256sum -c --quiet` | - |
+| Stale/forged evidence | DVC (needs one stage per evidence file) | `dvc stage add -n ac -d x.net -d models.lib -O ev.csv "<cmd>"`; `dvc status`; `dvc repro -f` | `$G freeze`, `$G replay` |
+| Install kit into an agent | skills CLI | `npx skills add <repo-or-dir>` | zip |
+
+## (b) Deletion list, by lines
+Proven (tried on a fixture):
+| File | Lines | Replaced by | Proof | Risk |
+|---|---|---|---|---|
+| tools/gmk/gate/commands.py `cmd_manifest` and helpers | ~150 (function 140) | sha256sum | 79/79 files OK, same verdict as `manifest --check` | `--verify-copies`, `--update`, `--json` not reproduced; its tests and `check`'s import need editing |
+| tools/extra/s1_check.py `cmd_wire_diff` | 123, minus 17 added (net2lvs.py) = 106 | netgen-lvs | TS500, 25 errors per class: netgen 100/100, wire-diff 75/100 (misses values) | needs second transcription as a netlist, not net groups; MODES.tsv switch states and PINS.csv not covered; selftest_wp2 cases go |
+| tools/gmk/ac.py `cmd_ac` | 45 | `gmk spice ac` (already in kit) | REF.net -18.590 vs -18.588 dB; ce_bjt ngspice +12.87 dB while `gmk ac` printed -3.62 dB (Q1 OPEN) | `--sens`, `--close`, `anchor` use elaborate/solve, which stay |
+Total proven: about 300 lines.
+
+Unproven (do not delete yet):
+| File | Lines | Candidate | Missing proof |
+|---|---|---|---|
+| make_full.py + make_slim.py | 323 | `git archive` export-ignore, skills CLI | link/version validation not reproduced; not run |
+| tests/test_d2_manifest_copies.py | 244 | goes with cmd_manifest | it mostly tests copy verification |
+| gmk/sources.py fetch/attach/HTML/image helpers | ~150 | shot-scraper, monolith, curl | ledger hash, keyword/quote rule not reproduced |
+| gmk/replay.py | 70 | DVC | DVC compares bytes, replay compares numbers with tolerance; only deterministic ac tried |
+Total unproven: about 790 lines.
+
+Not reuse, but largest single cut: `templates/gmk_dk_runtime.h` (3561) is byte-for-byte the concatenation of `templates/dk_rt/*.h` (`bundle_runtime.py --check` PASS). Generating it at init would remove it from the repo.
+
+## (c) Stays because nothing found does it
+| Part | Evidence |
+|---|---|
+| DSP core (dk_engine.py, gmk/dk/*, dk_rt) ~6,860 lines | owner decision; candidates: Melange (GPL-3 incl. generated code), NDK-Framework (MIT; no triode/JFET/transformer), nodal_model_codegen (MIT; needs Jai), chowdsp_wdf (BSD-3; hand-built topologies) |
+| gate, stage, approvals, validators, freeze | project-specific verdict rules; DVC/in-toto cover file integrity only |
+| ear, os-pick, audit-4b | audibility thresholds and product-vs-oracle rules; plugin analyzers report numbers, no kit verdict |
+| fit_curve.py, curve-check | GitHub "diode BJT JFET model fitting python" and "triode pentode model fit" returned 0; found tools cover one device type each |
+| check_sync, gen_consts, audit_netlist, bom-diff, op-compare, import_cir | tied to kit .net format; no tool found (import_cir vs spicelib not tried) |
+| sources ledger (plan/check/audit) | no search result offers a claim ledger with quote verification |
+
+## Line totals
+Now: 30,926 (tools 13,840; templates 7,122; tests 9,641; make_*.py 323). Stage docs + AGENTS 176 more.
+After proven deletions: about 30,630. With unproven too: about 29,840. Also dropping the generated bundle: about 26,280.
