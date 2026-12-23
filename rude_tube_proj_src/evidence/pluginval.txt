@@ -1,7 +1,7 @@
-# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=82986358 dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=7cf6861e dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=2abb3d79 dsp/source/net_consts.h=462bcede dsp/source/rudetube_dk.h=c5f5f759 spice/models.lib=cfa1d9b2
-# pluginval 1.0.4 --strictness-level 10, Linux, load 2.69 3.57 3.27 2/171 25455
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=82986358 dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=7cf6861e dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=3879a463 dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=1fd93046 dsp/source/net_consts.h=462bcede dsp/source/rudetube_dk.h=c5f5f759 spice/models.lib=cfa1d9b2
+# pluginval 1.0.4 --strictness-level 10 --validate-in-process, Linux, load 1.80 2.37 2.52
 Started validating: /home/user/gmk-gears/rude_tube_proj_src/dsp/build/plugin/VDLComp_artefacts/Release/VST3/RudeTube.vst3
-Random seed: 0x1b58d9c
+Random seed: 0x29eb2b3
 Validation started
 Strictness level: 10
 -----------------------------------------------------------------
@@ -149,37 +149,3 @@ Completed tests in pluginval / Restoring default layout
 Starting tests in: pluginval / Fuzz parameters...
 Completed tests in pluginval / Fuzz parameters
 SUCCESS
-exit code 0
-
-# run.py build --juce (JUCE local clone), Release, g++: VST3 built, 0 compiler warnings in the log. CTest on the first run (load 4.8):
-    Start 1: core_check
-1/3 Test #1: core_check .......................***Failed   21.65 sec
-daw_stress_44k: cpu=103.8% peak=0.00 (limit <=16.0, cpu<100%)
-FAIL daw_stress_44k CPU overload: 103.8% >= 100%
-rate=44100 latency=79 accumulated_failures=1
-rate=48000 latency=79 accumulated_failures=1
-rate=88200 latency=79 accumulated_failures=1
-rate=96000 latency=79 accumulated_failures=1
-rate=192000 latency=79 accumulated_failures=1
-alloc=0 free=0 failures=1
-
-    Start 2: runtime_check
-2/3 Test #2: runtime_check ....................   Passed    4.45 sec
-    Start 3: callback_rt
-3/3 Test #3: callback_rt ......................   Passed    9.84 sec
-
-67% tests passed, 1 tests failed out of 3
-
-Total Test time (real) =  35.95 sec
-
-The following tests FAILED:
-	  1 - core_check (Failed)
-Errors while running CTest
-ERROR: Command '['/usr/bin/ctest', '--test-dir', '/home/user/gmk-gears/rude_tube_proj_src/dsp/build/plugin', '-C', 'Release', '--output-on-failure']' returned non-zero exit status 8.
-exit code 1
-# core_check repeated at load 1.7-1.9 (wall-clock gate, limit 100 %; other jobs on the machine):
-load 1.65 daw_stress_44k: cpu=72.4% peak=0.00 (limit <=16.0, cpu<100%)
-load 1.94 daw_stress_44k: cpu=70.9% peak=0.00 (limit <=16.0, cpu<100%)
-load 1.88 daw_stress_44k: cpu=66.4% peak=0.00 (limit <=16.0, cpu<100%)
-load 1.83 daw_stress_44k: cpu=86.4% peak=0.00 (limit <=16.0, cpu<100%)
-# note: this stress case ends in TR_LPF with Drive 0, output silent (peak 0.00), so it is not the loud worst case

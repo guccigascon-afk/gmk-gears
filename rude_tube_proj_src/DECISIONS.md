@@ -444,13 +444,11 @@ Người thiết kế: "build it strictly to the schematic" (thread 49623 #218).
 
 #### DSP sinh từ R7 (`dsp/source/rudetube_dk.h` c5f5f759, 2026-12-23)
 
-**LỖI MỞ: âm thanh CHƯA khóa.** Tín hiệu to làm bộ giải bỏ dở một số mẫu, đầu ra nhảy (`evidence/solver_not_converged_r7.txt`).
-- Chuẩn để khóa là nghiệm **đã hội tụ** của phương trình mạch, không phải đầu ra bản hiện hành (điều phối quyết).
-- Nguyên nhân: plugin gọi `setRtMode(true)` (`bridge.py` của kit), giới hạn Newton còn 16 vòng, cứu hộ giảm chấn 12, dò nguồn 4 bước × 8 vòng. Hết cả ba thì dùng lại điện áp đèn của mẫu trước. Nâng riêng một trong ba giới hạn là hết lỗi ở các điểm đã thử (null ≤ −156 dB). Dung sai không ảnh hưởng; giới hạn lưới 1 V/vòng chỉ góp thêm vòng ở Overdrive.
-- Phạm vi: 12/13 cấu hình ở 15 kHz 0 dBFS (trừ TR_LPF); Overdrive lỗi từ 1 kHz 0 dBFS và từ 15 kHz −18 dBFS; Drive tối đa P1_OD2 lỗi cả ở 1 kHz −18 dBFS. Null xấu nhất đã đo ở núm mặc định −23,6 dB (P1_OD2 15 kHz 0 dBFS).
-- ngspice (P1_OD2, 1 kHz 0 dBFS và 5 kHz −6 dBFS): tại mọi mẫu lỗi đã so, nghiệm hội tụ gần ngspice hơn (ví dụ lệch 0,7 V so với 6,2 V).
-- `verify-cpp` không thấy vì chương trình thử của nó không bật `setRtMode`; log của nó có mẫu cần tới 35 vòng.
-- Cách sửa nhỏ nhất: bỏ giới hạn thời gian thực ở `bridge.py` (một dòng), rồi sinh lại. Bản nháp: 0 mẫu lỗi, số vòng trung bình giảm, nhưng một mẫu có thể tới 338 vòng. Chỉ nâng Newton lên 100 vẫn sót 2 mẫu (TR_OD2, Drive tối đa). Chưa sửa: kit đang khóa.
+**Lỗi bộ giải ĐÃ SỬA (2026-12-23).** Trước đây tín hiệu to làm bộ giải bỏ dở mẫu và dùng lại điện áp đèn cũ (`evidence/solver_not_converged_r7.txt`).
+- Nguyên nhân: giới hạn số vòng của `setRtMode(true)` trong runtime của kit. Kit nhánh `fix/solver-converge` bỏ giới hạn đó và thêm kernel đèn stereo SIMD (Highway 1.4.0, header và giấy phép ở `dsp/source/hwy`). CPU không hỗ trợ thì chạy đường scalar, cùng nghiệm. Ma trận mạch (`dsp/source/rudetube_dk.h`) không đổi.
+- 13 cấu hình x 8 điểm (tới 15 kHz 0 dBFS, Drive tối đa): **0 mẫu lỗi**; null xấu nhất −100,0 dB so với nghiệm hội tụ (`evidence/solver_converged_r7.txt`). `verify-cpp` nay chạy đúng chế độ của plugin.
+- Vặn núm, mono, reset, NaN/Inf, block 1/64/513, cấp phát bộ nhớ trong `process()`: đạt (TR và P1_OD2).
+- Sửa thêm: dừng rồi chạy lại còn sót âm cũ (`dsp/source/PluginProcessor.h` không reset khi tần số lấy mẫu không đổi). `callback_rt` có phép thử, trước sửa FAIL.
 
 Thiết lập:
 - Mức: `--vfs-in 2.186` thay pad 16 dB (0 dBFS = +6 dBu vào mạch, −18 dBFS = −12 dBu), mạch giữ nguyên. `--vfs-out 13.79`: 0 dBFS = +22 dBu ra. Triode mặc định ở mức danh định ra −13 dBFS, không clip.
@@ -462,22 +460,24 @@ Kết quả:
 | Phép đo | Kết quả | File |
 |---|---|---|
 | ngspice 1 kHz, 13 cấu hình, −30…+6 dBu, mạch chưa cắt | Lệch gain ≤ 0,011 dB, hài ≤ 2 dB (hài yếu). 58/65 đạt; 4 lần ngspice/ngưỡng hỏng, đổi bước thì đạt; 3 lần TR_LPF **FAIL** null C++/Python (−88,7…−118,5, ngưỡng −120) | `evidence/verify_cpp_r7_spice.txt` |
-| Header đã cắt so với chưa cắt | Null ≤ −82 dB, đạt cả 13 (giới hạn offline, xem lỗi mở) | `evidence/verify_cpp_r7_product.txt` |
+| Header đã cắt so với chưa cắt | Null ≤ −82 dB, đạt 52/52 (13 cấu hình x −30/−12/0/+6 dBu) | `evidence/verify_cpp_r7_product.txt` |
 | audit-diff | **FAIL**: 3 tiếp điểm hở, vài hài quá 0,2 dB; gain ≤ 0,08 dB | `evidence/audit_diff_r7.txt` |
 | os-pick | TR đạt ở 8x; P1_OD2 **không mức nào đạt** (8x còn quá 31 dB alias) | `evidence/os_pick_r7_TR.txt`, `evidence/os_pick_r7_P1_OD2.txt` |
 | Điểm cắt ở +6 dBu, ngưỡng −60 dB | **FAIL** TR mọi núm tối đa (−55,5) và P1_OD2 15 kHz (−58,7) | `evidence/partition_r7.txt` |
-| audit-4b 60/1k/5k Hz | 32/39 đạt. **FAIL** 7, đều ở +6 dBu (TR_OD1/2, P1_OD1/2, P1_OD2_PAD), do lỗi mở: thử lại 5 trong 7 trên bản nháp thì đạt. Đối chứng âm FAIL đúng | `evidence/audit4b_r7.txt` |
-| CPU 15 kHz −6 dBFS | **FAIL** 171…174 % một nhân | `evidence/cpu_product.txt`, `evidence/cpu_profile_r7.txt` |
-| VST3, pluginval mức 10 | Build không cảnh báo, pluginval đạt; CTest `core_check` **FAIL** lần đầu (103,8 %, máy bận), chạy lại 66…86 % | `evidence/pluginval.txt` |
+| audit-4b 60/1k/5k Hz, −30/−12/+6 dBu | 39/39 lần chạy không FAIL (trước 32/39); verdict của công cụ là BỎ QUA (sai khác dưới ngưỡng nghe). TR_LPF 5 kHz null −59,1 dB, đạt theo luật lệch pha, bằng bản cũ | `evidence/audit4b_r7.txt` |
+| CPU stereo, 48k, 1 nhân, trước → sau | TR 1 kHz −18/0 dBFS: 89 → 20 %, 105 → 30 %; 15 kHz: 110 → 31 %, 195 → 55 %. P1_OD2 1 kHz: 92 → 26 %, 102 → 32 %; 15 kHz: 181 → 53 %, 216 → 59 % | `evidence/cpu_product.txt` |
+| Alias P1_OD2 0 dBFS, 3,1 / 5,0 kHz | 8x −39,5 / −35,5 dBc; 16x −48,3 / −44,4; 32x −61,1 / −53,8. **Chưa sửa** | `evidence/alias_r7.txt` |
+| VST3, pluginval mức 10 | Build không cảnh báo, CTest 3/3, pluginval đạt (Linux) | `evidence/pluginval.txt` |
 
 - Trầm 20…200 Hz: DSP trùng ngspice trong 0,04 dB (`evidence/lf_response_r7.txt`). TR mặc định, dB so với 1 kHz: 20 Hz −13,0; 30 −2,5; 45 +5,3; 60 +3,6; 100 +1,2. Đỉnh là cộng hưởng `TR_OUT_LM` (15 H, PROXY) với C15 1u, không phải lỗi DSP.
-- DEMO đã gửi: Triode không dính lỗi mở; pentode Overdrive có khoảng 20 chỗ nhảy nhỏ.
+- DEMO đầu tiên (pentode Overdrive) có khoảng 20 chỗ nhảy nhỏ do lỗi cũ; đã render lại bằng DSP mới, cùng thiết lập.
 
 ## CPU (mỗi phiên bản DSP, cùng máy)
 
 | DSP | Netlist | CPU | Cách đo | Null với oracle |
 |---|---|---|---|---|
-| `dsp/source/rudetube_dk.h` c5f5f759 (8x, cắt `SWA_2`, 13 cấu hình; còn lỗi mở, kernel sẽ thay) | `RUDETUBE_R7.net` (`850ee2a6`) | Stereo Linux, TR, 1 kHz 0,05/0,5/2 FS; 15 kHz 0,5 FS: 48k `84/90/87; 171 %`, 96k `80/91/86; 173 %`, 192k `80/90/87; 174 %`. Load 2,4…2,7. S1 chiếm khoảng 2/3 ở 1 kHz | `gmk.py os-pick --cpu-only --dsp dsp` (`evidence/cpu_product.txt`) | xem khối R7 |
+| `dsp/source/rudetube_dk.h` c5f5f759 + runtime mới (kernel đèn SIMD) | `RUDETUBE_R7.net` (`850ee2a6`) | Stereo Linux, TR, 1 kHz 0,05/0,5/2 FS; 15 kHz 0,5 FS: 48k `21/28/28; 50 %`, 96k `21/28/28; 51 %`, 192k `21/28/29; 51 %`. Load 1,2 | `gmk.py os-pick --cpu-only --dsp dsp` (`evidence/cpu_product.txt`) | xem khối R7 |
+| `dsp/source/rudetube_dk.h` c5f5f759 (8x, cắt `SWA_2`, 13 cấu hình; runtime cũ 550b225, đã thay) | `RUDETUBE_R7.net` (`850ee2a6`) | Stereo Linux, TR, 1 kHz 0,05/0,5/2 FS; 15 kHz 0,5 FS: 48k `84/90/87; 171 %`, 96k `80/91/86; 173 %`, 192k `80/90/87; 174 %`. Load 2,4…2,7. S1 chiếm khoảng 2/3 ở 1 kHz | `gmk.py os-pick --cpu-only --dsp dsp` (`evidence/cpu_product.txt`) | xem khối R7 |
 | `dsp/source/rudetube_dk.h` (monolithic DK, 2x OS, 12 configs, 0 linearize) | `RUDETUBE_R4.net` (`c22cece7`) | Stereo Linux (`os-pick --cpu-only`): 48k `22.98–26.84%` (15k `33.37%`), 96k `23.01–27.73%` (15k `33.38%`), 192k `39.58–47.53%` (15k `60.02%`) | `gmk.py os-pick --cpu-only --dsp dsp` (`evidence/superseded/cpu_linux.txt`, `evidence/superseded/cpu_product.txt`) | `-88.9..-92.4 dB` @1 kHz (`evidence/superseded/audit4b_1000.txt`), `-64.9..-65.0 dB` @5 kHz (`evidence/superseded/audit4b_5000.txt`) vs Oracle 8x |
 
 ## Trả lại từ DSP
