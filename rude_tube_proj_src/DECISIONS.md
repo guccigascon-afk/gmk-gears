@@ -445,10 +445,10 @@ Người thiết kế: "build it strictly to the schematic" (thread 49623 #218).
 #### DSP sinh từ R7 (`dsp/source/rudetube_dk.h` c5f5f759, 2026-12-23)
 
 **Lỗi bộ giải ĐÃ SỬA (2026-12-23).** Trước đây tín hiệu to làm bộ giải bỏ dở mẫu và dùng lại điện áp đèn cũ (`evidence/solver_not_converged_r7.txt`).
-- Nguyên nhân: giới hạn số vòng của `setRtMode(true)` trong runtime của kit. Kit nhánh `fix/solver-converge` bỏ giới hạn đó và thêm kernel đèn stereo SIMD (Highway 1.4.0, header và giấy phép ở `dsp/source/hwy`). CPU không hỗ trợ thì chạy đường scalar, cùng nghiệm. Ma trận mạch (`rudetube_dk.h`) không đổi.
+- Nguyên nhân: giới hạn số vòng của `setRtMode(true)` trong runtime của kit. Kit nhánh `fix/solver-converge` bỏ giới hạn đó và thêm kernel đèn stereo SIMD (Highway 1.4.0, header và giấy phép ở `dsp/source/hwy`). CPU không hỗ trợ thì chạy đường scalar, cùng nghiệm. Ma trận mạch (`dsp/source/rudetube_dk.h`) không đổi.
 - 13 cấu hình x 8 điểm (tới 15 kHz 0 dBFS, Drive tối đa): **0 mẫu lỗi**; null xấu nhất −100,0 dB so với nghiệm hội tụ (`evidence/solver_converged_r7.txt`). `verify-cpp` nay chạy đúng chế độ của plugin.
 - Vặn núm, mono, reset, NaN/Inf, block 1/64/513, cấp phát bộ nhớ trong `process()`: đạt (TR và P1_OD2).
-- Sửa thêm: dừng rồi chạy lại còn sót âm cũ (`PluginProcessor.h` không reset khi tần số lấy mẫu không đổi). `callback_rt` có phép thử, trước sửa FAIL.
+- Sửa thêm: dừng rồi chạy lại còn sót âm cũ (`dsp/source/PluginProcessor.h` không reset khi tần số lấy mẫu không đổi). `callback_rt` có phép thử, trước sửa FAIL.
 
 Thiết lập:
 - Mức: `--vfs-in 2.186` thay pad 16 dB (0 dBFS = +6 dBu vào mạch, −18 dBFS = −12 dBu), mạch giữ nguyên. `--vfs-out 13.79`: 0 dBFS = +22 dBu ra. Triode mặc định ở mức danh định ra −13 dBFS, không clip.
