@@ -16,3 +16,4 @@ ds_ge_raytheon_6as6	url	https://github.com/pmsorhaindo/ModellingAudioProcessors/
 ds_toko_10rb	url	https://www.farnell.com/datasheets/4199.pdf	2026-12-20	-	1	Toko 10RB series 181LY-104J 100 mH inductor datasheet (DCR max 182 ohm, Qu min 100, SRF 90 kHz)
 ds_edcor_xs1100	url	https://edcorusa.com/products/xs1100	2026-12-20	-	1	Edcor XS1100 2+2:1+1 transformer datasheet (Rp=104+104 ohm, Rs=120||120=60 ohm, Ep max 7.5V, THD+N<0.01%)
 cv_super15_manual	url	https://www.thermionicculture.com/products/pdfs/CV15_Manual_3.pdf	2026-12-20	-	1	Thermionic Culture Vulture Super 15 manual (+4 dBu nominal, +18/+22 dBu MOL, 10k load)
+immler_6922eh	url	https://www.diyaudio.com/community/goto/post?id=6891450	2026-12-23	-	1	A. Immler i5 SPICE model of 6922EH, 4 tubes measured April 2021 (kg=760 xg=1.25 Vctg=0.05 VT=0.15 kVT=0.055); used for E88CC grid current
