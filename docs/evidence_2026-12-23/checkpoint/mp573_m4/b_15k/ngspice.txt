@@ -1,0 +1,32 @@
+15000 Hz +0 dBFS, 0-0.06 s, last 20 ms; ngspice trap, no truncation-error step control, reltol 1e-6
+max step | null of the pair 1e-9 apart, dB | fundamental dBV | rest of 20 Hz-20 kHz, dBc
+10.417 us | -10 | 27.887 | -16.0
+5.208 us | -22 | 29.171 | -32.5
+2.604 us | -40 | 29.494 | -54.5
+1.000 us | -52 | 29.555 | -65.8
+15000 Hz +0 dBFS, 0-0.06 s, last 20 ms; ngspice trap, reltol 1e-6
+max step | null of the pair 1e-9 apart, dB | fundamental dBV | rest of 20 Hz-20 kHz, dBc
+1.000 us | -86 | 29.560 | -67.9
+0.250 us | -89 | 29.566 | -68.0
+15000 Hz +3 dBFS, 0-0.06 s, last 20 ms; ngspice trap, reltol 1e-6
+max step | null of the pair 1e-9 apart, dB | fundamental dBV | rest of 20 Hz-20 kHz, dBc
+5.208 us | -86 | 30.430 | -33.7
+1.000 us | -86 | 30.598 | -70.5
+15000 Hz +0 dBFS, 0-0.06 s, last 20 ms; ngspice gear, reltol 1e-6
+max step | null of the pair 1e-9 apart, dB | fundamental dBV | rest of 20 Hz-20 kHz, dBc
+1.000 us | -92 | 29.559 | -67.8
+15000 Hz +0 dBFS, 0-0.06 s, last 20 ms; ngspice trap trtol=1e12 xmu=0.48, reltol 1e-6
+10.417 us | -24 | 28.292 | -30.5
+5.208 us | -25 | 29.268 | -40.3
+15000 Hz +0 dBFS, 0-0.06 s, last 20 ms; ngspice trap trtol=1e12 xmu=0.45, reltol 1e-6
+10.417 us | -23 | 27.708 | -35.3
+5.208 us | -29 | 29.192 | -41.6
+15000 Hz +0 dBFS, 0-0.06 s, last 20 ms; ngspice trap trtol=1e12 xmu=0.4, reltol 1e-6
+10.417 us | -24 | 27.738 | -32.1
+5.208 us | -32 | 29.060 | -45.9
+15000 Hz +0 dBFS, 0-0.06 s, last 20 ms; ngspice trap trtol=1e12 xmu=0.3, reltol 1e-6
+10.417 us | -23 | 27.547 | -27.4
+5.208 us | -32 | 29.012 | -43.1
+15000 Hz +0 dBFS, 0-0.06 s, last 20 ms; ngspice gear trtol=1e12, reltol 1e-6
+10.417 us | -26 | 27.129 | -38.7
+5.208 us | -45 | 29.081 | -45.2

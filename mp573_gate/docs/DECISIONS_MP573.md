@@ -206,3 +206,9 @@
   - Không mức ra nào cho dạng đo được: mô hình tới +26,8 dBu (24k) vẫn −76 dB ở 1 kHz; 600 Ω, +23 dBu thì đã cắt, −33 dB và gần phẳng.
   - Số đo tự mâu thuẫn: 1 kHz H2 là 0,144 % theo hình dB (Hình 9), 0,049 % theo hình phần trăm (Hình 14), 0,045 % theo chữ. Lấy số nhỏ (−66 dB) mô hình vẫn sạch hơn 19 dB.
   - Nguồn của phần thiếu ở 100 Hz đến 3 kHz: CHƯA rõ. GUESS: ba card khác nhau cho H2 gần nhau trên 500 Hz, nên nguồn chung nằm ngoài card (biến áp vào, EQ của 1084, hoặc giao diện đo). Mô hình không có trễ từ của lõi và không có tụ phi tuyến. Giới hạn: 1084 với LO1166, không phải MP573 với VTB1847; đường gợn 5-10 dB.
+- 2026-12-23 · 15 kHz từ khoảng −1 dBFS: lệch đầu vào 1e-9 cho lệch đầu ra −9 dB là lỗi SỐ, không phải mạch thật. Nguyên nhân: bước hình thang ở 96 kHz quá dài khi tầng ra cắt. `docs/evidence_2026-12-23/checkpoint/mp573_m4/b_15k/`.
+  - DSP cùng header, chỉ đổi tốc độ, 0 dBFS: 96k −9 dB, 192k −177 dB, 384k −178 dB. +3 dBFS: 96k −10, 192k −13, 384k −177 dB. Siết dung sai Newton ở 96k: vẫn −9 dB. 0 lần giải hỏng.
+  - ngspice cùng netlist, bước tự chỉnh: −86 đến −92 dB; ép bước 10,4 µs (96 kHz): −10 dB. Một bộ giải khác, cùng bước, cùng lỗi.
+  - Nghe được gì: 15 kHz 0 dBFS, phần không phải hài trong dải nghe là −15 dBc ở 96k, −35 ở 192k, −63 ở 384k, −103 ở 3072k. Ở 0 dBFS chỉ 15 kHz bị; ở +6 dBFS từ 5 đến 20 kHz bị; 3 kHz không bị.
+  - Cách sửa đề nghị cho kit (chưa làm: runtime của gear phải trùng mẫu của kit): thêm hệ số tắt r cho từng trạng thái, `s = K(1+r)q − r·s_cũ` (nay r = 1), chỉ cho trạng thái của biến áp ra. Bản thử r = 0,8 ở hai trạng thái 13, 14, vẫn 96 kHz: 0, +3, +6 dBFS đều hết hỗn loạn (−179, −179, −180 dB), phần không phải hài 0 dBFS −21 -> −34 dBc, giá là 0,10 dB ở 20 kHz.
+  - Cách trong tầm gear là 4x: hết hỗn loạn tới +1 dBFS, nhưng lõi tốn gấp 1,5 đến 3 lần. Quyết định ghi cùng mục CPU.
