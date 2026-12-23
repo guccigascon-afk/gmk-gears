@@ -1,5 +1,5 @@
 # audit-4b, shipped product (rudetube_dk.h c5f5f759) against the 8x reference, 13 configurations x 60 / 1000 / 5000 Hz x -30 / -12 / +6 dBu (0 dBFS), --sec 0.5, defaults P_DRIVE 0.5 P_BIAS 0.5 P_OUT 0.15
-# summary of the 39 runs, one line per level; the full logs of the runs that FAIL follow
+# result: 32 of 39 runs exit 0. 'ok' in the last column = no flag; the tool itself writes BO QUA (not PASS) where all harmonics match below the ear threshold
 TR             60 Hz  -30 dBu | null   -97.3 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -136.6 / plugin -136.6 dBc @32 Hz | ok
 TR             60 Hz  -12 dBu | null   -97.3 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -136.4 / plugin -136.4 dBc @32 Hz | ok
 TR             60 Hz    6 dBu | null   -96.8 dB | gain  +0.000 dB | H2-H9 max diff 0.0 dB | alias ref -124.8 / plugin -124.8 dBc @148 Hz | ok
@@ -18,14 +18,15 @@ TR_OD1       1000 Hz    6 dBu | null   -72.1 dB | gain  -0.004 dB | H2-H9 max di
 TR_OD1       5000 Hz  -30 dBu | null  -100.5 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -163.9 / plugin -148.5 dBc @17000 Hz | ok
 TR_OD1       5000 Hz  -12 dBu | null   -74.6 dB | gain  -0.000 dB | H2-H9 max diff 0.1 dB | alias ref -92.5 / plugin -92.5 dBc @11000 Hz | ok
 TR_OD1       5000 Hz    6 dBu | null   -41.1 dB | gain  +0.001 dB | H2-H9 max diff 0.0 dB | alias ref -57.4 / plugin -57.3 dBc @6000 Hz | Null (B-A re A rms)            -41.1 dB  FAIL (ngưỡng -60); => SỬA; FAIL audit-4b: 4b product differs from 4a Oracle above the ear thresholds (verdict SỬA)
-   exit code 1
+TR_OD2         60 Hz  -30 dBu | null   -97.7 dB | gain  -0.000 dB | H2-H9 max diff 0.1 dB | alias ref -131.0 / plugin -131.0 dBc @36 Hz | ok
+TR_OD2         60 Hz  -12 dBu | null   -89.3 dB | gain  +0.001 dB | H2-H9 max diff 0.0 dB | alias ref -135.6 / plugin -135.6 dBc @32 Hz | ok
+TR_OD2         60 Hz    6 dBu | null   -82.0 dB | gain  +0.001 dB | H2-H9 max diff 0.0 dB | alias ref -130.4 / plugin -130.5 dBc @88 Hz | ok
 TR_OD2       1000 Hz  -30 dBu | null   -94.5 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -152.3 / plugin -152.4 dBc @40 Hz | ok
 TR_OD2       1000 Hz  -12 dBu | null   -74.4 dB | gain  -0.004 dB | H2-H9 max diff 0.1 dB | alias ref -133.2 / plugin -133.2 dBc @1972 Hz | ok
 TR_OD2       1000 Hz    6 dBu | null   -71.8 dB | gain  -0.004 dB | H2-H9 max diff 0.0 dB | alias ref -126.3 / plugin -126.3 dBc @3976 Hz | ok
 TR_OD2       5000 Hz  -30 dBu | null   -97.8 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -153.9 / plugin -147.4 dBc @17000 Hz | ok
 TR_OD2       5000 Hz  -12 dBu | null   -72.7 dB | gain  -0.000 dB | H2-H9 max diff 0.2 dB | alias ref -73.7 / plugin -73.7 dBc @19000 Hz | ok
 TR_OD2       5000 Hz    6 dBu | null   -31.3 dB | gain  +0.008 dB | H2-H9 max diff 0.1 dB | alias ref -45.1 / plugin -47.5 dBc @14000 Hz | Null (B-A re A rms)            -31.3 dB  FAIL (ngưỡng -60); => SỬA; FAIL audit-4b: 4b product differs from 4a Oracle above the ear thresholds (verdict SỬA)
-   exit code 1
 P1             60 Hz  -30 dBu | null  -122.9 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -132.5 / plugin -132.5 dBc @36 Hz | ok
 P1             60 Hz  -12 dBu | null  -107.3 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -137.2 / plugin -137.2 dBc @32 Hz | ok
 P1             60 Hz    6 dBu | null   -89.3 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -121.6 / plugin -121.6 dBc @32 Hz | ok
@@ -41,22 +42,18 @@ P1_OD1         60 Hz    6 dBu | null   -81.0 dB | gain  -0.000 dB | H2-H9 max di
 P1_OD1       1000 Hz  -30 dBu | null   -76.9 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -144.8 / plugin -145.0 dBc @40 Hz | ok
 P1_OD1       1000 Hz  -12 dBu | null   -71.5 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -130.4 / plugin -130.3 dBc @40 Hz | ok
 P1_OD1       1000 Hz    6 dBu | null   -54.3 dB | gain  -0.005 dB | H2-H9 max diff 0.1 dB | alias ref -120.0 / plugin -75.6 dBc @56 Hz | Null (B-A re A rms)            -54.3 dB  FAIL (ngưỡng -60); => SỬA; Spur không hài (alias)  -120.0 @15024 Hz /   -75.6 @56 Hz dBc  (bỏ qua < -80)  SỬA; => SỬA; FAIL audit-4b: 4b product differs from 4a Oracle above the ear thresholds (verdict SỬA)
-   exit code 1
 P1_OD1       5000 Hz  -30 dBu | null   -88.0 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -141.7 / plugin -145.6 dBc @40 Hz | ok
 P1_OD1       5000 Hz  -12 dBu | null   -71.0 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -75.7 / plugin -79.6 dBc @9000 Hz | ok
 P1_OD1       5000 Hz    6 dBu | null   -37.9 dB | gain  +0.007 dB | H2-H9 max diff 0.1 dB | alias ref -43.5 / plugin -46.3 dBc @12000 Hz | Null (B-A re A rms)            -37.9 dB  FAIL (ngưỡng -60); => SỬA; FAIL audit-4b: 4b product differs from 4a Oracle above the ear thresholds (verdict SỬA)
-   exit code 1
 P1_OD2         60 Hz  -30 dBu | null  -101.4 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -128.8 / plugin -128.7 dBc @36 Hz | ok
 P1_OD2         60 Hz  -12 dBu | null   -85.6 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -128.6 / plugin -128.6 dBc @32 Hz | ok
 P1_OD2         60 Hz    6 dBu | null   -81.1 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -127.1 / plugin -127.0 dBc @32 Hz | ok
 P1_OD2       1000 Hz  -30 dBu | null   -70.8 dB | gain  -0.006 dB | H2-H9 max diff 0.0 dB | alias ref -137.5 / plugin -137.5 dBc @40 Hz | ok
 P1_OD2       1000 Hz  -12 dBu | null   -73.3 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -128.5 / plugin -128.4 dBc @40 Hz | ok
 P1_OD2       1000 Hz    6 dBu | null   -57.5 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -109.5 / plugin -85.7 dBc @52 Hz | Null (B-A re A rms)            -57.5 dB  FAIL (ngưỡng -60); => SỬA; FAIL audit-4b: 4b product differs from 4a Oracle above the ear thresholds (verdict SỬA)
-   exit code 1
 P1_OD2       5000 Hz  -30 dBu | null   -80.8 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -108.1 / plugin -132.0 dBc @1000 Hz | ok
 P1_OD2       5000 Hz  -12 dBu | null   -60.9 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -61.5 / plugin -60.4 dBc @14000 Hz | Spur không hài (alias)   -61.5 @14000 Hz /   -60.4 @14000 Hz dBc  (bỏ qua < -80)  GHI (ABX; => GHI
 P1_OD2       5000 Hz    6 dBu | null   -34.9 dB | gain  +0.018 dB | H2-H9 max diff 0.2 dB | alias ref -44.0 / plugin -47.0 dBc @14000 Hz | Null (B-A re A rms)            -34.9 dB  FAIL (ngưỡng -60); => SỬA; FAIL audit-4b: 4b product differs from 4a Oracle above the ear thresholds (verdict SỬA)
-   exit code 1
 PK1            60 Hz  -30 dBu | null  -124.9 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -137.6 / plugin -137.6 dBc @32 Hz | ok
 PK1            60 Hz  -12 dBu | null  -119.8 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -131.6 / plugin -131.5 dBc @36 Hz | ok
 PK1            60 Hz    6 dBu | null   -95.8 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -120.3 / plugin -120.3 dBc @92 Hz | ok
@@ -111,14 +108,38 @@ P1_OD2_PAD   1000 Hz    6 dBu | null   -71.6 dB | gain  -0.005 dB | H2-H9 max di
 P1_OD2_PAD   5000 Hz  -30 dBu | null   -80.0 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -107.6 / plugin -135.0 dBc @40 Hz | ok
 P1_OD2_PAD   5000 Hz  -12 dBu | null   -72.2 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -63.0 / plugin -63.0 dBc @1000 Hz | ok
 P1_OD2_PAD   5000 Hz    6 dBu | null   -35.6 dB | gain  +0.018 dB | H2-H9 max diff 0.2 dB | alias ref -44.4 / plugin -46.6 dBc @14000 Hz | Null (B-A re A rms)            -35.6 dB  FAIL (ngưỡng -60); => SỬA; FAIL audit-4b: 4b product differs from 4a Oracle above the ear thresholds (verdict SỬA)
-   exit code 1
-   
+TR_LPF         60 Hz  -30 dBu | null   -97.3 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -133.1 / plugin -133.2 dBc @32 Hz | ok
+TR_LPF         60 Hz  -12 dBu | null   -97.3 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -133.5 / plugin -133.5 dBc @32 Hz | ok
+TR_LPF         60 Hz    6 dBu | null   -97.4 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -124.2 / plugin -124.3 dBc @88 Hz | ok
 TR_LPF       1000 Hz  -30 dBu | null   -90.8 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -126.4 / plugin -124.1 dBc @40 Hz | ok
 TR_LPF       1000 Hz  -12 dBu | null   -87.8 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -125.3 / plugin -125.1 dBc @40 Hz | ok
 TR_LPF       1000 Hz    6 dBu | null   -72.4 dB | gain  -0.004 dB | H2-H9 max diff 0.0 dB | alias ref -106.6 / plugin -106.7 dBc @40 Hz | ok
 TR_LPF       5000 Hz  -30 dBu | null   -59.1 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -126.5 / plugin -114.3 dBc @13984 Hz | ok
 TR_LPF       5000 Hz  -12 dBu | null   -59.1 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -113.6 / plugin -112.9 dBc @40 Hz | ok
 TR_LPF       5000 Hz    6 dBu | null   -60.5 dB | gain  +0.002 dB | H2-H9 max diff 0.0 dB | alias ref -92.0 / plugin -92.0 dBc @40 Hz | ok
+
+# NEGATIVE CONTROL, TR 1 kHz with output +1 dB: must FAIL
+FAIL audit-4b: 4b product differs from 4a Oracle above the ear thresholds (verdict SỬA)
+exit code 1
+
+# SCRATCH COPY with CompModel.h setRtMode(true) removed (NOT the shipped product): the failing points again
+TR_OD2       5000 Hz  -30 dBu | null   -97.8 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -153.9 / plugin -147.4 dBc @17000 Hz | ok
+TR_OD2       5000 Hz  -12 dBu | null   -72.7 dB | gain  -0.000 dB | H2-H9 max diff 0.2 dB | alias ref -73.7 / plugin -73.7 dBc @19000 Hz | ok
+TR_OD2       5000 Hz    6 dBu | null   -70.8 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -45.1 / plugin -45.1 dBc @4000 Hz | ok
+P1_OD1       1000 Hz  -30 dBu | null   -76.9 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -144.8 / plugin -145.0 dBc @40 Hz | ok
+P1_OD1       1000 Hz  -12 dBu | null   -71.5 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -130.4 / plugin -130.3 dBc @40 Hz | ok
+P1_OD1       1000 Hz    6 dBu | null   -72.7 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -120.0 / plugin -120.0 dBc @15024 Hz | ok
+P1_OD1       5000 Hz  -30 dBu | null   -88.0 dB | gain  -0.000 dB | H2-H9 max diff 0.0 dB | alias ref -141.7 / plugin -145.6 dBc @40 Hz | ok
+P1_OD1       5000 Hz  -12 dBu | null   -74.0 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -75.7 / plugin -79.6 dBc @9000 Hz | ok
+P1_OD1       5000 Hz    6 dBu | null   -66.5 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -43.5 / plugin -43.5 dBc @9000 Hz | ok
+P1_OD2       1000 Hz  -30 dBu | null   -70.8 dB | gain  -0.006 dB | H2-H9 max diff 0.0 dB | alias ref -137.5 / plugin -137.5 dBc @40 Hz | ok
+P1_OD2       1000 Hz  -12 dBu | null   -73.3 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -128.5 / plugin -128.4 dBc @40 Hz | ok
+P1_OD2       1000 Hz    6 dBu | null   -71.4 dB | gain  -0.005 dB | H2-H9 max diff 0.0 dB | alias ref -109.5 / plugin -109.5 dBc @19976 Hz | ok
+P1_OD2       5000 Hz  -30 dBu | null   -80.8 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -108.1 / plugin -132.0 dBc @1000 Hz | ok
+P1_OD2       5000 Hz  -12 dBu | null   -71.8 dB | gain  -0.001 dB | H2-H9 max diff 0.0 dB | alias ref -61.5 / plugin -61.5 dBc @14000 Hz | ok
+P1_OD2       5000 Hz    6 dBu | null   -62.9 dB | gain  -0.001 dB | H2-H9 max diff 0.1 dB | alias ref -44.0 / plugin -44.0 dBc @1000 Hz | ok
+
+# full logs of the shipped runs that FAIL
 
 ######## P1_OD1_1000.txt
 product: dsp Engine @ 48000 Hz, latency 79 samples removed, controls {'drive': 0.0, 'output': 0.0, 'mix': 1.0, 'pot_P_BIAS': 0.5, 'pot_P_DRIVE': 0.5, 'pot_P_OUT': 0.15, 'config': 4}
@@ -615,8 +636,6 @@ THD 6 dBu: BỎ QUA (KHÔNG phải PASS: mức quá nhỏ để kết luận; m�
 Hint: if gain and every H row above are BỎ QUA, what fails is alias of a lone sine. Up to the working level it must pass (raise --os); above it (overload) os-pick decides, on music: run this frequency up to the working level and give os-pick the overload level
 FAIL audit-4b: 4b product differs from 4a Oracle above the ear thresholds (verdict SỬA)
 exit code 1
-
-######## TR_LPF_60.txt
 
 ######## TR_OD1_5000.txt
 product: dsp Engine @ 48000 Hz, latency 79 samples removed, controls {'drive': 0.0, 'output': 0.0, 'mix': 1.0, 'pot_P_BIAS': 0.5, 'pot_P_DRIVE': 0.5, 'pot_P_OUT': 0.15, 'config': 1}
