@@ -13,7 +13,7 @@ TR_IN_LM	-	Edcor WSM10K/10K primary inductance: only bounded by the maker plot (
 TR_IN_DCR_P	-	Edcor WSM10K/10K, edcorusa.com/products/wsm_series-isolation, 10K variant	hãng	350
 TR_IN_DCR_S	-	Edcor WSM10K/10K, edcorusa.com/products/wsm_series-isolation, 10K variant	hãng	350
 TR_IN_K	-	Edcor WSM10K/10K coupling factor estimate	PROXY	0.9995
-TR_OUT_LM	-	XS1100 series primary measured 24 H at 100 Hz small signal, so 6 H with primaries parallel; rises several times with level (another Edcor: 5 to 35 H); no measurement of this unit; band 6..35 H is the main bass uncertainty	PROXY	15
+TR_OUT_LM	-	one primary winding = both primaries in parallel. Two sources: groupdiy thread 46200, one XS1100, primaries in series 24 H at 100 Hz small signal -> 6 H; Edcor XS1100_PLOT.pdf (sha256 b9132ecf) response droop -> 3..9 H at 0.04..0.07 V/Hz, the flux of -12 dBu in. Band 3..9 H; core loss and L rising with level not modelled	PROXY	6
 TR_OUT_DCR_P	-	Edcor XS1100_Spec.pdf: pins 1-2 104 ohm, 4-5 120 ohm; mean per winding	hãng	112
 TR_OUT_DCR_S	-	Edcor XS1100_Spec.pdf: pins 7-8 64 ohm, 9-10 56 ohm; mean per winding	hãng	60
 TR_OUT_K	-	Edcor XS1100 coupling factor estimate	PROXY	0.9995

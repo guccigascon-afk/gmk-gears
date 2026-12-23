@@ -470,6 +470,7 @@ Kết quả:
 | VST3, pluginval mức 10 | Build không cảnh báo, CTest 3/3, pluginval đạt (Linux) | `evidence/pluginval.txt` |
 
 - Trầm 20…200 Hz: DSP trùng ngspice trong 0,04 dB (`evidence/lf_response_r7.txt`). TR mặc định, dB so với 1 kHz: 20 Hz −13,0; 30 −2,5; 45 +5,3; 60 +3,6; 100 +1,2. Đỉnh là cộng hưởng `TR_OUT_LM` (15 H, PROXY) với C15 1u, không phải lỗi DSP.
+- **`TR_OUT_LM` 15 → 6 H (23/12).** Hai nguồn về đúng linh kiện: đồ thị hãng `XS1100_PLOT.pdf` cho 3…9 H ở từ thông gần mức demo; một máy trên groupdiy 46200 đo 24 H nối tiếp = 6 H một cuộn. TR mặc định, dB so với 1 kHz: 30 Hz −2,5 → −13,0; 50 Hz +5,0 → +0,3; 70 Hz +2,6 → +7,4; 100 Hz +1,2 → +3,9. DSP khớp ngspice trong 0,04 dB (`evidence/lf_response_6H.txt`). Số trầm ở các dòng trên là của 15 H. Ngược lại: đồ thị của người thiết kế chỉ khớp khoảng 35 H, nhưng prototype đó nối nhầm biến áp vào. Chưa mô hình: L tăng theo mức, tổn hao lõi. PROXY, chưa nghe.
 - DEMO đầu tiên (pentode Overdrive) có khoảng 20 chỗ nhảy nhỏ do lỗi cũ; đã render lại bằng DSP mới, cùng thiết lập.
 
 ## CPU (mỗi phiên bản DSP, cùng máy)
