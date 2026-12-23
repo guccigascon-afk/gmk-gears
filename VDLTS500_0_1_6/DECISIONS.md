@@ -236,3 +236,7 @@ Bản mới nhất ở dòng cuối. Agent đọc dòng này đầu mỗi phiên
 - `--vfs-out` nay SUY RA từ mạch: **62,2956 V/FS** (`tests/probe_vfs_out.{cpp,txt}`: 13,790838 x 0,692042 x 0,932836 x 4,030303 x 0,454954 x 4, nhân tải T2 1,908069/2). Số fit cũ 62,326 lệch 0,004 dB: nó không che sai số gain nào. audit-4b r12 chạy lại với số suy ra: gain sản phẩm so với Oracle +0,032…+0,040 dB (−20…+6 dBu; số cũ +0,037…+0,044), H3 ở +6 dBu −53,8 so với −54,0 dBc, mọi hàng BỎ QUA.
 - Sai số tuyệt đối so với máy thật vẫn còn, và là của mạch, không phải của phép fit: 1 kHz SAT − model 9,64 V, JPK 9,2 V = +0,40 dB (pot 20 %, DMM 2 chữ số).
 - Trạng thái T2_LM, T2_K: UNVERIFIED. Netlist, sản phẩm không đổi.
+
+### 2026-12-23 · M3.5 Cổng kiểm và CPU sau M3
+- CPU xen kẽ cũ (main b4ce782) / mới, 5 vòng, ns mỗi mẫu stereo, nhỏ nhất: 48k 1513,6 / 1513,4 · 96k 1476,4 / 1473,4 · 192k 785,2 / 774,7. Trung vị: 1555/1573 · 1485/1494 · 809/839; các vòng lệch nhau tới 20 %, nên kết luận chỉ là "không thấy tăng".
+- PASS tại máy này: `check_layout`, `manifest --verify-copies`, `same_files.py`, `check --release` TS500, `check --release --allow-accept` MP573 (2 ACCEPT chưa duyệt, có từ trước), `check` rude_tube (1 ACCEPT chưa duyệt, có từ trước), `test_audit_fixes.py` 26/26 không SKIPPED, CTest TS500 3/3, pluginval mức 10.
