@@ -8,6 +8,11 @@
 #ifndef GMK_DK_NEWTON_TOL
 #define GMK_DK_NEWTON_TOL 1e-7
 #endif
+// Newton stops at an estimated 1e-5 V left on a device port (kit default 1e-7): 19 to 30 % fewer iterations when it clips, output within
+// -118 dB of the exact solution (tests/mp573_tol.cpp). MP573DK keeps the default.
+#ifndef GMK_DK_STEP_TOL
+#define GMK_DK_STEP_TOL 1e-5
+#endif
 #ifndef GMK_DEV_MASK
 #define GMK_DEV_MASK ((1u << 1) | (1u << 2))
 #endif

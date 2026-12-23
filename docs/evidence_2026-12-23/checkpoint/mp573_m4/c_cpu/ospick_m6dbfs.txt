@@ -1,0 +1,8 @@
+# cmd: python3 -I ../../kit-solver/gearmodkit/kit/tools/gmk.py os-pick netlist/MP573_R2.net --models spice/models_dk.lib --map docs/sync_map.tsv --gnd GND,0V --set 'SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039,P1=0.5' --rs 150 --load OUT_P,OUT_N=24k --in IN_P,IN_N --out OUT_P,OUT_N --vfs-in 13.794 --vfs-out 13.794 --no-auto --dbfs -6 --save pick_0.5_-6.txt
+# gmk 0.16.31 os-pick | netlist netlist/MP573_R2.net sha256 42b27d1c
+os-pick netlist/MP573_R2.net: NMR limit 0 dB, host 48000 Hz, V/FS 13.794/13.794, levels [-6.0] dBFS ([16.0] dBu), signal = 85 dB SPL (assumption), error = product - 16x Oracle
+product: --set SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039,P1=0.5 ; SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039,P1=1 | --linearize - (Oracle: full circuit)
+  2x: worst NMR    27.3 dB @   1920 Hz (solo high note 3.1 kHz @ 16 dBu, SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039,P1=1) | lin +0.24 dB/+2.8 deg, alias +27.3 dB | +6 dBFS stable | CPU 14.64 % | over
+  4x: worst NMR    12.9 dB @    704 Hz (solo high note 3.1 kHz @ 16 dBu, SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039,P1=1) | lin +0.06 dB/+0.5 deg, alias +12.9 dB | +6 dBFS stable | CPU 29.82 % | over
+  8x: worst NMR     1.0 dB @   1728 Hz (solo high note 3.1 kHz @ 16 dBu, SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039,P1=1) | lin -0.01 dB/+0.1 deg, alias +1.0 dB | +6 dBFS stable | CPU 41.84 % | over
+=> os-pick: no tested OS reaches the limit (closest: --os 8, +1.0 dB); raise the OS, drop --linearize or fix the circuit model (do not ship above the limit)

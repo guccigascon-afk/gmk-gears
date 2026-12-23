@@ -1,0 +1,6 @@
+# cmd: python3 -I ../../kit-solver/gearmodkit/kit/tools/gmk.py os-pick netlist/MP573_R2.net --models spice/models_dk.lib --map docs/sync_map.tsv --gnd GND,0V --set 'SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039,P1=1' --rs 150 --load OUT_P,OUT_N=24k --in IN_P,IN_N --out OUT_P,OUT_N --vfs-in 13.794 --vfs-out 13.794 --no-auto --dbfs -18 --save pick_1_-18.txt
+# gmk 0.16.31 os-pick | netlist netlist/MP573_R2.net sha256 42b27d1c
+os-pick netlist/MP573_R2.net: NMR limit 0 dB, host 48000 Hz, V/FS 13.794/13.794, levels [-18.0] dBFS ([4.0] dBu), signal = 85 dB SPL (assumption), error = product - 16x Oracle
+product: --set SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039,P1=1 | --linearize - (Oracle: full circuit)
+  2x: worst NMR    -8.5 dB @  12966 Hz (cymbal noise 5-16 kHz @ 4 dBu) | +6 dBFS stable | CPU 24.96 % | PASS
+=> os-pick: use --os 2 in dk bridge (lowest OS under the masking threshold on these signals; lone test sines not asked, see --strict)

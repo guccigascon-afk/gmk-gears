@@ -149,3 +149,10 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 
 ## 2026-12-23 · MP573: đánh thủng B-E của BC550C 8,2 V (`mp573_dk.h=431ca459`)
 - 6 -> 8,2 V, đo trên họ hàng (BC107, BC846B), không phải trên BC550C; nguồn và độ nhạy ở `mp573_gate/docs/DECISIONS_MP573.md`. Hồi phục của lõi MP573 sau burst +12/+18/+24 dBFS: 110/145/160 -> 130/195/220 ms.
+
+## 2026-12-23 · CPU của MP573 trong V-STRIP X: `GMK_DK_STEP_TOL` 1e-7 -> 1e-5 (`source/preamp/Mp573Line.h`)
+- Không cắt: không đổi. Khi cắt: số vòng Newton giảm 19-30 % ở các tín hiệu thử, đầu ra lệch nghiệm đúng tối đa −118 dB. Tổng số lệnh của lõi chỉ giảm 10 % (1 kHz 0 dBFS), 5-6 % (5 kHz +6, +12). Test `tests/mp573_tol.cpp`: đỏ ở 1e-7, xanh ở 1e-5. MP573DK giữ mặc định của kit.
+- HQ stereo, 1 kHz −18 / 0, 5 kHz +6 / +12 dBFS, thấp nhất của 5 lần xen kẽ: trước 20,5 / 45,0 / 137,7 / 96,8 %, sau 23,9 / 42,7 / 131,2 / 92,6 % một nhân (máy đang bận, sai số lớn hơn phần giảm). 5 kHz +6 dBFS vẫn VƯỢT một nhân.
+- `processStereo` của runtime: trùng từng bit, không nhẹ hơn, không dùng. Phần lớn chi phí là vòng Newton khi cắt; hệ số tắt đề nghị cho kit ở mục 15 kHz (`mp573_gate/docs/DECISIONS_MP573.md`) giảm thêm 33-46 % số vòng ở 5 kHz +6 dBFS.
+- Oversampling: giữ 2x. `os-pick`: −18 dBFS đạt ở 2x (NMR −8,5 dB, trim P1 = 1); −6 và 0 dBFS không mức nào đạt với P1 = 1 (2x +27,3 / +45,2; 4x +12,9 / +22,7; 8x +1,0 / +5,8 dB). Kết quả riêng cho trim giữa: chưa có. `--cpu-only --dsp dsp` từ chối MP573DK vì không phải sản phẩm `dk bridge`.
+- Bằng chứng: `docs/evidence_2026-12-23/checkpoint/mp573_m4/c_cpu/`. ASan/UBSan chưa chạy trên thay đổi này.

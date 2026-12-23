@@ -212,3 +212,4 @@
   - Nghe được gì: 15 kHz 0 dBFS, phần không phải hài trong dải nghe là −15 dBc ở 96k, −35 ở 192k, −63 ở 384k, −103 ở 3072k. Ở 0 dBFS chỉ 15 kHz bị; ở +6 dBFS từ 5 đến 20 kHz bị; 3 kHz không bị.
   - Cách sửa đề nghị cho kit (chưa làm: runtime của gear phải trùng mẫu của kit): thêm hệ số tắt r cho từng trạng thái, `s = K(1+r)q − r·s_cũ` (nay r = 1), chỉ cho trạng thái của biến áp ra. Bản thử r = 0,8 ở hai trạng thái 13, 14, vẫn 96 kHz: 0, +3, +6 dBFS đều hết hỗn loạn (−179, −179, −180 dB), phần không phải hài 0 dBFS −21 -> −34 dBc, giá là 0,10 dB ở 20 kHz.
   - Cách trong tầm gear là 4x: hết hỗn loạn tới +1 dBFS, nhưng lõi tốn gấp 1,5 đến 3 lần. Quyết định ghi cùng mục CPU.
+- 2026-12-23 · Quyết định 15 kHz: giữ 2x, không lên 4x. 4x không đạt giới hạn alias khi cắt mà lõi tốn gấp 1,5 đến 3 lần. Cách sửa thật là hệ số tắt trong kit (chờ kit). CPU và oversampling: `vstripx_src/docs/DECISIONS_X.md`, mục cùng ngày.
