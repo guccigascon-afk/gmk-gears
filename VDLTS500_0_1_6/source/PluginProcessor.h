@@ -10,6 +10,7 @@ public:
     VdlProcessor();
     void prepareToPlay(double,int) override;
     void releaseResources() override {}
+    void reset() override {engine.reset();}   // the VST3 wrapper calls it when the host stops processing
     void processBlock(juce::AudioBuffer<float>&,juce::MidiBuffer&) override;
     bool isBusesLayoutSupported(const BusesLayout&) const override;
     const juce::String getName() const override;

@@ -143,3 +143,6 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 - Hồi phục cả strip sau burst 1 kHz 85 ms (lệch dưới 1 dB so với mức cuối), trước/sau: +6 dBFS 80/80 ms, +12 130/110, +18 345/145, +24 620/160. 0 lần giải lỗi.
 - `bench 48000 2` xen kẽ 8 cặp: mới/cũ 1,007 (trong nhiễu của máy).
 - Linux local: build, ctest 3/3, `verify_x` (polarity-null −137,68 dB), `sound_probe`, pluginval strictness 10, ASan/UBSan `native_check`+`sc_check`+`callback_check` PASS. Windows: NOT RUN, xem CI.
+
+## 2026-12-23 · `reset()` xóa cả dòng từ hóa T2 của tape
+- `Voice::resetTape` sót `RawBlock::im`: sau stop/start đầu ra lệch engine mới tới 0,056 FS (18 ca: 3 quality x 6 cài đặt; 12 ca lệch, 6 ca có compression 80 mà drive mặc định hoặc 0 thì không). Thêm `t.im = 0`: 18/18 ca trùng từng bit. Test: `native_check` khối (b2), đỏ trước (0,0316), xanh sau.

@@ -3,6 +3,7 @@
 // exact 77-sample bypass, mono/stereo, odd block sizes, 44.1-192 kHz, invalid input samples.
 #include "rt_guard.h"
 #include "Strip.h"
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -166,6 +167,37 @@ int main() {
             return 7;
         }
         std::printf("PASS silence-after-prepare=%.2f dBFS, silence-after-resetRealtime=%.2f dBFS\n", dbPrep, dbReset);
+    }
+
+    // (b2) After resetRealtime() the engine plays exactly like a fresh one (all three quality modes, one-sided loud low-frequency burst before it).
+    for (int q = 0; q < 3; ++q) {
+        static vtrc::Engine used, fresh;
+        static float ul[512], ur[512], fl[512], fr[512];
+        float* uc[] = {ul, ur};
+        float* fc[] = {fl, fr};
+        float p[vtrc::parameterCount];
+        for (int i = 0; i < vtrc::parameterCount; ++i) p[i] = vtrc::kDefault[i];
+        p[vtrc::gain] = 10.0f; p[vtrc::drive] = 10.0f; p[vtrc::compression] = 80.0f; p[vtrc::quality] = static_cast<float>(q);
+        used.prepare(48000.0, p[vtrc::gain], q); fresh.prepare(48000.0, p[vtrc::gain], q);
+        for (int b = 0; b < 94; ++b) {
+            for (int i = 0; i < 512; ++i) {
+                const double s = std::sin(2.0 * 3.14159265358979 * 40.0 * (b * 512 + i) / 48000.0);
+                ul[i] = static_cast<float>(s > 0 ? 0.9 * s : 0.1 * s); ur[i] = -ul[i];
+            }
+            used.process(uc, 2, 512, p, false);
+        }
+        used.resetRealtime();
+        double worst = 0;
+        for (int b = 0; b < 47; ++b) {
+            for (int i = 0; i < 512; ++i) {
+                ul[i] = fl[i] = static_cast<float>(0.25 * std::sin(2.0 * 3.14159265358979 * 100.0 * (b * 512 + i) / 48000.0));
+                ur[i] = fr[i] = 0.5f * ul[i];
+            }
+            used.process(uc, 2, 512, p, false); fresh.process(fc, 2, 512, p, false);
+            for (int i = 0; i < 512; ++i) worst = std::max({worst, std::abs(double(ul[i]) - fl[i]), std::abs(double(ur[i]) - fr[i])});
+        }
+        std::printf("%s quality %d: after resetRealtime vs fresh engine, max difference %.3g\n", worst == 0 ? "PASS" : "FAIL", q, worst);
+        if (worst != 0) return 12;
     }
 
     // (c) byMp573: 1->0 after Gain sweep: zero dc() calls & max single-block callback latency < 200 us (B2 regression).
