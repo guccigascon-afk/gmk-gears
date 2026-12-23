@@ -1,0 +1,58 @@
+--- /tmp/claude-0/s/965460109556/scratchpad/cpu/base/rude_tube_proj_src/dsp/source/gmk_dk_runtime.h	2026-12-23 06:24:39.000000000 +0000
++++ /tmp/claude-0/s/965460109556/scratchpad/cpu/v1/gmk_dk_runtime.h	2026-12-23 06:37:50.194689687 +0000
+@@ -537,6 +537,7 @@
+     double gain = 1.0;
+ };
+ 
++#include "gmk_dk_tubes.h"
+ class Model {
+ public:
+     static constexpr int kMaxCore = 4;
+@@ -655,6 +656,7 @@
+                 default: break;
+             }
+         }
++        tkp.setup(dev, curv, nv); if (!hasAvx2) tkp.on = false;
+         Jlu.assign(nv * nv, 0); invd.assign(nv, 0); jpiv.assign(nv, 0); luValid = false;
+         G.assign(M * M, 0); Cd.assign(M * M, 0); A.assign(M * M, 0); X.assign(M * nr, 0); piv.assign(M, 0); eqr.assign(M, 1.0); eqc.assign(M, 1.0);
+         Um.assign(M * ns, 0); Qm.assign(ns * M, 0); NvM.assign(nv * M, 0); NiM.assign(M * nv, 0); bu.assign(M, 0); bdc.assign(M, 0); dd.assign(M, 0);
+@@ -709,7 +711,7 @@
+     void resetStatesToDC() noexcept {
+         if (hasChain) { for (auto& st : subStages) st.resetStatesToDC(); return; }
+         s = sdc;
+-        v = vdc;
++        v = vdc; ++tkGen;
+         vprev = vdc; vpp = vdc; pinOk = false; errEx = errTan = 0.0;
+         for (size_t i = 0; i < dev.size(); ++i)
+             for (int j = 0; j < 17; ++j) dev[i].p[j] = devdc[i].p[j];
+@@ -1024,8 +1026,20 @@
+         if (hasAvx2) {
+ #ifdef GMK_KMT_AVX2
+             stereoPinColAvx2(PUT, PuP, PdcP, s.data(), R.s.data(), uL, uR, pin.data(), R.pin.data(), nv, ns);
++            if (tkp.on) {
++                if (tkGen != tkp.genL || R.tkGen != tkp.genR || tkp.peer != &R) { tkp.seed(v.data(), R.v.data()); tkp.genL = tkGen; tkp.genR = R.tkGen; tkp.peer = &R; }
++                const long it0 = tkp.iters;
++                if (tkp.run(pin.data(), R.pin.data())) {
++                    tkp.out(tkp.cur, cur.data(), R.cur.data()); tkp.out(tkp.v0, v.data(), R.v.data());
++                } else {                                                    // bounded: the scalar solver with its own rescue ladder, from the last good point
++                    vprev = v; vpp = v; R.vprev = R.v; R.vpp = R.v; luValid = false; R.luValid = false; pinOk = false; R.pinOk = false;
++                    solveNonlinearStep(); R.solveNonlinearStep(); ++tkGen;
++                }
++                iters += tkp.iters - it0; R.iters += tkp.iters - it0;
++            } else {
+             solveNonlinearStep();
+             R.solveNonlinearStep();
++            }
+             stereoOutStateColAvx2(Du, Ddc, DU.data(), DN.data(), SUT, SNT, SuP, SdcP,
+                                   s.data(), R.s.data(), cur.data(), R.cur.data(), uL, uR, yL, yR, s2.data(), R.s2.data(), nv, ns);
+ #else
+@@ -1204,7 +1218,9 @@
+     alignas(32) double PdcP[16]{};
+     alignas(32) double SuP[32]{};
+     alignas(32) double SdcP[32]{};
++    TubePair tkp; unsigned tkGen = 1;
+     inline void syncKmT() noexcept {
++        if (tkp.on) tkp.setK(Km.data());
+         if (nv > 0 && nv <= 8 && (int)Km.size() >= nv * nv) {
+             std::memset(KmT, 0, sizeof(KmT));
+             for (int q = 0; q < nv; ++q)

@@ -1,0 +1,52 @@
+
+Subcircuit summary:
+Circuit 1: top                             |Circuit 2: top                             
+-------------------------------------------|-------------------------------------------
+c (39)                                     |c (39)                                     
+D_z2v4_2 (2)                               |D_z2v4_2 (2)                               
+D_1_914e_09_2 (5)                          |D_1_914e_09_2 (5)                          
+D_1_4004e_09_2 (2)                         |D_1_4004e_09_2 (2)                         
+P_10000_3 (2)                              |P_10000_3 (2)                              
+Q_2_6488e_09_3 (1)                         |Q_2_6488e_09_3 (1)                         
+r (60)                                     |r (60)                                     
+RN1_k_6 (1)                                |RN1_k_6 (1)                                
+RN2_k_8 (1)                                |RN2_k_8 (1)                                
+SW1A_k_3 (1)                               |SW1A_k_3 (1)                               
+SW1B_k_3 (1)                               |SW1B_k_3 (1)                               
+SW2A_k_3 (1)                               |SW2A_k_3 (1)                               
+SW2B_k_3 (1)                               |SW2B_k_3 (1)                               
+SW3A_k_3 (1)                               |SW3A_k_3 (1)                               
+SW3B_k_3 (1)                               |SW3B_k_3 (1)                               
+SW4A_k_3 (1)                               |SW4A_k_3 (1)                               
+SW4B_k_3 (1)                               |SW4B_k_3 (1)                               
+T1_k_4 (1)                                 |T1_k_4 (1)                                 
+T2_k_8 (1)                                 |T2_k_8 (1)                                 
+U1_k_8 (1)                                 |U1_k_8 (1)                                 
+U10_k_8 (1)                                |U10_k_8 (1)                                
+U11_k_8 (1)                                |U11_k_8 (1)                                
+U12_k_8 (1)                                |U12_k_8 (1)                                
+U13_k_3 (1)                                |U13_k_3 (1)                                
+U14_k_8 (1)                                |U14_k_8 (1)                                
+U2_k_8 (1)                                 |U2_k_8 (1)                                 
+U3_k_8 (1)                                 |U3_k_8 (1)                                 
+U4_k_8 (1)                                 |U4_k_8 (1)                                 
+U5_k_8 (1)                                 |U5_k_8 (1)                                 
+U6_k_12 (1)                                |U6_k_12 (1)                                
+U7_k_12 (1)                                |U7_k_12 (1)                                
+U8_k_12 (1)                                |U8_k_12 (1)                                
+U9_k_8 (1)                                 |U9_k_8 (1)                                 
+Number of devices: 137                     |Number of devices: 137                     
+Number of nets: 106                        |Number of nets: 106                        
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+Netlists match uniquely.
+Circuits match correctly.
+
+Subcircuit pins:
+Circuit 1: top                             |Circuit 2: top                             
+-------------------------------------------|-------------------------------------------
+(no pins)                                  |(no pins)                                  
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes top and top are equivalent.
+Circuits match uniquely.
