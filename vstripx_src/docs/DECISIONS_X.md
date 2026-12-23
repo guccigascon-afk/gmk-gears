@@ -129,4 +129,4 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 
 ## 2026-12-23 · Runtime sync (`gmk_dk_runtime.h=13e7168f`)
 - Kit P0 (NaN guard `nv == 0` và đường bảng, từ chối bảng cho OPTO/HYST). `mp573_dk.h` không có OPTO, HYST hay bảng; `MP573Engine` render bit-identical với runtime trước (`e9ad4ad8`) ở 1 kHz +4/+14/+18 dBu và 15 kHz +10 dBu.
-- Build / ctest / pluginval V-STRIP X trên runtime này: NOT RUN local, chờ CI.
+- V-STRIP X trên runtime này (Linux local, 23/12): build OK, ctest 3/3 PASS, `verify_x` PASS (polarity-null −137,68 dB). Pluginval, ASan, Windows: NOT RUN local, xem CI PR #11.
