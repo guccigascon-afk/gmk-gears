@@ -1,0 +1,16 @@
+# rerun by the coordinator 2026-12-23 09:56Z, load 3.6-5.4, 24000 samples, best of 2 per line
+INSTR TR 1k -18 h_base 161809 /sample
+INSTR TR 1k -18 h_v2 27969 /sample
+h_base 0 1000 -18: wall_us/spl 37.9786 cpu% 182.30 iters/solve 2.828 fails 0 bad 0
+h_base 0 1000 -18: wall_us/spl 52.2303 cpu% 250.71 iters/solve 2.828 fails 0 bad 0
+h_base 0 1000 -18: wall_us/spl 60.3514 cpu% 289.69 iters/solve 2.828 fails 0 bad 0
+h_base 0 15000 0: wall_us/spl 130.2634 cpu% 625.26 iters/solve 6.705 fails 4529 bad 0
+h_base 0 15000 0: wall_us/spl 96.1655 cpu% 461.59 iters/solve 6.705 fails 4529 bad 0
+h_base 0 15000 0: wall_us/spl 98.8977 cpu% 474.71 iters/solve 6.705 fails 4529 bad 0
+h_v2 0 1000 -18: wall_us/spl 11.0200 cpu% 52.90 iters/solve 2.985 fails 0 bad 0
+h_v2 0 1000 -18: wall_us/spl 13.5268 cpu% 64.93 iters/solve 2.985 fails 0 bad 0
+h_v2 0 1000 -18: wall_us/spl 14.1261 cpu% 67.81 iters/solve 2.985 fails 0 bad 0
+h_v2 0 15000 0: wall_us/spl 16.5549 cpu% 79.46 iters/solve 7.564 fails 0 bad 0
+h_v2 0 15000 0: wall_us/spl 31.9600 cpu% 153.41 iters/solve 7.564 fails 0 bad 0
+h_v2 0 15000 0: wall_us/spl 32.4726 cpu% 155.87 iters/solve 7.564 fails 0 bad 0
+# null against the converged solver: base/v2: TR 1k -18: -152.6/-182.9; TR 15k 0: -32.7/-156.8 (4529 failed solves/0); P1 1k 0: -162.1/-178.3; P1_OD2 1k 0: -57.8/-162.7 (10/0); P1_OD2 15k 0: -23.6/-155.7 (6000/0)
