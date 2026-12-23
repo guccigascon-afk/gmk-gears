@@ -4,13 +4,14 @@ Usage: test_overload_recovery.py <gmk.py> [VBBE]          VBBE given: emit a hea
 
 Signal as V-STRIP X hph: 1 kHz, 0 dBFS = +22 dBu (13.794 V peak); -12 dBFS, then 85.3 ms at +6 / +12 / +18 / +24 dBFS, then -12 dBFS again.
 Reference: `gmk.py spice deck` from the cards WITHOUT the breakdown keys (ngspice's Gummel-Poon has none) plus one diode B-E per transistor written here:
-BV=VBBE, N=NBBE, IBV=IBBE, RS=RB+RE. Recovery time = end of the last 5 ms window that is more than 1 dB from the final level.
+BV=VBBE, N=NBBE, IBV=IBBE, on the inner junction (RB and RE drawn as resistors), plus the transformer cores T1_SAT / T2_SAT of sync_map (gmk's ngspice deck has linear transformers, the DSP has not):
+flux f' = v_winding - R i - f/TAU in a 1 F node, excess current LS/LM (sinh((f+f0)/LS) - sinh(f0/LS)) - cosh(f0/LS) f/LM, f0 = LM x DC magnetising current. Recovery time = end of the last 5 ms window that is more than 1 dB from the final level.
 PASS: |C++ - ngspice| recovery <= 10 ms or 10 %, level in every window after recovery <= 0.5 dB, 0 failed solves."""
 import math, os, re, subprocess, sys, tempfile
 import concurrent.futures as cf
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); GMK = os.path.abspath(sys.argv[1]); ALT = float(sys.argv[2]) if len(sys.argv) > 2 else None
-FULL, T1, T2, T3 = 13.794, 2048 / 48e3, 6144 / 48e3, 10240 / 48e3; TAIL = 1.0; LEVELS = (6, 12, 18, 24)
+FULL, T1, T2, T3 = 13.794, 2048 / 48e3, 6144 / 48e3, 10240 / 48e3; TAIL = 1.0; TAU = 100.0; LEVELS = (6, 12, 18, 24)
 SET = 'SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039'
 CIRC = ['--map', os.path.join(ROOT, 'docs', 'sync_map.tsv'), '--gnd', 'GND,0V', '--load', 'OUT_P,OUT_N=24k', '--rs', '150', '--in', 'IN_P,IN_N', '--out', 'OUT_P,OUT_N']
 NET = os.path.join(ROOT, 'netlist', 'MP573_R2.net'); LIB = os.path.join(ROOT, 'spice', 'models_dk.lib'); td = tempfile.mkdtemp(prefix='mp573_ovl_'); P = lambda n: os.path.join(td, n)
@@ -40,6 +41,22 @@ def cards():
     return out
 
 
+def core_lines(deck, extra):
+    """behavioural saturating cores for the ngspice deck; the DC flux comes from an .op of the same deck"""
+    fx = {c[0]: float(c[4]) for c in (l.rstrip('\n').split('\t') for l in open(os.path.join(ROOT, 'docs', 'sync_map.tsv'), encoding='utf-8')) if len(c) > 4 and re.fullmatch(r'T\d_(SAT|LM)', c[0])}
+    wind = {T: re.findall(rf'(?m)^R{T}_(\S+) (\S+) {T}_\S+_m \S+\nL{T}_\S+ {T}_\S+_m (\S+) (\S+)$', deck) for T in ('T1', 'T2')}
+    pr = ''.join(f'print i(L{T}_{w[0]})\n' for T in wind for w in wind[T])
+    open(P('op.cir'), 'w', encoding='utf-8').write(deck.replace('.op\n.end', extra + f'.control\nset numdgt=12\nop\n{pr}quit 0\n.endc\n.end'))
+    o = subprocess.run(['ngspice', '-b', 'op.cir'], cwd=td, capture_output=True, text=True, errors='replace').stdout; out = ''
+    for T, ws in wind.items():
+        assert len(ws) == 4, (T, ws); L1 = float(ws[0][3]); ls = fx[T + '_SAT']; assert L1 == fx[T + '_LM']
+        im = sum(math.sqrt(float(w[3]) / L1) * float(re.search(rf'(?i)i\(l{T}_{w[0]}\) = (\S+)', o)[1]) for w in ws); f0 = L1 * im; a = f'(V(FX{T})+{f0:.10g})/{ls:g}'
+        out += (f'BFX{T} 0 FX{T} I=V({T}_{ws[0][0]}_m,{ws[0][2]})\nCFX{T} FX{T} 0 1\nRFX{T} FX{T} 0 {TAU:g}\n'
+                f'BCO{T} {ws[0][1]} {ws[0][2]} I={ls / L1:.12g}*(sinh(max(-50,min(50,{a})))-{math.sinh(f0 / ls):.12g})-{math.cosh(f0 / ls) / L1:.12g}*V(FX{T})\n')
+        print(f'core {T}: LS {ls:g} LM {L1:g} DC magnetising current {im * 1e3:.3f} mA')
+    return out
+
+
 def env(d):
     t = np.arange(0, TAIL - 0.005, 0.005)
     return t, np.array([20 * math.log10(d[(d[:, 0] >= T3 + a) & (d[:, 0] < T3 + a + 0.005), 1].std() + 1e-6) for a in t])
@@ -57,8 +74,11 @@ def main():
     open(P('plain.lib'), 'w', encoding='utf-8').write(KEYS.sub('', open(LIB, encoding='utf-8').read()))
     deck = sh([sys.executable, '-I', GMK, 'spice', 'deck', NET, '--models', P('plain.lib'), '--set', SET + ',P1A=0.5,P1B=0.5', *CIRC]).stdout
     q = re.findall(r'(?m)^Q(\S+) (\S+) (\S+) (\S+) (\S+)$', deck); assert len(q) == 6, q
-    extra = ''.join(f'DBV{r} {b} {e} BV_{m}\n' for r, _, b, e, m in q)
-    extra += ''.join(f'.model BV_{m} D (IS=1e-30 N={c[m].get("NBBE", 1.0):g} BV={vb[m]:g} IBV={c[m].get("IBBE", 1e-5):g} RS={c[m].get("RB", 0) + c[m].get("RE", 0):g})\n' for m in sorted({x[4] for x in q}))
+    for r, C, b, e, m in q:                                  # RB and RE outside the transistor, so that the breakdown sits on the inner junction as in the DSP
+        deck = deck.replace(f'Q{r} {C} {b} {e} {m}\n', f'Q{r} {C} {r}_b {r}_e {m}_I\nRB{r} {b} {r}_b {c[m]["RB"]:g}\nRE{r} {r}_e {e} {c[m]["RE"]:g}\nDBV{r} {r}_b {r}_e BV_{m}\n')
+    extra = ''.join(f'.model BV_{m} D (IS=1e-30 N={c[m].get("NBBE", 1.0):g} BV={vb[m]:g} IBV={c[m].get("IBBE", 1e-5):g})\n' for m in c)
+    extra += ''.join(re.sub(r'\s(RB|RE)=[^\s)]+', '', l.replace(f' {l.split()[1]} ', f' {l.split()[1]}_I ', 1)) for l in open(P('plain.lib'), encoding='utf-8') if l.upper().startswith('.MODEL'))
+    extra += core_lines(deck, extra)
     inc = os.path.join(ROOT, 'dsp', 'source')
     if ALT:
         lib = KEYS.sub('', open(LIB, encoding='utf-8').read()); open(P('alt.lib'), 'w', encoding='utf-8').write(re.sub(r'(?m)^(\.MODEL .*)\)\s*$', rf'\1 VBBE={ALT:g} NBBE=1 IBBE=1e-05)', lib))
