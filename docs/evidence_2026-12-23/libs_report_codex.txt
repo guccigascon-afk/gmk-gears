@@ -1,0 +1,73 @@
+# Audit: circuit-codex-main.zip (read-only; no archive code executed, no repo edits)
+
+Unpacked: /tmp/claude-0/s/965460109556/scratchpad/codex/circuit-codex-main
+Scripts (mine): scratchpad/codex_cmp.py, codex_stat2.py; kit evaluator copy scratchpad/codex_tools/dk_engine.py
+Paths above are under /tmp/claude-0/s/965460109556/.
+
+## 1. Contents
+Upstream: https://github.com/TheAnalogMaker/circuit-codex (stated in amps/LICENSE.md; site circuitcodex.com).
+Zip comment = commit 8b3d43e; content is byte-identical to that upstream commit (git archive diff empty).
+- 8b3d43e is 125 commits OLDER than 00e2616, the commit the kit's manifest pins. models/ identical between the two.
+- Upstream HEAD a7f4834 (2026-12-22): 180 commits past the zip; adds models/7199.inc, amps/g12, ga8-gibsonette, m1974, and changes netlists/voltages (ac30, dr103, s1484, jtm45, ab763).
+  Clone: scratchpad/codex_upstream/cc
+
+Tree (833 files): amps/ (41 circuits + _template: netlist.cir, voltages.yaml, bom.yaml, meta.yaml, KiCad sch, layout, notes), models/ (23 tube .inc), pipeline/ (Python fit/verify), reference/ (tube data yaml, architectures, studies, sources.yaml), history/, docs/, site/, worker/.
+Licences: code (pipeline, site, CI) MIT; amps/ CC-BY-SA 4.0; models/ CC0 1.0. reference/, history/, docs/: no separate statement found.
+
+## 2. Device models (tubes only; no BJT, diode .model, transformer or opto)
+Equation: "Koren form" = behavioural B-source; EX=1.5 fixed; single datasheet operating point fit (12AX7: two points); no grid current.
+| model | family | source stated in header | in kit audio_std.lib |
+|---|---|---|---|
+| 12AX7 | Koren triode | RCA RC-19 1959, 2 points | yes, same params (KG1 x2) + kit adds DAFx-11 grid current |
+| 12AU7 | Koren triode | RCA RC-19 | yes + kit grid current |
+| 12AY7, 12AT7, 6SL7GT, 6CG7, 6AT6 | Koren triode | datasheet point per header | yes, identical |
+| EF86 | Koren pentode | Philips/Mullard Jan 1970 | yes, identical |
+| 6SJ7, 5879, EL84, EL34, 6V6GT, 6L6GC, KT66, 6973, 7591 | Koren pentode/beam | datasheet point per header | yes, identical |
+| 5881 | Koren pentode | RC-19 6L6GC data | no name, but parameters = 6L6GC (alias suffices) |
+| 5Y3GT, 5U4G, GZ34, EZ81 | Child V^1.5 diode | RC-19 / Philips | no |
+| 83 | exponential mercury arc | RCA/GE | no |
+6AS6 and E88CC/ECC88/6922/6DJ8: NOT in the archive. 6267 = EF86 alias (reference/tubes/ef86.yaml).
+Triode convention: codex I=E1^EX/KG1, kit 2*E1^EX/KG1, so KG1_kit = 2*KG1_codex. Pentode form is the same. The kit's imports are converted correctly.
+
+## 3. Plate current vs data (dk_engine.Devices, ref origin/feat/v1-kit-and-vstripx; error |model-meas|/meas)
+EF86 vs kit-slim/gearmodkit/fixtures/ef86_curve/EF86_curves.csv (Ia 216 pts, Ig2 42; Vg2 100/140/180)
+| card | Ia med / max (all) | Ia med / max (6 rows removed, 210) | Va>=75 (136) | Ig2 med / max |
+|---|---|---|---|---|
+| kit audio_std = codex | 14.51 / 72.5 % | 14.22 / 63.5 % | 9.28 / 38.9 % | 36.8 / 72.7 % |
+| rude_tube fit (= kit fixture ef86_curve/models.lib) | 2.60 / 52.1 % | 2.48 / 26.0 % | 2.41 / 26.0 % | 8.7 / 33.8 % |
+Abs median Ia: 0.320 mA vs 0.058 mA.
+Sheet anchor 250/140/-2.2 (3.0/0.6 mA): codex 3.000/0.600; fit 3.120/0.497 (the fit is worse at this one tabulated point).
+The 6 bad rows: Vg2=140, Vg1=-3.5, Va=15..65. Their values copy the Vg1=-3 curve (identical at Va 15..55; 1.4008 vs 1.4107 at 65). Identification is my inference from that duplication.
+The fit was fitted to this CSV (including those rows), so its score is in-sample.
+
+E88CC: codex has no card; kit audio_std has none. Only the gears card (rude_tube_proj_src/spice/models.lib, JJ fit):
+| data | n | med / max | Ia>=2 mA med / max |
+|---|---|---|---|
+| E88CC_philips_pC.csv | 375 | 14.04 / 84.4 % (abs med 0.784, max 3.52 mA) | 12.63 / 53.1 % (n=331) |
+| E88CC_plate.csv (its own JJ points) | 26 | 3.04 / 8.06 % | same |
+6AS6: nothing in codex to compare.
+12AX7: codex and kit give identical plate current: 250 V/-2 V 1.2000 mA, gm 1.600; 100 V/-1 V 0.5000 mA, gm 0.800 (both are the fit anchors, so this is not independent validation). No measured 12AX7 plate CSV was in the listed inputs. reference/studies/12ax7-calibration.md: RCA's plate graph disagrees with RCA's tabulated point by about 2x.
+
+## 4. Circuits
+41 amps, 41 netlist.cir, 41 voltages.yaml. 38 have at least one chart voltage on a node not driven by a V source (455 such nodes). meta status: 19 verified, 22 draft. No L or K lines: output transformer is omitted and rectifiers are replaced by ideal B+ (so B+ nodes are driven).
+Caveats: verified tolerance is loose (chart +-20 % on tube pins); max deviations 5.5-19.7 % with codex models. Some "charts" are third-party measurements (5e3, 5f2a: Rob Robinette); dr103, m1987, m2204 have none.
+
+Best 8 (verified, most solved anchors, plus tube variety). Path amps/<id>/netlist.cir + voltages.yaml
+| id | tubes (netlist) | solved anchors | max dev % | anchor kinds |
+|---|---|---|---|---|
+| ab165 | 5x12AX7, 2x12AT7, 2x6L6GC | 21 | 19.7 | plates, cathodes, PI, bias |
+| ab763-twin | 6x12AX7, 4x12AT7, 4x6L6GC | 20 | 14.9 | plates, cathodes, PI, screens |
+| ab763 | 6x12AX7, 4x12AT7, 2x6V6GT | 18 | 13.6 | 11 plates/cathodes + PI |
+| 5e4a | 4x12AY7, 2x12AX7, 2x6V6GT | 15 | 8.7 | rails, plates, cathode follower |
+| 5f6a | 2x12AY7, 4x12AX7, 2x5881 | 13 | 9.8 | rails, plates, follower, PI |
+| 6g3 | 5x12AX7, 2x6V6GT | 13 | 5.6 | rails, plates, cathodes, PI |
+| jtm45 | 6x12AX7, 2xKT66 | 12 | 6.5 | rails, plates, bias -105 |
+| aa964 | 3x12AX7, 2x6V6GT | 11 | 5.5 | plates, cathodes, PI |
+Pentode input check (only 3 anchors): amps/ac15 (EF86, draft), amps/5c1 (6SJ7, 4), amps/ga40 (5879, 7).
+
+Kit use: no amps/ circuit is a fixture or test. Only archived evidence gearmodkit/evidence/archive/b2_ab763_20261216/AB763N_R1.net (partial AB763). The "hon 40 mach" note is gearmodkit/docs/archive/STATE_until_20261217.md:12. kit/tools/extra/import_cir.py already reads these X-subckt netlists (I did not run it).
+Note: amps/ data is CC-BY-SA 4.0 (attribution + share-alike for derived netlists).
+
+## 5. Output transformers
+Nothing usable for TS500 T2: no inductance, leakage, K, winding DCR or saturation data. Only estimated tube-amp primary impedances in bom.yaml ("~5k:8", "~8k:8", marked as not printed), filter-choke values (10-20 H, 20 H, 3 H; DCR estimates 130/350 ohm), reverb transformer primary DCR "modeled 200 Ohm". reference/sources.yaml only links books (Reuben Lee 1955, Blume/Camilli/Boyajian 1938).
+TS500 K status: VDLTS500_0_1_6/DECISIONS.md:188 (gmk-gears): K default 0.99999 PLACEHOLDER, costs 1.82 deg at 10 kHz; T2 part not published.
