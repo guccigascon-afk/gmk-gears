@@ -1,0 +1,27 @@
+=== Validation Report: RudeTube (ABCDEF019182FAEB5664616E52445442) ===
+  [PASS] ABI & Extensions   | Descriptor & Extension VTable Integrity       (0.00 ms)
+         -> 8/12 extensions implemented with valid function tables
+  [PASS] Ports              | Audio & Note Port Topology                    (0.01 ms)
+         -> 2 audio ports, 0 note ports verified
+  [PASS] Parameters         | Parameter Bounds, Uniqueness & Text Formatting (0.07 ms)
+         -> Audited 8 parameters
+  [PASS] State & Determinism | State Save/Load Roundtrip & Reset Determinism (205.13 ms)
+         -> State bytes: 400, post-reset max sample delta: 4.80e-1
+         WARN: Non-deterministic output after state restore + reset (max delta = 0.480396)
+  [PASS] DSP Invariance     | Variable Block-Size Invariance (1, 17, 64, 512) (202.37 ms)
+         -> Max delta across block sizes: 1.04e0
+         WARN: Block size 17 differs from block size 1 by 1.04125
+         WARN: Block size 64 differs from block size 1 by 1.02174
+         WARN: Block size 512 differs from block size 1 by 1.02515
+  [PASS] Numerical Health   | Subnormal, +24 dBFS Overload & Recovery Health (980.33 ms)
+         -> NaNs: 0, Infs: 0, Subnormals: 0 | Nom(-12dB) Gain=+4.0dB | Hot(+24dB) Gain=-26.8dB (TP=-3.8dBTP) | Recovery delta=25.10dB
+         WARN: Extended post-overload release/tail decay: output at -12 dBFS differed from pre-overload nominal by 25.10 dB after 128 ms
+  [FAIL] Real-Time Safety   | Zero-Allocation Audio Thread & Thread-Check Audit (219.84 ms)
+         -> RT allocs: 1, RT frees: 0, bytes: 80, thread violations: 0
+         WARN: Real-time violation: 1 malloc(s) (80 bytes) and 0 free(s) inside process()
+  [PASS] Bypass & Smoothing | Bypass Null-Test & Parameter Zipper-Noise Audit (182.68 ms)
+         -> Bypass null residual: 1.2 dBFS | Max step slew: 0.1448/sample
+  [PASS] Extended Contracts | Format-Specific Extended Host & Plugin Contracts (0.03 ms)
+         -> IHostApplication::createInstance (IMessage + IAttributeList), IComponentHandler2 (setDirty & groupEdit), IProcessContextRequirements (0x07FF), IEditController2 (setKnobMode), IUnitInfo (1 units, 1 lists), IMidiMapping (0 standard CCs mapped)
+
+Summary: 8/9 checks passed (1 failed)

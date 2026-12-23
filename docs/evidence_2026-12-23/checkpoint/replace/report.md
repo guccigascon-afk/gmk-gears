@@ -175,7 +175,7 @@ work/bom_trial.py, 71-part RUDETUBE_R7 netlist, 6 planted faults: kit bom-diff 6
 ## 12. Owner's tool proposal: trials
 - **pcbparts-mcp (MIT, 1932e47), hosted endpoint, `work/mcp.sh`: RUN.** NE5532: finds the part; `jlc_get_pinout C7426` gives 1 OUT1, 2 IN1-, 3 IN1+, 4 VCC-, 5 IN2+, 6 IN2-, 7 OUT2, 8 VCC+, the standard dual op-amp order our netlists use for OPA2134. 6AS6 and EF86: 0 results at JLC and CSE; Mouser returns an unrelated inductor (1206AS-6N8J) and resistor (ERJ-H3EF8662V). OPTION for solid-state parts, useless for tubes. A wrong part comes back without a warning, so check the returned part number.
 - **universal-netlist run_erc (Apache-2.0, npm 2.0.2): RUN on the 11 faulted TS500 netlists** (`work/unl_erc.py`, `logs/unl_erc.txt`; telemetry off with OTEL_SDK_DISABLED=true). Clean: 0 messages (SKiDL: 19 warnings). Caught by run_erc: floating net, wrong net on a pin, open op-amp supply, two outputs shorted. Duplicate ref and duplicate pin stop at its loader. Missed: pin without net, removed part, changed value, bad value, no value. SKiDL catches the pin without net and runs in Python; universal-netlist needs Node plus a converter (about 25 lines, file hash included). Pin types come from my converter in both trials.
-- **ltspice-mcp-addon check_deck: not run (GUESS).** I did not check whether it runs as is.
+- **ltspice-mcp-addon static_checks: run, see 16.** I did not check whether it runs as is.
 - **jafit (GPL-3, 561b089): see section 15.**
 - **safe-tube-model-fit (MIT, 314b398): RUN** (`work/stm.py`). 12AX7: GE 4.44 / 166.89 %, RCA 5.52 / 89.40 % (kit 6.22 / 72.56 and 5.77 / 70.40). 6AS6, 793 paired points: Derk 4.91 / 48.05, DerkE 4.71 / 58.16 %; the shipped 6AS6 card on the same points 5.38 / 40.39 %. Its law is not in `gmk dk`. REJECT.
 - **SymPy cse (BSD-3): RUN** (`work/symcse.py`, `work/cse_bench.cpp`) on the pentode law. Same count of exp, log, pow, atan as the hand code; 77.2 vs 76.4 ns; largest difference 1.2e-15. No speed gain. It does confirm the hand-derived Jacobian, so it can serve as a test.
@@ -188,7 +188,19 @@ work/bom_trial.py, 71-part RUDETUBE_R7 netlist, 6 planted faults: kit bom-diff 6
 ## 14. circuit-codex amp corpus as a ready regression test
 The kit already takes tube cards from TheAnalogMaker/circuit-codex (CC0). It also holds 44 amp netlists (CC-BY-SA 4.0) with voltages from factory charts and a checker (MIT). a7f4834, `python -I pipeline/verify_amps.py`: 44 amps, 474 chart nodes, 1.2 s, 0 failures. With the plate and screen laws of 17 kit cards put in (`logs/codex_kitcards.txt`): median error 2.95 % (its own cards 3.10 %), 0 nodes outside tolerance; the 15 FAIL lines are its stored worst-deviation numbers changing. Many of the kit cards come from the same archive, so this is a strong check only for the cards the kit fitted itself. ADOPT as a test; run it from a clone, because CC-BY-SA files should not go into the product.
 
-## Verdicts (sections 1-7 only; the current table is coverage.tsv)
+## 15. Transformer, EF86, lcapy, pyloudnorm (owner's second list)
+Results are in proposal_items.tsv, one line per item. Commands: work/ja/run.sh, work/ja2/t.py, work/om/xf.py, work/ef/joint2.py (output joint2.out), work/lc/lc.py.
+- The EF86 gain table was read by eye from the Mullard scan, page 1 (12 rows). The joint card is checked by a Python copy of the kit law only, not by gmk.py spice ac.
+- Joint fit on every second row predicts the other rows within 0.75 dB; from the 100k block to the 220k block it misses by 2.2 to 4.2 dB.
+- The transformer capacitance and leakage were not checked against a formula or a measured part.
+
+## 16. Validation, RTSan and small trials
+- Block size, state after stop/start, free(): blocksize_verdict.txt. The block-size difference in section 9 (1.04) is the kept state, not a block-size fault. logs/hph_validate.txt is another plugin (V-STRIP X); RudeTube is logs/hph_rude.txt.
+- RTSan on the engine: clean, 5/5 planted faults caught; rt_guard 2/5. nanobench 14.8-20.4 us/sample on a busy machine.
+- HART 2165e2e: 3/3 planted faults caught. plugin-bench 97f64af: read, not run. analog-to-vst f5a9d8d: 9 tests passed, no tube, JFET or transformer.
+- ltspice-mcp-addon 83f82c6 static_checks on the 5F1 deck: beyond ngspice only duplicate names and floating nodes. REJECT.
+
+## Verdicts (OUT OF DATE, sections 1-7 only; use coverage.tsv)
 | Part | Best candidate | Tested | Net lines | Verdict |
 |---|---|---|---|---|
 | fit_curve diode/zener/BJT/JFET | scipy + ngspice as the model (work/ngfit2.py, own glue) | yes | about -135 | adopt after kit selftest passes with it |

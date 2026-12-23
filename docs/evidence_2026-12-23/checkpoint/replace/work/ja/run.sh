@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/965460109556/scratchpad/replace/work/ja; PYTHONPATH=/tmp/claude-0/s/965460109556/scratchpad/replace/dl/Zubax_jafit/src timeout 600 /tmp/claude-0/s/965460109556/scratchpad/replace/venv/bin/python -m jafit model=venk ref=ref.csv interpolate=300 H_amp_max=0 effort=400 fast=1 > jafit.out 2>&1; echo rc $? > rc.txt

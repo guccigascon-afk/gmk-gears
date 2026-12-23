@@ -1,0 +1,20 @@
+Block-size difference and free() on RudeTube.vst3 (2026-12-23). Verdict: no block-size fault. One real plugin fault: state survives stop/start.
+
+1. Block size: NOT a plugin fault.
+   DawDreamer 0.9.0, fresh engine per run, blocks 1,17,32,61,64,127,257,1024,4096 against 512: max difference 1.19e-07 (work/daw.py).
+   Engine without host, chunks 1..1024 and 61/127/251: difference 0 (work/eng_blk.cpp).
+   The difference I reported earlier (separate pedalboard calls) came from pedalboard: with the first call reset=True it pushes 79 samples of silence (= plugin latency) after chunk 1.
+   Proof: one call with 79 zeros inserted at sample 512 equals the chunked run, difference 0. All chunks with reset=False: 0, growing chunks included (work/pb_chunk.py).
+   Issues read: 535 = silent output of some Softube plugins, suspected missing playhead (reporter's guess); 539 = state lost when a chunk is longer than all before, for pedalboard's built-in JUCE DSP effects. Neither is the cause here.
+
+2. State survives stop/start: PLUGIN FAULT.
+   source/PluginProcessor.h:8 prepareToPlay calls engine.prepare only if the sample rate changed; releaseResources is empty; there is no reset() override. The 5 rude_tube_variants have the same line.
+   hph starts each block size with setActive(0/1) and still sees old state: post-reset delta 4.80e-1, "block size" delta 1.04 (4 of 4 runs). So that hph line is this fault, not block size.
+   DawDreamer, same instance, noise after a loud square (0.9): difference 0.49 at start, 0.14 after 100 ms, 0.037 after 600 ms; after silence 0.0086 (work/daw_reset.py). DawDreamer may not deactivate between renders, so hph is the direct evidence.
+   Engine alone: prepare() or reset() before the second run gives 0 and 7e-10, neither gives 0.589. Likely fix: override reset() to call engine.reset(). NOT built or tested in the VST3.
+   pedalboard hides the fault because it re-creates the plugin on reset.
+
+3. free()/malloc in process(): NOT REAL for this plugin, as far as these paths ran.
+   hph compares process-wide heap totals (mallinfo, hph-rt-check/src/guard.rs), and its count changes from run to run: 0/1, 0/1, 0/0, 1/2 (alloc/free).
+   LD_PRELOAD counter that looks at call stacks, 3 runs: processBlock 0/0, JUCE VST3 process() 0/0. Controls: prepareToPlay 5408 allocs; whole library 11541 allocs, 11424 frees (work/heapwatch.c, logs/heapwatch.txt).
+   RTSan (earlier trial) covers the engine only, not the wrapper: clean, 5 of 5 planted faults caught.
