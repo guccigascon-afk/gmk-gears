@@ -16,7 +16,8 @@ ngspice, with the same netlist (`42b27d1c`) and models (`dfe193a2`), is silent t
 | 800 | 6.89 | 6.12 | 6.12 | 6.89 | 6.89 |
 
 5. Mechanism: C24 charges to -13.3 V and holds Q4 off. Q4 base-emitter reaches -51.8 V in the model. A real silicon B-E junction breaks down at several volts, which limits C24 to about -1.9 V (6 V) or -3.0 V (9 V).
-   The breakdown voltage of the BC550C used here is a GUESS (6 and 9 V are a sensitivity range), to be taken from the datasheet.
+   Datasheets give only a floor: 5 V maximum rating for BC550 (onsemi, sha256 72b4657a) and 2N6488 (onsemi 2N6487/D, 8288c8c4).
+   The real breakdown voltage is higher and unknown; 6 and 9 V are a sensitivity range, a GUESS.
 
 Consequence: Capped-Step / New-Iterate Newton changes how the same solution is reached, not the solution. It cannot remove this silence.
 The right fix is B-E breakdown for Q4 to Q6 in the MP573 model: first a failing test (recovery within 171 ms after +24 dBFS, against ngspice with breakdown), then the model, then CPU.
