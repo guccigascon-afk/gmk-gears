@@ -606,3 +606,10 @@ tests anchor fr_db: directed op-amp signal_path avoids false-positive active OPE
          ~~~~^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/s/965460109556/scratchpad/replace/kc/fixtures/bridge_suite/ce_bjt.net'
 
+tests L3A_KMT: 32-byte aligned transposed KmT/WiT/WiKT AVX2+FMA matvec parity <= -140 dB vs -DGMK_KMT_OFF across nv=8/7/6/4, live pots, and stereo: PASS
+tests L2_SYM5: automatic exact parallel-device symmetry fold (nv 4->2, null <= -140 dB across pot sweep & SMW, neg controls for MU/Rg/pot/cap, --no-sym-fold, dk partition): PASS
+selftest FAIL (NOT RUN: 2)
+
+real	27m24.105s
+user	29m47.024s
+sys	0m35.163s

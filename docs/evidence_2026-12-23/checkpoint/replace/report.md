@@ -47,6 +47,14 @@ No outside triode fitter beats the kit on both columns without a worse maximum. 
 Kit defect found: `fit_curve.py zener` uses a breakdown law that ngspice does not (on data made by ngspice: kit card 51.54 % max, ngspice-in-the-loop 0.01 %).
 Lines: fit_diode.. fit_jfet = 166 (tools/fit_curve.py 101-266); replacement 31. Net about -135. Not covered: triode `--gm`, CSV reader, refuse-by-eye rule, evidence file, thresholds. Kit selftest strings (VAF=100, LAMBDA=0.01 locks) not run against it.
 
+### 1b. ngfit2.py in a kit copy, batching, closed loop (resume)
+- `work/patch_kit.py kc/b`: one ngspice-in-the-loop fitter for diode, zener, BJT, JFET. fit_curve.py non-blank lines 635 -> 491. `logs/fitcases.txt`: 27/27 fit cases PASS on both copies. Costs: fitting now needs ngspice; 2N5089 (max 6.45 -> 8.28 %), 2N4416 (median 5.74 -> 6.61 %) and 2N5485 (median 3.89 -> 4.28 %) get slightly worse.
+- `work/patch_batch.py`: curve-check starts ngspice once per file, not once per point. `logs/batch.txt`: diode, zener, NPN, PNP, JFET, triode, 50 points each: same values except the last printed digit; whole command 0.93-1.09 s -> 0.62-0.74 s; -34 lines. Points are marked and `destroy all` runs before each `op`, so a failed point cannot take its neighbour's value; I did not plant a failing point.
+- Both patches: 635 -> 457 (-178).
+- `work/closedloop.py` (idea from ilo-love7/mosfet-spice-extraction, MIT, 20a80e1; no code copied): known card -> ngspice -> 1.5 % noise, 5 seeds -> fit -> error against the noise-free truth. Worst curve error kit / ngfit2: diode 1.01 / 1.03, **zener 72.90 / 1.16**, BJT 2.13 / 2.04, JFET 1.45 / 1.23 %. Noise-free zener: kit 1.00, ngfit2 0.00 %.
+- Same test, limit of both fitters: single parameters are not recovered even when the curve is (zener IS, BV, IBV; BJT RB, RE, ISE). Judge a card by its curve, never by one parameter.
+- The simulator inside ngfit2 also made the test data, so this proves recovery, not that the model form suits a real part.
+
 ## 3. gmk/anchor.py (669)
 It reads targets.tsv (10 columns, fit/holdout rows with sources), measures each row with the DK engine (thd, out level, FR, DC, GR/tau, wav null/FR), applies tolerances and stamps the evidence; `fit-physical` tunes fixture values on fit rows.
 ### Trial: pytest 9.2.0 (MIT) + ngspice through `gmk spice`, 26-line runner work/test_targets.py
