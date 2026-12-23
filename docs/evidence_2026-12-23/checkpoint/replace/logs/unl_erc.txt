@@ -1,0 +1,12 @@
+clean              {}
+dup_ref            dup_ref.netlist.json: net 'T1_SEC' lists MAIN_R1.1, but MAIN_R1.1 is on 'BYPASS'
+floating           {"totals": {"net.single_pin": 1}, "errors": {"net.single_pin": {"PREEMP_FBX": ["MAIN_R8.1"]}}}
+value_chg          {}
+pin_swap_net       {"totals": {"net.single_pin": 1}, "errors": {"net.single_pin": {"VU1_B": ["MAIN_R9.1"]}}}
+part_removed       {}
+opamp_supply_open  {"totals": {"pin.power_unconnected": 1}, "errors": {"pin.power_unconnected": {"NC": ["MAIN_U1.4"]}}}
+two_outputs_short  {"totals": {"pin.output_conflict": 1}, "errors": {"pin.output_conflict": {"DRIVE_INV_OUT": ["MAIN_U1.1", "MAIN_U1.7"]}}}
+bad_value          {}
+no_value           {}
+dup_pin            dup_pin.netlist.json: net 'DRIVE_INV_OUT' lists MAIN_R3.1, but MAIN_R3.1 is on 'DRIVE_POT_PLUS'
+no_net             {}

@@ -1,0 +1,5 @@
+triode {'model': 'Koren Triode', 'mu': 107.405, 'ex': 0.977, 'kg1': 437.943, 'kp': 812.88, 'kvb': 7215.67, 'rmse': 0.05} 0.2s
+EF86_curves paired points 0 curves 0
+6AS6_curves paired points 793 curves 9
+6AS6_curves derk Ia median/max 4.91/48.05  Ig2 8.23/49.91 9s
+6AS6_curves derke Ia median/max 4.71/58.16  Ig2 9.50/49.94 9s

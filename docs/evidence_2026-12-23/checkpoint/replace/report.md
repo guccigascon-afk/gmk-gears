@@ -167,6 +167,22 @@ Result: no permissively licensed generator that covers tubes and transformers wa
 ## 11. BOM compare
 work/bom_trial.py, 71-part RUDETUBE_R7 netlist, 6 planted faults: kit bom-diff 6/6. BOMDiff (MIT, e4d52a6) stops on reference K1P1; with such references removed 4/6 (misses DNP-but-present and wrong quantity). KEEP the kit.
 
+## 12. Owner's tool proposal: trials
+- **pcbparts-mcp (MIT, 1932e47), hosted endpoint, `work/mcp.sh`: RUN.** NE5532: finds the part; `jlc_get_pinout C7426` gives 1 OUT1, 2 IN1-, 3 IN1+, 4 VCC-, 5 IN2+, 6 IN2-, 7 OUT2, 8 VCC+, the standard dual op-amp order our netlists use for OPA2134. 6AS6 and EF86: 0 results at JLC and CSE; Mouser returns an unrelated inductor (1206AS-6N8J) and resistor (ERJ-H3EF8662V). OPTION for solid-state parts, useless for tubes. A wrong part comes back without a warning, so check the returned part number.
+- **universal-netlist run_erc (Apache-2.0, npm 2.0.2): RUN on the 11 faulted TS500 netlists** (`work/unl_erc.py`, `logs/unl_erc.txt`; telemetry off with OTEL_SDK_DISABLED=true). Clean: 0 messages (SKiDL: 19 warnings). Caught by run_erc: floating net, wrong net on a pin, open op-amp supply, two outputs shorted. Duplicate ref and duplicate pin stop at its loader. Missed: pin without net, removed part, changed value, bad value, no value. SKiDL catches the pin without net and runs in Python; universal-netlist needs Node plus a converter (about 25 lines, file hash included). Pin types come from my converter in both trials.
+- **ltspice-mcp-addon check_deck: not run (GUESS).** I did not check whether it runs as is.
+- **jafit (GPL-3, 561b089): see section 15.**
+- **safe-tube-model-fit (MIT, 314b398): RUN** (`work/stm.py`). 12AX7: GE 4.44 / 166.89 %, RCA 5.52 / 89.40 % (kit 6.22 / 72.56 and 5.77 / 70.40). 6AS6, 793 paired points: Derk 4.91 / 48.05, DerkE 4.71 / 58.16 %; the shipped 6AS6 card on the same points 5.38 / 40.39 %. Its law is not in `gmk dk`. REJECT.
+- **SymPy cse (BSD-3): RUN** (`work/symcse.py`, `work/cse_bench.cpp`) on the pentode law. Same count of exp, log, pow, atan as the hand code; 77.2 vs 76.4 ns; largest difference 1.2e-15. No speed gain. It does confirm the hand-derived Jacobian, so it can serve as a test.
+
+## 13. Opto and vari-mu data (two rounds: GitHub, Zenodo, DataCite, web)
+- **Opto: the document's "no open dataset" is wrong for whole units.** Zenodo, all CC-BY-4.0, input/output recordings: SignalTrain LA-2A (3824876, 20.7 GB), CL 1B (6497085, 6.6 GB), SA-2A (19720792, 18.4 GB). Not downloaded. For a bare cell: CdS cell resistance against light, 765 points (22668408, 0.3 MB); static only. I found no open attack/release data for a T4B, VTL5C3 or NSL-32 cell.
+- **Vari-mu: no open curve data found** in these stores. A published law exists: Reefman, "Spice models for vacuum tubes using the uTracer" (dos4ever.com Theory.pdf, section 5): two Koren currents in parallel, mu values about 3.5 apart, second share 0.05-0.1. Two PENTODE lines in parallel should express it without new kit code; not tried (GUESS). Curves would have to be digitized from a datasheet.
+- **audio-projects/tube-models (no licence file, 618a459)** ships measured uTracer files, so measure only, do not copy. Kit 12AX7 card on its ECC83: median 19.52 / max 57.37 % (a fresh kit fit: 2.40 / 37.49). Kit 12AU7 card on its ECC82: 4.51 / 30.35 % (fresh fit 1.45 / 12.27). One tube each; I did not separate tube spread from card error.
+
+## 14. circuit-codex amp corpus as a ready regression test
+The kit already takes tube cards from TheAnalogMaker/circuit-codex (CC0). It also holds 44 amp netlists (CC-BY-SA 4.0) with voltages from factory charts and a checker (MIT). a7f4834, `python -I pipeline/verify_amps.py`: 44 amps, 474 chart nodes, 1.2 s, 0 failures. With the plate and screen laws of 17 kit cards put in (`logs/codex_kitcards.txt`): median error 2.95 % (its own cards 3.10 %), 0 nodes outside tolerance; the 15 FAIL lines are its stored worst-deviation numbers changing. Many of the kit cards come from the same archive, so this is a strong check only for the cards the kit fitted itself. ADOPT as a test; run it from a clone, because CC-BY-SA files should not go into the product.
+
 ## Verdicts (sections 1-7 only; the current table is coverage.tsv)
 | Part | Best candidate | Tested | Net lines | Verdict |
 |---|---|---|---|---|

@@ -1,0 +1,44 @@
+## electrical rule check python  N=2
+Naam/boardwright	3	MIT	2026-06-01	JSON-described perfboard / stripboard / breadboard layout for humans and AI agents — 
+AltiumDeveloper/a365-erc-sdk	0	none	2026-12-22	Python SDK for writing custom Electrical Rule Checks (ERC) in Altium 365
+## circuit topology check floating node  N=0
+## spice deck checker  N=0
+## netlist static analysis analog  N=0
+## ngspice golden regression  N=0
+## operating point assertion spice  N=0
+## spice measurement validation python  N=0
+## circuit simulation test framework  N=9
+brunoleomenezes/quantum_sphincs_api_demo	3	NOASSERTION	2025-07-29	Demonstration of resilience in post-quantum cryptography using SPHINCS+. This project
+Bonthu-Namo-Sai-Reddy/Hybrid-ATPG-Compression-A-Novel-Approach-for-Efficient-Test-Data-Reduction	1	MIT	2025-04-04	Efficient-Test-Pattern-Compression: This repository provides a framework for compress
+callmetechnophile/circuits	0	none	2026-12-22	Proposed agentic scientific research framework for reproducible literature review, hy
+KarthikS98/Fault-Simulation-Framework-for-ATPG-Analysis	0	MIT	2026-03-21	A Python-based GUI framework for Automated Test Pattern Generation (ATPG) and fault s
+## bom cross check netlist  N=0
+## kicad bom compare csv  N=1
+emreeoz/BOMDiff	0	MIT	2026-12-21	A free, open-source, privacy-first PCB Bill of Materials comparison tool for electron
+## component list compare schematic  N=0
+## parts bom verification python  N=2
+lktie/bom-alternative-finder	0	MIT	2026-07-06	Automated BOM alternative parts finder using the DigiKey API — spec-verified, in-stoc
+zhao0524/Rivet	0	none	2026-11-30	AI-assisted hardware builder: turn a photo or prompt into an interactive 3D parts mod
+## koren model optimizer  N=0
+## gummel poon fit python  N=0
+## jfet parameter extraction  N=0
+## device model fitting ngspice  N=0
+## tube model extraction triode pentode  N=0
+## diode iv curve fit  N=3
+DavidWinge/fitR	1	GPL-3.0	2021-11-08	Fits diode IV curves to a modified diode equation containing a series resistance.
+dr-davismunene/iv-curve-fitting	0	MIT	2026-12-05	Nonlinear fitting of diode I-V curves with series resistance (Lambert W) and paramete
+maufder/fit_solarcell	0	MIT	2025-09-04	A Python script to fit 1-, 2- and 3-diode equivalent circuit to solar cell IV curves
+## ngspice python wrapper  N=3
+eps82/lyngspice	8	MIT	2026-12-17	Yet another ngspice wrapper for Python, with added features but keeping it simple
+SJTU-YONGFU-RESEARCH-GRP/strained-device-model	1	NOASSERTION	2026-10-08	This repository provides a device-agnostic strain-aware SPICE wrapper and a Python wo
+fhormot/spiceybun	0	MIT	2026-08-08	A Python wrapper for NGSPICE
+## harmonic balance python circuit  N=1
+timecino-hub/usimmics-mcp-bridge	0	MIT	2026-10-28	Local MCP server that lets AI assistants build, simulate and preview uSimmics 5.9 cir
+## spice simulator rust library  N=1
+GLODI-Engineering/general-mna	1	AGPL-3.0	2026-12-19	Modified nodal analysis library for general-simulator: descriptor-DAE circuit assembl
+## circuit simulator python mna audio  N=0
+## nodal dk method  N=4
+jardamacak/NodalDKFramework	21	NOASSERTION	2017-02-01	Framework for virtual analog modelling using Nodal DK method
+jatinchowdhury18/NDK-Framework	11	MIT	2025-06-11	A Python system that generates C++/Eigen code for circuit models using the Nodal-DK M
+JamesStubbsEng/Nodal_DK_Matlab	1	MIT	2022-07-16	Nodal DK Method applied to various circuits
+mikcik91/guitar_analog_effect	0	GPL-3.0	2026-12-04	Real-time analog guitar effect circuit emulation plugin (VST3/Standalone) using the D
