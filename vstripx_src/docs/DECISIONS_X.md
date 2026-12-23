@@ -137,3 +137,9 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 
 ## 2026-12-23 · Runtime sync (`gmk_dk_runtime.h=1fd93046`)
 - Kit `fix/solver-converge`: bộ giải bỏ giới hạn số vòng, thêm kernel đèn (MP573 không có đèn). Điều phối đo 4 s stereo (sine, 5 kHz 0 dBFS, noise, burst +24 dBFS), quality 0/1/2: đầu ra giống từng bit bản cũ, CPU không tăng.
+
+## 2026-12-23 · MP573 có đánh thủng ngược B-E (`gmk_dk_runtime.h=471d7de0`, `mp573_dk.h=e5f3f33a`)
+- `VBBE` = 6 V là GUESS (UNVERIFIED), nguồn và độ nhạy ở `mp573_gate/docs/DECISIONS_MP573.md`.
+- Hồi phục cả strip sau burst 1 kHz 85 ms (lệch dưới 1 dB so với mức cuối), trước/sau: +6 dBFS 80/80 ms, +12 130/110, +18 345/145, +24 620/160. 0 lần giải lỗi.
+- `bench 48000 2` xen kẽ 8 cặp: mới/cũ 1,007 (trong nhiễu của máy).
+- Linux local: build, ctest 3/3, `verify_x` (polarity-null −137,68 dB), `sound_probe`, pluginval strictness 10 PASS. Windows: NOT RUN, xem CI.
