@@ -142,4 +142,4 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 - `VBBE` = 6 V là GUESS (UNVERIFIED), nguồn và độ nhạy ở `mp573_gate/docs/DECISIONS_MP573.md`.
 - Hồi phục cả strip sau burst 1 kHz 85 ms (lệch dưới 1 dB so với mức cuối), trước/sau: +6 dBFS 80/80 ms, +12 130/110, +18 345/145, +24 620/160. 0 lần giải lỗi.
 - `bench 48000 2` xen kẽ 8 cặp: mới/cũ 1,007 (trong nhiễu của máy).
-- Linux local: build, ctest 3/3, `verify_x` (polarity-null −137,68 dB), `sound_probe`, pluginval strictness 10 PASS. Windows: NOT RUN, xem CI.
+- Linux local: build, ctest 3/3, `verify_x` (polarity-null −137,68 dB), `sound_probe`, pluginval strictness 10, ASan/UBSan `native_check`+`sc_check`+`callback_check` PASS. Windows: NOT RUN, xem CI.
