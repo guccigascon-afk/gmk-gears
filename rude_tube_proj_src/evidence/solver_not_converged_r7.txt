@@ -1,3 +1,4 @@
+# CLOSED 2026-12-23: fixed in the kit solver and regenerated, see solver_converged_r7.txt. Everything below describes the OLD runtime (550b225).
 # OPEN DEFECT: the shipped R7 DSP (rudetube_dk.h c5f5f759, runtime 2abb3d7961b7, 8x, 48 kHz host) leaves samples unsolved on loud signals. 2026-12-23
 # All variants below are scratch copies; kit and generated code were not edited.
 # Cause: CompModel::prepare calls setRtMode(true) (from kit tools/gmk/dk/bridge.py:195). That caps plain Newton at 16 iterations (offline 100),

@@ -1,0 +1,7 @@
+# aliasing of the shipped DSP against the oversampling factor: energy off the harmonics below 20 kHz, dBc; bin-centred sine, FFT 16384, Drive 0.5; 0 dBFS = +6 dBu
+# P1 and TR do not change with the factor: their floor is slow settling next to the carrier, not aliasing
+P1_OD2 3108 Hz   0 dBFS | 8x -39.5 | 16x -48.3 | 32x -61.1
+P1_OD2 3108 Hz -18 dBFS | 8x -61.5 | 16x -63.0 | 32x -63.0
+P1_OD2 5042 Hz   0 dBFS | 8x -35.5 | 16x -44.4 | 32x -53.8
+P1     3108 / 5042 Hz 0 dBFS | -54.9 / -55.8 at 8x, 16x and 32x
+TR     3108 / 5042 Hz 0 dBFS | -67.5 / -67.8 at 8x, 16x and 32x
