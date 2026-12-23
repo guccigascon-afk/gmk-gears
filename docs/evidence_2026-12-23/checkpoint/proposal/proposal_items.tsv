@@ -74,3 +74,21 @@ V4: TinyFish / Apify / Bright Data ranking	NOTED	not checked here. A page that r
 V4.2: VEBO = 5.0 V for BC550C and 2N6488	ACCEPTED as the lower bound	onsemi BC550 (sha256 72b4657a) and 2N6487/D (8288c8c4): both absolute maximum ratings, not breakdown voltages. The real breakdown voltage is still unknown; 6 to 9 V has no source	used in M4
 V4.2: Capped-Step withdrawn, HART corrected, VTB1847 and measured DCR kept	AGREED	same as the answers to V4	done
 V4.2: LICENSE file missing in both public repos	TRUE	GitHub reports no licence for either. Without one, others get no right to reuse the code. The owner chooses	open
+V5.1: S0 multi-hop (part -> equivalent part -> primary archive -> thesis/capture)	APPROVED, NOT STARTED	owner approved 2026-12-23. Same idea as ledger row 47; put it in the S0 text and in `sources plan`, no hook	open
+V5.1: archive list (tubedata, DuncanAmps, Ayumi, ExtractModel, Immler, Sowter, Lundahl, CineMag, Jensen, OEP, AML)	APPROVED, NOT STARTED	most links in the document are google.com/search redirects, not the pages: open each page before it goes into the kit	open
+V5.1: vari-mu sources (ExtractModel V4, ECC189.i5 Immler, Raffensperger DAFx-12)	APPROVED, NOT STARTED	would reopen the coverage row 'opto cell / tube vari-mu data'; document itself marks the raw .subckt files as not downloaded	open
+V5.1: opto VTL5C2 Eichas-Zoelzer 2016, NSL-32 sheet, T4B manual	APPROVED, NOT STARTED	quotes not checked here	open
+V5.1: Sowter 1717/9780, AML ez1073 PDF	APPROVED, NOT STARTED	not checked here. Woods 2019 already used (S015)	open
+V5.1: ADI datasheet curves (MAT12, AD797, OP275, LT1028, OP27, SSM2019)	APPROVED, NOT STARTED	run by the other assistant, not here; not known whether this environment can reach that connector. Curves are approximations by its own warning	open
+V5.1: pcbparts-mcp, Partuno, arxiv-mcp-server, semantic-scholar-mcp	APPROVED, NOT STARTED	part lookup and paper search; none measured here	open
+V5.1: KiCad-Spice-Library, ngspice modelparams, circuit-codex	APPROVED, NOT STARTED	circuit-codex already reviewed (ledger row 4: no 6AS6, no E88CC). GPL files stay outside the public repo	open
+V5.1: jafit	ALREADY TRIED	464 evaluations in 600 s, 19 convergence errors, best = start point (coverage.tsv). Retry only with a new reason	done
+V5.1: WebPlotDigitizer headless cli.js	APPROVED, NOT STARTED	the tool itself is already the chosen digitiser; the command-line script is not tried	open
+V5.1: pedalboard as VST3 host in CI	APPROVED, NOT STARTED	GPL-3: run only	open
+V5.1: auraloss, visqol, gstpeaq, bpts instead of listening	APPROVED, NOT STARTED	they compare with a reference file: against our own render they only show change, not closeness to hardware. Need a real recording or a capture as reference	open
+V5.1: rtcheck, sccache	APPROVED, NOT STARTED	-	open
+V5.1: pulp, mcp-octopart	NO	closed by the document	done
+V5.1: unlock 1, NBV in ngfit2 zener	APPROVED, NOT STARTED	agrees with our note that ngfit2 lacks NBV	open
+V5.1: unlock 2, reset() in the SAT base	APPROVED, NOT STARTED	agrees with ledger row 42	open
+V5.1: unlock 3, Windows CI job for rude_tube	APPROVED, NOT STARTED	agrees with ledger row 8 (f)	open
+V5.1: unlock 4, T2_SAT kept as ceiling; TONE3000 captures as cross-check; VBBE sweep 5/6/9 V	APPROVED, NOT STARTED	T2_SAT done (65c6925). VBBE: BC550C already moved to 8.2 V from measured relatives (69c0020); the sweep stays useful for 2N6488. Captures not run	open
