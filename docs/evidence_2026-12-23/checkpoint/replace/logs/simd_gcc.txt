@@ -1,0 +1,9 @@
+load 2.59 2.69 2.87
+bin              | cfg0 1000Hz -18dB | cfg0 15000Hz 0dB | cfg5 15000Hz 0dB
+h_base           |  17.74 us null  -152.2 it 1.415 f0 |  42.06 us null   -32.2 it 3.306 f1711 |  45.15 us null   -24.6 it 3.583 f3186
+x_g++_hand       |   5.70 us null  -140.4 it 1.494 f0 |  13.81 us null  -140.6 it 3.810 f0 |  14.06 us null  -137.9 it 4.007 f0
+x_g++_eigen      |   6.26 us null  -140.4 it 1.494 f0 |  16.31 us null  -140.6 it 3.810 f0 |  16.39 us null  -137.9 it 4.007 f0
+x_g++_hwy        |   6.16 us null  -140.4 it 1.494 f0 |  16.36 us null  -140.6 it 3.810 f0 |  17.20 us null  -137.9 it 4.007 f0
+x_g++_mvec       |   6.84 us null  -140.4 it 1.494 f0 |  14.18 us null  -140.6 it 3.810 f0 |  15.25 us null  -137.9 it 4.007 f0
+x_g++_xsimd      |   7.08 us null  -140.4 it 1.494 f0 |  20.15 us null  -140.6 it 3.810 f0 |  21.39 us null  -137.9 it 4.007 f0
+x_g++_sleef      |   6.80 us null  -140.4 it 1.494 f0 |  18.05 us null  -140.6 it 3.810 f0 |  19.23 us null  -137.9 it 4.007 f0

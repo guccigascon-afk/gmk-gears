@@ -1,0 +1,6 @@
+load 4.43 3.52 3.11
+bin              | cfg0 1000Hz -18dB | cfg0 15000Hz 0dB | cfg5 15000Hz 0dB
+x_g++_hand       |   5.63 us null  -140.4 it 1.494 f0 |  14.14 us null  -140.6 it 3.810 f0 |  14.35 us null  -137.9 it 4.007 f0
+x_g++_hwy        |   6.09 us null  -140.4 it 1.494 f0 |  16.28 us null  -140.6 it 3.810 f0 |  17.05 us null  -137.9 it 4.007 f0
+x_g++_eigen      |   6.22 us null  -140.4 it 1.494 f0 |  16.25 us null  -140.6 it 3.810 f0 |  16.85 us null  -137.9 it 4.007 f0
+x_g++_vcl        |   5.87 us null  -140.4 it 1.494 f0 |  15.77 us null  -140.6 it 3.810 f0 |  16.86 us null  -137.9 it 4.007 f0

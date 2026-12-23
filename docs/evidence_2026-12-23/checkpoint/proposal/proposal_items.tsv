@@ -1,0 +1,46 @@
+item	decision	reason_or_result	status
+DawDreamer	TRY	fresh engines, blocks 1..4096: max difference 1.2e-7; found state surviving stop/start	done
+OpenMagnetics (MKF/PyMKF/MAS)	TRY	OPTION, not proven. PyOpenMagnetics 1.8.0 MIT: custom lamination material accepted, L 17.2/27.4/39.0 mH for mu 4000/8000/16000 (work/om/xf.py). Capacitance returned, not checked. Leakage doubtful: interleaving changed it by 4 % or less	done
+pyjam, JAmodel_Python	TRY if licensed	REJECT. Both MIT. JAmodel_Python: DE 24 s, 3.41 % of Bmax on the Altair loop, true parameters not recovered; at the truth its loop is 29.67 % off (convention or start state not resolved). pyjam read only (2021)	done
+lcapy	TRY	REJECT. Matches ngspice ac within 6e-08 dB; 3 planted netlist faults: it reads the same faulty netlist and agrees again. netgen finds these (work/lc/lc.py)	done
+Hypothesis	TRY	not run. Next: wrap work/closedloop.py parameters in @given and compare with the 5 fixed seeds	queued
+pyloudnorm	TRY	REJECT by reading, not run: the kit has no loudness code, only one RMS-match line in abx, which feat/kit-diet removes; 0 lines deleted	done
+optuna / nevergrad	TRY optuna only	scipy is enough: joint fit 5.3 s, RC-stage gain error rms 2.95 to 0.30 dB (-0.36..+0.66), Ia median 2.68 to 2.94 %. optuna 41 s, gain rms 0.24 but Ig2 median 183 % (Ig2 was not in its cost). Fitted on the 100k rows only, the 220k rows stay 2.2 to 4.2 dB low, so use both blocks. Next: check card work/ef/joint.lib with gmk.py spice ac (not done)	done
+math_approx, lolremez, Sollya, casadi	TRY math_approx/lolremez	cheap exp/log for early Newton iterations; solver agent	queued
+llvm-mca	USE	installed (18); solver agent	queued
+RapidCheck / Catch2	COMPARE	not run; dsp-props (BSD-3) already has a block-split check. Next: only if dsp-props is rejected	queued
+schemdraw / netlistsvg	TRY one	only cloned (schemdraw 761f92d, netlistsvg d3518f1 MIT). Next: draw REDD47_R1.net with netlistsvg	queued
+Electrona_uTracer	READ	REJECT. No licence file. Reads .utd files and ranks tubes by summed error; no vari-mu law or fit. Sample .utd files are type 5749	done
+scikit-rf	LATER	two-port maths; only if the transformer row needs it	open
+pywebplotdigitizer	LATER	reads WPD project files; licence unknown	open
+Partuno, nexar-mcp	LATER	need the owner's distributor API keys; pcbparts-mcp works without	open
+auraloss	NO	needs PyTorch; the kit measures nulls and harmonics directly	closed
+circulax	NO	tube and transformer laws would have to be rewritten in JAX by hand	closed
+Fastor	NO	small-matrix solve: Eigen was 13x slower than the kernel's block solve; Fastor not measured (GUESS)	closed
+Signalsmith dsp	NO	utility classes; no gap in the kit needs them	closed
+docling, marker, MinerU, pymupdf4llm	NO for now	datasheet text already comes from pdftotext; reopen when a table cannot be read	closed
+KiCAD-MCP, kicad-cli, kicad-mcp-pro, copper	NO	no gear source is a KiCad file	closed
+DocLayout-YOLO	NO	cropping one graph by hand is quick; WPD does the reading	closed
+plottracer, OpenDigitizer	NO	WPD measured 0.18 % median; backups if it disappears	closed
+extract-diode-parameters	NO for now	no gear models diode temperature drift	closed
+abicheck	NO	the plugin exports no library ABI to others	closed
+analog-canvas	NO	AGPL agent workflow; the kit's evidence gates cover it (GUESS, not run)	closed
+dsp-props	READ	OPTION, README read, not run. 8f77061, BSD-3, alpha; dp.streaming checks random block splits; found pedalboard issue 539	done
+audio measurement parser (wav/frd/zma)	LATER	no measured file from a real unit yet; needed when one exists	open
+part cache with sha256	LATER	kit cards already carry sources; frozen feature list	open
+V2.2: personal-only licence premise	NOT MET TODAY	both repos are public and have no licence file; gears CI publishes the VST3 builds as downloadable artifacts, so copying GPL code in = distribution. GPL tools run or imported from pip stay fine	closed
+AnalogTapeModel JA solver (GPL-3)	NO for now	kit core already has a hysteresis option (dk_rt/03_model_table.h:548); what is missing is transformer data, not a solver	closed
+kfr, vdt, chowdsp_utils GPL modules	NO for now	Highway (permissive) already meets speed; reopen only if it fails	closed
+cmajor, ceres-solver, nlopt, osqp, soxr, r8brain, choc, Signalsmith linear, pffft, FFTConvolver, simdjson, boost multiprecision	NO	no gap in the kit needs them today	closed
+JAES 2021 Ising transformer model (Najnudel, 3 states / 5 parameters)	READ	Partly read. Its parameters were fitted to measurements on a Fasel inductor; needs vin/vout of a real part. Whether B-H curves can replace that is GUESS	done
+Holters & Zolzer DAFx-16 JA	READ	not read: dafx.de reset the connection. Next: https://dafx16.vut.cz/dafxpapers/08-DAFx-16_paper_10-PN.pdf	queued
+ADAA in the state update (Holters DAFx-19)	READ, then TRY	not read, not tried: dafx.de reset the connection. Next: the hsu-hh.de copy, then P1_OD2	queued
+wdf_compiler (DAFx26 paper 23)	READ	not read. Next: https://dafx26.mit.edu/assets/papers/DAFx26_paper_23.pdf	queued
+CoreAudioML / RTNeural / GRU-4 make-up (DAFx20in22 paper 35)	LATER	needs recordings of a real unit; none available	open
+Perfetto / Tracy	LATER	RTSan answers the allocation question first	open
+uiCA, asm-differ	LATER	only if llvm-mca is not enough	open
+RapidCheck block sequences	DONE	blocks 1..4096 differ by at most 1.2e-7 in DawDreamer, 0 without a host: no block-size fault	done
+hooks (lock tests, compact, stop)	LATER	CLAUDE.md already reloads the ledger after compaction; locking test files now would stop the TDD work in progress; do with M2	open
+mull, mutmut	TRY one with M2	mutation testing of the gates; kit has its own audit-mutate to compare	open
+trailofbits skills, gstack	READ	c8b8821 cloned, licence CC-BY-SA-4.0, both named plugins exist, contents not read. Next: read dl/trailofbits_skills/plugins/{differential-review,mutation-testing}	queued
+AFL++, bloaty, clap-validator, melatonin_test_helpers, pamplejuce	NO for now	no CLAP; pluginval and the NaN/reset tests come first	closed

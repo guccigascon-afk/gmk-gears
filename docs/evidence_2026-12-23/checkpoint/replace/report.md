@@ -47,6 +47,19 @@ No outside triode fitter beats the kit on both columns without a worse maximum. 
 Kit defect found: `fit_curve.py zener` uses a breakdown law that ngspice does not (on data made by ngspice: kit card 51.54 % max, ngspice-in-the-loop 0.01 %).
 Lines: fit_diode.. fit_jfet = 166 (tools/fit_curve.py 101-266); replacement 31. Net about -135. Not covered: triode `--gm`, CSV reader, refuse-by-eye rule, evidence file, thresholds. Kit selftest strings (VAF=100, LAMBDA=0.01 locks) not run against it.
 
+### 1b. ngfit2.py in a kit copy, batching, closed loop (resume)
+- `work/patch_kit.py kc/b`: one ngspice-in-the-loop fitter for diode, zener, BJT, JFET. fit_curve.py non-blank lines 635 -> 491. `logs/fitcases.txt`: 27/27 fit cases PASS on both copies. Costs: fitting now needs ngspice; 2N5089 (max 6.45 -> 8.28 %), 2N4416 (median 5.74 -> 6.61 %) and 2N5485 (median 3.89 -> 4.28 %) get slightly worse.
+- `work/patch_batch.py`: curve-check starts ngspice once per file, not once per point. `logs/batch.txt`: diode, zener, NPN, PNP, JFET, triode, 50 points each: same values except the last printed digit; whole command 0.93-1.09 s -> 0.62-0.74 s; -34 lines. Points are marked and `destroy all` runs before each `op`, so a failed point cannot take its neighbour's value; I did not plant a failing point.
+- Both patches: 635 -> 457 (-178).
+- `work/closedloop.py` (idea from ilo-love7/mosfet-spice-extraction, MIT, 20a80e1; no code copied): known card -> ngspice -> 1.5 % noise, 5 seeds -> fit -> error against the noise-free truth. Worst curve error kit / ngfit2: diode 1.01 / 1.03, **zener 72.90 / 1.16**, BJT 2.13 / 2.04, JFET 1.45 / 1.23 %. Noise-free zener: kit 1.00, ngfit2 0.00 %.
+- Same test, limit of both fitters: single parameters are not recovered even when the curve is (zener IS, BV, IBV; BJT RB, RE, ISE). Judge a card by its curve, never by one parameter.
+- The simulator inside ngfit2 also made the test data, so this proves recovery, not that the model form suits a real part.
+
+### 1c. Kit tests on the patched copy
+- `logs/selftest_patched.txt` (patch_kit.py only, sibling folders missing in both copies) shows new FAIL lines against the unmodified copy. Cause: kit/MANIFEST stores the hash of tools/fit_curve.py. Control: a copy with only a comment added to that file also fails (coverage_matrix, dsp_stamp, release_attacks, n5_gate_hardening, gate_integrity).
+- `work/seltests.sh`, sibling folders present: 13 tests that touch fitting or the gates, on the unmodified kit and on both patches plus `gmk.py manifest --update`. Same verdict on all 13: 12 pass on both; test_slim_portable fails on both ("make_slim.py builds"; that script was not in the copies).
+- So a real patch needs `manifest --update` in the same commit.
+
 ## 3. gmk/anchor.py (669)
 It reads targets.tsv (10 columns, fit/holdout rows with sources), measures each row with the DK engine (thd, out level, FR, DC, GR/tau, wav null/FR), applies tolerances and stamps the evidence; `fit-physical` tunes fixture values on fit rows.
 ### Trial: pytest 9.2.0 (MIT) + ngspice through `gmk spice`, 26-line runner work/test_targets.py
@@ -100,7 +113,7 @@ Test plugin: scratchpad/sync3/build-rel/.../V-STRIP X.vst3 (Linux), nothing modi
 ## 6. Build templates: NOT TRIED (GUESS)
 Pamplejuce (MIT, 2026-12-14) README and top of CMakeLists.txt read only: C++23, JUCE 9, Catch2, pluginval, signing, 305 lines of workflow. The two DSP bases have CMakeLists of 47 and 49 lines, so little to save there.
 
-## 7. Agent skills: searched, SKILL.md bodies NOT read, none installed or tried
+## 7. Agent skills: first search (trials are in section 9)
 GUESS from names, descriptions and sizes only. Read before installing:
 - shortwavlabs/agent-skills (2026-12-19, no licence file at repo root): circuit-to-dsp, spice-circuit-modeling, juce-plugin, vintage-dsp-modeling, guitar-gear-qa
 - kunitoki/sonic-skills (public domain, 2026-05-21): audio-performance-debug, audio-dsp-review, juce-review, vst3-review
@@ -108,7 +121,86 @@ GUESS from names, descriptions and sizes only. Read before installing:
 - aklofas/kicad-happy spice (MIT); rolandzwaga/krate-audio testing-dsp-analysis (MIT); mcorbett51090/RavenClaude audio-dsp-engineering (MIT)
 Command form printed by the CLI: `npx skills add <owner/repo>`. No `npx skills add` was run.
 
-## Verdicts
+## 8. Solver / SIMD / oversampling (added on resume; scripts simd/, results logs/simd_*.txt, logs/os.txt)
+Method: copy of the CPU study v2 kernel; only its exp/log/atan are swapped (tkm.h). All built with g++ 13 -O3 -march=haswell -maes -mpclmul. Best of 5 interleaved rounds, machine load 2.4-4.4.
+Null = worst channel against the fully converged solver. A null is limited here by 32-bit output, so -140 means equal.
+
+| math library | licence | TR 1k -18 us | TR 15k 0 us | P1_OD2 15k 0 us | null dB (three signals) |
+|---|---|---|---|---|---|
+| shipped DSP | own | 17.74 | 42.06 | 45.15 | -152.2 / -32.2 / -24.6 (failed solves) |
+| hand-written | own | 5.70 | 13.81 | 14.06 | -140.4 / -140.6 / -137.9 |
+| Highway 76ba82a | Apache-2.0 or BSD-3 | 6.16 | 16.36 | 17.20 | same |
+| Eigen (gitlab head) | MPL-2.0 | 6.26 | 16.31 | 16.39 | same |
+| glibc libmvec (Linux only) | LGPL | 6.84 | 14.18 | 15.25 | same |
+| SLEEF 7623d6c | BSL-1.0 | 6.80 | 18.05 | 19.23 | same |
+| xsimd 45f13a7 | BSD-3 | 7.08 | 20.15 | 21.39 | same |
+| VCL2 6675774 (other run; hand 5.63/14.14/14.35) | Apache-2.0 | 5.87 | 15.77 | 16.86 | same |
+| Highway FastExp/FastLog/FastAtan (other run; hand 5.78/13.70/14.84) | same | 5.37 | 12.63 | 13.31 | -92.7 / -111.1 / -107.8 |
+
+- Accuracy, max relative error: hand 2e-14..8e-14, all libraries about 1e-16..4e-16.
+- ISPC 1.22 (apt, BSD-3): rejected. Its double exp/log/atan/pow are calls to scalar libm (`nm` shows them): 19-53 ns per 4 values against 3-6.
+- Small solve: kernel block elimination 36 ns for both channels including forming I+KJ; Eigen partialPivLu 6x6 twice 470 ns, solve only. Keep our own.
+- ARM: SIMDe 587e10c (MIT) compiles gmk_dk_tubes.h UNCHANGED for aarch64 (zig c++ 0.17.1; 13 changed lines in the runtime header). Under qemu: 0 failed solves, null -154 dB or better. Speed on real ARM NOT measured.
+- No library covers the whole kernel (tube law + Newton + state update). What libraries can take over: the 3 math functions (about 45 lines) and the ARM port.
+- MSVC not built.
+- Oversampling: hiir 10/4/3 against the kit FIR: delay 5.5 against 78.8 samples at 1 kHz (8.7 at 15 kHz, so not linear phase), 66 against 109 ns per sample, worst alias -160.6 against -154.5 dBc, both flat to 21.5 kHz.
+- Read, not run: RAMA (MATLAB code only), valveforge (its README says no general solver and no code generator yet), fastops (array API), fmath (no licence file seen), KFR (GPL-2 or paid).
+- KVR thread 620136: Cytomic has a private LTspice-netlist to C++ generator, not published. It names LiveSPICE and Halite as public ones.
+
+## 9. Skill trials (S1 and S4)
+**S1, statement order (shortwavlabs spice_order_stress.py + spice_manifest.py, NO LICENCE FILE so run only, not adoptable).** Input: `gmk spice deck` of RUDETUBE_R7.net plus `.op`.
+`python3 -I spice_order_stress.py op.cir --count 60 --out ords --engine 'ng=ngspice -b {deck}'` -> "ng: 60 pass, 0 failed, 0 wrong-state of 60 runs". All 59 printed values identical over the 60 orders (largest spread 0.0). One changed resistor -> "MANIFEST FAILED (1 mismatches): do not simulate".
+The kit has no order stress; re-implementing the idea is small. Never copy the script without the author's permission.
+
+**S4, dsp_harness.py from cwalo/audio-dsp-skills (MIT, f9adc73, 1192 lines, numpy only)** on the real RudeTube.vst3 hosted by pedalboard (work/s4_harness.py, logs/s4_harness.txt):
+- 48 kHz: alias PASS, worst spur -79.4 dBFS with a 13.35 kHz tone; clicks PASS; chaos PASS.
+- 96 kHz: alias FAIL against its -70 dBFS gate, worst spur -52.0 dBFS, but the tone is 26.7 kHz, above hearing. A lead, not a proven fault.
+- Planted NaN: caught (rc 1). Planted single-sample click of 0.2: MISSED (rc 0). Do not use its click gate as the only click test.
+- Block size: my run with separate host calls failed; one call with buffers of 32, 61, 64, 127, 512 and 1024 is bit-identical (logs/s4_blk.txt). The difference decays within about 60 ms after a reset. Cause (wrapper or plugin) NOT established.
+- `hph validate`: 8/9. It prints PASS for block-size invariance beside "Max delta across block sizes: 1.04", so its verdict line is not a usable gate. Real-Time Safety FAIL: 1 free() inside process(). Post-reset delta 0.48. These three are leads for the DSP role, not confirmed defects.
+
+Skills read, not adopted: kunitoki/sonic-skills (Unlicense; review checklists, useful as a second reader), iPlug3 validators (MIT; wrappers of pluginval, validator, clap-validator), krate-audio testing-dsp-analysis (MIT; tied to its own C++ helpers), VibeST guitar-amp-dsp-lab (no licence file), RavenClaude (general business skills in what I listed), kicad-happy spice (needs KiCad files).
+
+## 10. Netlist to C++
+- **NDK-Framework (MIT, 9834ad5): RUN.** Generates C++/Eigen from JSON; also generates a triode stage that compiles, although the README says WIP. Its own Big Muff example gives NaN at sample 0 (48, 96, 384 kHz; -O0 and -O3). With the supply ramped up by my driver it runs, but DC is -0.0001 V vs 4.2416 V in ngspice and the fundamental is 17.5 dB low. Cause not found; it may be my use of it. 710-755 ns/sample for 3 nonlinear ports. REJECT.
+- **circuit-to-dsp (MIT, 53fb9d4): read.** RC/RLC/diode/ideal op-amp only; no tube, transistor or transformer. Image reading covers three RC fixtures. REJECT.
+- **Melange (GPL-3): read.** Triode, pentode, transformer, netlist in, Rust out. docs/GENERATED_CODE_LICENSE.md puts the OUTPUT under GPL-3.0-or-later. Cannot ship.
+- **Celine / CelineEngine (AGPL-3, 57c7454): read.** C++23 DK engine with triode, pentode, transformer. Cannot ship.
+- **pedalkernel (AGPL), LiveSPICE and SpiceForge (MIT, C#, run-time simulators, no C++ output): not run (GUESS).**
+Result: no permissively licensed generator that covers tubes and transformers was found; keep `gmk dk`.
+
+## 11. BOM compare
+work/bom_trial.py, 71-part RUDETUBE_R7 netlist, 6 planted faults: kit bom-diff 6/6. BOMDiff (MIT, e4d52a6) stops on reference K1P1; with such references removed 4/6 (misses DNP-but-present and wrong quantity). KEEP the kit.
+
+## 12. Owner's tool proposal: trials
+- **pcbparts-mcp (MIT, 1932e47), hosted endpoint, `work/mcp.sh`: RUN.** NE5532: finds the part; `jlc_get_pinout C7426` gives 1 OUT1, 2 IN1-, 3 IN1+, 4 VCC-, 5 IN2+, 6 IN2-, 7 OUT2, 8 VCC+, the standard dual op-amp order our netlists use for OPA2134. 6AS6 and EF86: 0 results at JLC and CSE; Mouser returns an unrelated inductor (1206AS-6N8J) and resistor (ERJ-H3EF8662V). OPTION for solid-state parts, useless for tubes. A wrong part comes back without a warning, so check the returned part number.
+- **universal-netlist run_erc (Apache-2.0, npm 2.0.2): RUN on the 11 faulted TS500 netlists** (`work/unl_erc.py`, `logs/unl_erc.txt`; telemetry off with OTEL_SDK_DISABLED=true). Clean: 0 messages (SKiDL: 19 warnings). Caught by run_erc: floating net, wrong net on a pin, open op-amp supply, two outputs shorted. Duplicate ref and duplicate pin stop at its loader. Missed: pin without net, removed part, changed value, bad value, no value. SKiDL catches the pin without net and runs in Python; universal-netlist needs Node plus a converter (about 25 lines, file hash included). Pin types come from my converter in both trials.
+- **ltspice-mcp-addon static_checks: run, see 16.** I did not check whether it runs as is.
+- **jafit (GPL-3, 561b089): see section 15.**
+- **safe-tube-model-fit (MIT, 314b398): RUN** (`work/stm.py`). 12AX7: GE 4.44 / 166.89 %, RCA 5.52 / 89.40 % (kit 6.22 / 72.56 and 5.77 / 70.40). 6AS6, 793 paired points: Derk 4.91 / 48.05, DerkE 4.71 / 58.16 %; the shipped 6AS6 card on the same points 5.38 / 40.39 %. Its law is not in `gmk dk`. REJECT.
+- **SymPy cse (BSD-3): RUN** (`work/symcse.py`, `work/cse_bench.cpp`) on the pentode law. Same count of exp, log, pow, atan as the hand code; 77.2 vs 76.4 ns; largest difference 1.2e-15. No speed gain. It does confirm the hand-derived Jacobian, so it can serve as a test.
+
+## 13. Opto and vari-mu data (two rounds: GitHub, Zenodo, DataCite, web)
+- **Opto: the document's "no open dataset" is wrong for whole units.** Zenodo, all CC-BY-4.0, input/output recordings: SignalTrain LA-2A (3824876, 20.7 GB), CL 1B (6497085, 6.6 GB), SA-2A (19720792, 18.4 GB). Not downloaded. For a bare cell: CdS cell resistance against light, 765 points (22668408, 0.3 MB); static only. I found no open attack/release data for a T4B, VTL5C3 or NSL-32 cell.
+- **Vari-mu: no open curve data found** in these stores. A published law exists: Reefman, "Spice models for vacuum tubes using the uTracer" (dos4ever.com Theory.pdf, section 5): two Koren currents in parallel, mu values about 3.5 apart, second share 0.05-0.1. Two PENTODE lines in parallel should express it without new kit code; not tried (GUESS). Curves would have to be digitized from a datasheet.
+- **audio-projects/tube-models (no licence file, 618a459)** ships measured uTracer files, so measure only, do not copy. Kit 12AX7 card on its ECC83: median 19.52 / max 57.37 % (a fresh kit fit: 2.40 / 37.49). Kit 12AU7 card on its ECC82: 4.51 / 30.35 % (fresh fit 1.45 / 12.27). One tube each; I did not separate tube spread from card error.
+
+## 14. circuit-codex amp corpus as a ready regression test
+The kit already takes tube cards from TheAnalogMaker/circuit-codex (CC0). It also holds 44 amp netlists (CC-BY-SA 4.0) with voltages from factory charts and a checker (MIT). a7f4834, `python -I pipeline/verify_amps.py`: 44 amps, 474 chart nodes, 1.2 s, 0 failures. With the plate and screen laws of 17 kit cards put in (`logs/codex_kitcards.txt`): median error 2.95 % (its own cards 3.10 %), 0 nodes outside tolerance; the 15 FAIL lines are its stored worst-deviation numbers changing. Many of the kit cards come from the same archive, so this is a strong check only for the cards the kit fitted itself. ADOPT as a test; run it from a clone, because CC-BY-SA files should not go into the product.
+
+## 15. Transformer, EF86, lcapy, pyloudnorm (owner's second list)
+Results are in proposal_items.tsv, one line per item. Commands: work/ja/run.sh, work/ja2/t.py, work/om/xf.py, work/ef/joint2.py (output joint2.out), work/lc/lc.py.
+- The EF86 gain table was read by eye from the Mullard scan, page 1 (12 rows). The joint card is checked by a Python copy of the kit law only, not by gmk.py spice ac.
+- Joint fit on every second row predicts the other rows within 0.75 dB; from the 100k block to the 220k block it misses by 2.2 to 4.2 dB.
+- The transformer capacitance and leakage were not checked against a formula or a measured part.
+
+## 16. Validation, RTSan and small trials
+- Block size, state after stop/start, free(): blocksize_verdict.txt. The block-size difference in section 9 (1.04) is the kept state, not a block-size fault. logs/hph_validate.txt is another plugin (V-STRIP X); RudeTube is logs/hph_rude.txt.
+- RTSan on the engine: clean, 5/5 planted faults caught; rt_guard 2/5. nanobench 14.8-20.4 us/sample on a busy machine.
+- HART 2165e2e: 3/3 planted faults caught. plugin-bench 97f64af: read, not run. analog-to-vst f5a9d8d: 9 tests passed, no tube, JFET or transformer.
+- ltspice-mcp-addon 83f82c6 static_checks on the 5F1 deck: beyond ngspice only duplicate names and floating nodes. REJECT.
+
+## Verdicts (OUT OF DATE, sections 1-7 only; use coverage.tsv)
 | Part | Best candidate | Tested | Net lines | Verdict |
 |---|---|---|---|---|
 | fit_curve diode/zener/BJT/JFET | scipy + ngspice as the model (work/ngfit2.py, own glue) | yes | about -135 | adopt after kit selftest passes with it |
@@ -120,14 +212,6 @@ Command form printed by the CLI: `npx skills add <owner/repo>`. No `npx skills a
 | audit_netlist | SKiDL ERC as an extra | yes | +21 | add (finds 2 defects the kit misses) |
 | ear / os-pick / audit-4b | hph as an extra | yes | 0 | add as an extra S4 check |
 | build templates, skills | - | no | - | open |
-
-## Not started
-BOM compare, op-compare, gen_consts and check_sync against an outside tool (files read, no trial); KiCad ERC, circuit-synth, spicelib (last two installed in venv only); schema validators for the source manifest; netlist-side PySpice; study.py; a build with Pamplejuce; reading and trying any skill; other skill indexes.
-
-## Next step
-1. Copy the kit to a scratch folder, put work/ngfit2.py in place of fit_diode..fit_jfet (keep the VAF=100 / LAMBDA=0.01 output format), run `gmk.py selftest` and tests/test_bjt_models.py. Only then is -135 proven.
-2. Read the skill files listed in 7, then try them on one S1 and one S4 task.
-3. BOM compare, op-compare, gen_consts.
 
 ## Notes for whoever continues
 - Python: $W/venv (3.13), $W/cacevenv (3.12). Clones in $W/dl are untrusted; run with -I. Kit and plugin repos were only read.

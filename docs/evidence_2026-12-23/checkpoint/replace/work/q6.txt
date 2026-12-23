@@ -1,0 +1,22 @@
+netlist2cpp|circuit solver audio plugin;tube amp simulator circuit;real-time circuit simulation;schematic audio plugin generator
+netlist2cpp7|spice real-time audio;virtual analog code generation;state space model generator circuit;mna solver codegen
+bom|bom comparison tool;bill of materials diff
+bom7|bom csv compare;parts list diff
+op-compare|spice unit test;simulation vs measurement circuit;ngspice python test
+op-compare7|circuit testbench python;analog verification framework;cace
+opto-xfmr|optocoupler model;transformer saturation model;b-h curve fit
+opto-xfmr7|preisach model fit;inductor core model spice;photocell compressor model
+profiling|benchmark header c++;rtsan;audio callback profiler
+profiling7|real-time safety audio;plugin cpu benchmark;microbenchmark c++
+juce-template|vst3 plugin template;audio plugin cmake template
+juce-template7|juce github actions;clap plugin template
+validate|vst3 validation;plugin test automation audio;aliasing measurement
+validate7|plugin doctor;headless vst host;audio regression test
+listening|abx listening;blind audio comparison;listening test web
+listening7|webabx;audio blind test;subjective listening test
+evidence|evidence verification agent;file manifest verify
+evidence7|reproducible pipeline cli;experiment tracking cli
+erc|spice linter;netlist validation;circuit rule check
+erc7|netlist lint;schematic erc
+sources|datasheet scraper;tube amp schematics;service manuals audio
+sources7|datasheet api;vintage audio schematics

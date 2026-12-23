@@ -1,0 +1,9 @@
+Note: perf_event_open failed, so the ins/op, cyc/op, IPC, bra/op and miss% columns are missing.
+This is usually a container or VM without virtualized performance counters, or
+/proc/sys/kernel/perf_event_paranoid being too restrictive.
+
+
+|           ns/sample |            sample/s |    err% |     total | benchmark
+|--------------------:|--------------------:|--------:|----------:|:----------
+|           14,826.55 |           67,446.56 |   21.6% |      3.75 | :wavy_dash: `rude tube -40 dBFS` (Unstable with ~21.9 iters. Increase `minEpochIterations` to e.g. 219)
+|           20,393.14 |           49,036.09 |    4.0% |      4.94 | `rude tube -3 dBFS`

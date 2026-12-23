@@ -1,0 +1,15 @@
+simd|sse avx math functions;portable intrinsics library;vector libm
+oversampling|upsampling downsampling audio c++;half band filter c++;antialiased waveshaper
+netlist2cpp|modified nodal analysis audio;wave digital filter compiler;spice to vst;circuit modeling juce;k-method audio
+bom|parts list comparison;pcb bom diff;kicad bom diff
+op-compare|spice golden reference;ngspice ci;spice simulation testing;netlist regression
+opto-xfmr|jiles-atherton;ldr model spice;magnetic hysteresis fitting;chan inductor model;vactrol dsp
+profiling|cycle accurate benchmark c++;llvm-mca;perf regression ci c++;cpu profiler tracy
+juce-template|juce cmake;juce plugin starter;pamplejuce
+validate|vst3 test tool;plugin render cli;vst host python;audio plugin analyzer
+listening|abx test;double blind audio;ab comparison audio plugin;mushra
+evidence|provenance sha256 manifest;reproducibility check tool;claim checker
+mcp|circuit simulation mcp;ltspice mcp;audio plugin mcp;kicad mcp server
+erc|spice netlist checker;netlist analyzer python;kicad erc
+sources|datasheet search cli;schematics collection amplifier;archive.org cli
+netimage|circuit schematic dataset;schematic parser vision;image to spice

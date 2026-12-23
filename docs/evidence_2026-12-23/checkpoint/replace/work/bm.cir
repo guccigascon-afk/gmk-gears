@@ -1,0 +1,23 @@
+bigmuff
+.options temp=28.569 tnom=28.569 reltol=1e-6 abstol=1e-14 vntol=1e-9
+Vcc 7 0 9
+Vi 1 0 SIN(0 0.05 1000)
+R17 3 4 470k
+R18 4 7 10k
+R19 2 3 10k
+R20 3 0 100k
+R21 5 0 150
+C5 1 2 100n
+C6 3 6 1u
+C12 3 4 470p
+Q3 4 3 5 QN
+.model QN NPN(IS=7.8e-14 BF=436.8 BR=44.14)
+D4 4 6 DX
+D5 6 4 DX
+.model DX D(IS=2.52e-9 N=1.752)
+.control
+tran 0.65104166u 3.0 2.97 0.65104166u
+linearize v(4)
+wrdata bm.txt v(4)
+.endc
+.end

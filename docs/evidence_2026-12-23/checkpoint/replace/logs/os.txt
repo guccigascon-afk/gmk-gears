@@ -1,0 +1,9 @@
+kit FIR                gain 1k/18k/20k/21.5k dB -0.000 -0.000 -0.000 -0.000 | delay 1k 78.8 15k 78.7 smp | 109 ns/smp | worst alias -154.5 dBc
+hiir stopband design dB: 125.7 124.0 136.8
+hiir stopband design dB: 125.7 124.0 136.8
+hiir stopband design dB: 125.7 124.0 136.8
+hiir 10/4/3            gain 1k/18k/20k/21.5k dB -0.000 -0.000 -0.000 -0.000 | delay 1k 5.5 15k 8.7 smp | 66 ns/smp | worst alias -160.6 dBc
+hiir stopband design dB: 150.8 152.9 177.7
+hiir stopband design dB: 150.8 152.9 177.7
+hiir stopband design dB: 150.8 152.9 177.7
+hiir 12/5/4            gain 1k/18k/20k/21.5k dB 0.000 -0.000 -0.000 -0.000 | delay 1k 6.8 15k 10.7 smp | 69 ns/smp | worst alias -173.1 dBc

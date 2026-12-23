@@ -1,0 +1,21 @@
+('0', '1000', '-18') truth wall_us/spl 20.0784 cpu% 96.38 iters/solve 3.352 fails 0 bad 0
+('0', '1000', '-18') x86v2 wall_us/spl 5.5492 cpu% 26.64 iters/solve 2.988 fails 0 bad 0
+('0', '1000', '-18') armv2 wall_us/spl 327.9623 cpu% 1574.22 iters/solve 2.987 fails 0 bad 0
+('0', '1000', '-18') armbase wall_us/spl 423.2939 cpu% 2031.81 iters/solve 2.830 fails 0 bad 0
+   null vs truth x86v2 -140.8 dB
+   null vs truth armv2 -300.0 dB
+   null vs truth armbase -140.7 dB
+('0', '15000', '0') truth wall_us/spl 44.0953 cpu% 211.66 iters/solve 8.083 fails 0 bad 0
+('0', '15000', '0') x86v2 wall_us/spl 13.6520 cpu% 65.53 iters/solve 7.627 fails 0 bad 0
+('0', '15000', '0') armv2 wall_us/spl 796.9472 cpu% 3825.35 iters/solve 7.627 fails 0 bad 0
+('0', '15000', '0') armbase wall_us/spl 839.1890 cpu% 4028.11 iters/solve 6.477 fails 495 bad 0
+   null vs truth x86v2 -140.6 dB
+   null vs truth armv2 -154.7 dB
+   null vs truth armbase -32.5 dB
+('5', '15000', '0') truth wall_us/spl 42.9077 cpu% 205.96 iters/solve 7.957 fails 0 bad 0
+('5', '15000', '0') x86v2 wall_us/spl 14.3449 cpu% 68.86 iters/solve 8.023 fails 0 bad 0
+('5', '15000', '0') armv2 wall_us/spl 860.5125 cpu% 4130.46 iters/solve 8.023 fails 0 bad 0
+('5', '15000', '0') armbase wall_us/spl 949.5533 cpu% 4557.86 iters/solve 7.181 fails 1777 bad 0
+   null vs truth x86v2 -140.5 dB
+   null vs truth armv2 -154.3 dB
+   null vs truth armbase -29.1 dB

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/965460109556/scratchpad/replace/kt/control/kit/tests/test_gate_integrity.py", line 91, in <module>
+    assert r.returncode == 0 and last(r) == "=> PASS", "clean fixture must PASS: " + r.stdout[-400:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: clean fixture must PASS: _sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1)
+

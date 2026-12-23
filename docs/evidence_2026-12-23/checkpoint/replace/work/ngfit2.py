@@ -8,6 +8,7 @@ SPEC={'diode':(('D','D'),'D1 c 0 M',[('IS',1e-9,1e-16,1e-2,1),('N',1.5,.5,5,0),(
 def fit(kind,d,pol='N',t=27.0):
     typ,dev,P=SPEC[kind]; typ=typ[pol=='P']; two=kind in('diode','zener')
     vb,vc,cur=(0*d[:,0],d[:,0],d[:,1:2]) if two else (d[:,0],d[:,1],d[:,2:])
+    cur=np.maximum(abs(cur),1e-18)
     if pol=='P' and vc.max()>0: vb,vc=(-abs(vb) if kind=='bjt' else abs(vb)),-abs(vc)
     P=[(n,float(-np.median(vc[vc<0])) if n=='BV' else x,lo,hi,l) for n,x,lo,hi,l in P]
     fixed=''
@@ -23,8 +24,8 @@ def fit(kind,d,pol='N',t=27.0):
             v=np.array([float(z) for z in re.findall(r'^i\(v[cb]\) = (\S+)',o,re.M)]).reshape(-1,2)
             if len(v)!=len(vc): raise SystemExit('FAIL ngspice gave no value at some points')
             return np.maximum(abs(v[:,:cur.shape[1]]),1e-18)
-        r=least_squares(lambda x:np.log10(sim(x)/abs(cur)).ravel(),[L(p[1],p) for p in P],bounds=([L(p[2],p) for p in P],[L(p[3],p) for p in P]),x_scale='jac',diff_step=1e-4)
-        e=abs(sim(r.x)/abs(cur)-1)[:,0]*100
+        r=least_squares(lambda x:np.log10(sim(x)/cur).ravel(),[L(p[1],p) for p in P],bounds=([L(p[2],p) for p in P],[L(p[3],p) for p in P]),x_scale='jac',diff_step=1e-3)
+        e=abs(sim(r.x)/cur-1)[:,0]*100
     return f'{typ} ({vals(r.x).strip()})',float(np.median(e)),float(e.max())
 if __name__=='__main__':
     d=np.loadtxt([l for l in open(sys.argv[2]) if l[0].isdigit() or l[0]=='-'],delimiter=',')

@@ -1,0 +1,82 @@
+dict_keys(['input_trim_db', 'output_trim_db', 'mix', 'p_bias', 'p_drive', 'p_out', 'mode', 'bypass'])
+0 0 0 0 0 
+== 48000 alias rc=0
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/alias_o.wav: 96000 frames x 2 ch @ 48000 Hz
+f0 = 13347.0 Hz, Nyquist = 24000 Hz, gate: largest alias spur <= -70.0 dBFS
+  ch0: fundamental -3.5 dBFS (FFT 65536 pts, 0.73 Hz/bin)
+       23630.9 Hz    -79.4 dBFS  alias of harmonic 27 (360.4 kHz)
+       16409.9 Hz    -83.1 dBFS  alias of harmonic 30 (400.4 kHz)
+        3063.0 Hz    -85.4 dBFS  alias of harmonic 29 (387.1 kHz)
+       10283.9 Hz    -85.9 dBFS  alias of harmonic 28 (373.7 kHz)
+       20567.1 Hz   -103.7 dBFS  alias of harmonic 56 (747.4 kHz)
+        7221.7 Hz   -105.1 dBFS  alias of harmonic 57 (760.8 kHz)
+  ch0: largest spur -79.4 dBFS at 23630.9 Hz (-75.9 dB re fundamental)
+  ch1: fundamental -3.5 dBFS (FFT 65536 pts, 0.73 Hz/bin)
+       23630.9 Hz    -79.4 dBFS  alias of harmonic 27 (360.4 kHz)
+       16409.9 Hz    -83.1 dBFS  alias of harmonic 30 (400.4 kHz)
+        3
+== 48000 clicks rc=0
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/sine_o.wav: 480000 frames x 2 ch @ 48000 Hz
+high-pass 2000 Hz, 5 ms windows; flag windows > median + 20 dB, above -90 dBFS and above (signal peak -60 dB)
+  ch0: HF baseline -32.7 dBFS, limit -12.7 dBFS, worst window -31.6 dBFS, max |second difference| 0.00775
+  ch1: HF baseline -32.7 dBFS, limit -12.7 dBFS, worst window -31.6 dBFS, max |second difference| 0.00775
+RESULT: PASS
+
+== 48000 chaos rc=0
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/chaos_o.wav: 480000 frames x 2 ch @ 48000 Hz
+peak -5.4 dBFS (limit +12.0 dBFS)
+  ch0: last 1 s rms -257.6 dBFS, mean +3.63e-15
+  ch1: last 1 s rms -257.6 dBFS, mean +3.63e-15
+RESULT: PASS
+
+== 48000 blocksize rc=1
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/b1.wav: 240000 frames x 2 ch @ 48000 Hz
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/b2.wav: 240000 frames x 2 ch @ 48000 Hz
+gate: one-block render vs chunked render identical within -120.0 dBFS at lag 0
+  ch0: best-fit lag 64 samples (fractional part -2.19); compared at lag 0: residual peak +0.4 dBFS, rms -13.0 dBFS, null depth +2.0 dB re reference
+  ch1: best-fit lag 64 samples (fractional part -2.19); compared at lag 0: residual peak +0.4 dBFS, rms -13.0 dBFS, null depth +2.0 dB re reference
+WARNING: ch0: latency looks non-i
+0 0 0 0 0 
+== 96000 alias rc=1
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/alias_o.wav: 192000 frames x 2 ch @ 96000 Hz
+f0 = 26694.0 Hz, Nyquist = 48000 Hz, gate: largest alias spur <= -70.0 dBFS
+  ch0: fundamental -3.7 dBFS (FFT 131072 pts, 0.73 Hz/bin)
+       10283.9 Hz    -52.0 dBFS  alias of harmonic 14 (373.7 kHz)
+       16409.9 Hz    -54.0 dBFS  alias of harmonic 15 (400.4 kHz)
+       36977.8 Hz    -55.4 dBFS  alias of harmonic 13 (347.0 kHz)
+        6126.0 Hz    -60.3 dBFS  alias of harmonic 29 (774.1 kHz)
+       22535.9 Hz    -60.6 dBFS  alias of harmonic 44 (1174.5 kHz)
+       14441.9 Hz    -60.8 dBFS  alias of harmonic 57 (1521.6 kHz)
+  ch0: largest spur -52.0 dBFS at 10283.9 Hz (-48.3 dB re fundamental)
+  ch1: fundamental -3.7 dBFS (FFT 131072 pts, 0.73 Hz/bin)
+       10283.9 Hz    -52.0 dBFS  alias of harmonic 14 (373.7 kHz)
+       16409.9 Hz    -54.0 dBFS  alias of harmonic 15 (400.4 kHz)
+    
+== 96000 clicks rc=0
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/sine_o.wav: 960000 frames x 2 ch @ 96000 Hz
+high-pass 2000 Hz, 5 ms windows; flag windows > median + 20 dB, above -90 dBFS and above (signal peak -60 dB)
+  ch0: HF baseline -32.7 dBFS, limit -12.7 dBFS, worst window -31.6 dBFS, max |second difference| 0.00196
+  ch1: HF baseline -32.7 dBFS, limit -12.7 dBFS, worst window -31.6 dBFS, max |second difference| 0.00196
+RESULT: PASS
+
+== 96000 chaos rc=0
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/chaos_o.wav: 960000 frames x 2 ch @ 96000 Hz
+peak -5.5 dBFS (limit +12.0 dBFS)
+  ch0: last 1 s rms -287.4 dBFS, mean +4.23e-15
+  ch1: last 1 s rms -287.4 dBFS, mean +4.23e-15
+RESULT: PASS
+
+== 96000 blocksize rc=1
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/b1.wav: 480000 frames x 2 ch @ 96000 Hz
+/tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/b2.wav: 480000 frames x 2 ch @ 96000 Hz
+gate: one-block render vs chunked render identical within -120.0 dBFS at lag 0
+  ch0: best-fit lag 64 samples (fractional part -2.79); compared at lag 0: residual peak +0.1 dBFS, rms -15.2 dBFS, null depth +1.5 dB re reference
+  ch1: best-fit lag 64 samples (fractional part -2.79); compared at lag 0: residual peak +0.1 dBFS, rms -15.2 dBFS, null depth +1.5 dB re reference
+WARNING: ch0: latency looks non-i
+== planted click: rc=0 /tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/f.wav: 960000 frames x 2 ch @ 96000 Hz
+high-pass 2000 Hz, 5 ms windows; flag windows > median + 20 dB, above -90 dBFS and above (signal peak -60 dB)
+  ch0: HF baseline -32.7 dBFS, limit -12.7 dBFS, worst window -13.9 dBFS, max |second differenc
+== planted nan: rc=1 /tmp/claude-0/s/965460109556/scratchpad/replace/work/hs/f.wav: 960000 frames x 2 ch @ 96000 Hz
+FAIL: 2 NaN/Inf samples (first at frame 1000)
+RESULT: FAIL
+

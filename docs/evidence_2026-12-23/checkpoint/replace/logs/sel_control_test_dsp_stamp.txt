@@ -1,0 +1,73 @@
+FAIL:
+baseline: expected PASS + top ACCEPT line, got rc=1
+STDOUT:
+== gmk 0.16.31 check
+block       Block 1 — PASS
+kit         0.16.31 FAIL changed: tools/fit_curve.py
+DECISIONS   DECISIONS.md
+ACCEPT      ACCEPT audit4b_t.txt sha256=7bfdbd73: H4 0.1 dB above floor, inaudible per user
+fixture     có nguồn 1
+sources     sources/manifest.tsv: PASS (2 entries)
+models      spice/models.lib: UNVERIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT CHƯA duyệt)
+
+STDERR:
+
+control baseline (tool-written stamp): expected PASS, got rc=1
+RIFIED 1 (D_TEST)
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT CHƯA duyệt)
+
+X2 control: VERIFIED + tool-written evidence must PASS
+ve-check evidence
+netlist     R1 netlist/T.net f102f6e0
+audit       PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT CHƯA duyệt)
+
+X3 control: matching BOM must PASS and be listed
+102f6e0
+audit       PASS
+S1 bom      bom-diff bom.csv --board MAIN: PASS
+check_sync  source/ModelData.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT CHƯA duyệt)
+
+control: file outside dsp_src changed must PASS, got rc=1
+a.h@MAIN: PASS 1 constants checked, 0 shadow, 0 mismatch
+bằng chứng  verify_cpp_t.txt
+bằng chứng  audit4b_t.txt  => PASS
+bằng chứng  cpu_t.txt
+anchor      UNANCHORED: Gate has no `targets:`; no published/own hardware measurement is checked by this release (see `gmk.py anchor`, kit/templates/targets.tsv)
+search_log  8 row(s): PASS
+capability  0 claim line(s): PASS
+=> FAIL (1) (1 ACCEPT CHƯA duyệt)
+

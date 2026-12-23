@@ -1,0 +1,15 @@
+m2 P1 VERIFIED PENTODE without evidence -> verified FAIL: PASS
+m2 P1 UNVERIFIED PENTODE -> no verified FAIL: PASS
+m2 P1 PROXY PENTODE -> no verified FAIL: PASS
+m2 P1 control: curve-check pentode good data writes evidence: PASS
+m2 P1 control: VERIFIED PENTODE + valid evidence -> verified PASS: PASS
+m2 P2 fixture present (no silent skip): PASS
+m2 P2 EF86 max 26% default -> FAIL: PASS
+m2 P2 EF86 curve data: max 25.99 %, median 2.48 % on 210 points: PASS
+m2 P2 no Vg1 curve of the EF86 data is a copy of another: PASS
+m2 P2 EF86 --max-err 60 -> PASS: PASS
+m2 P2 --max-err none never writes `=> PASS`: PASS
+m2 P3 library EF86 on the datasheet curves: median <= 10 %: PASS
+m2 P3 library EF86 in the 12 datasheet stages it was fitted to: gain -0.74..+0.84 dB, limit 1 dB: PASS
+m2 P2 good data default -> PASS, threshold printed: PASS
+m2 curve/pentode: PASS

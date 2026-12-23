@@ -1,0 +1,22 @@
+=== Validation Report: V-STRIP X (ABCDEF019182FAEB5664616E56735831) ===
+  [PASS] ABI & Extensions   | Descriptor & Extension VTable Integrity       (0.00 ms)
+         -> 8/12 extensions implemented with valid function tables
+  [PASS] Ports              | Audio & Note Port Topology                    (0.01 ms)
+         -> 3 audio ports, 0 note ports verified
+  [PASS] Parameters         | Parameter Bounds, Uniqueness & Text Formatting (0.09 ms)
+         -> Audited 17 parameters
+  [PASS] State & Determinism | State Save/Load Roundtrip & Reset Determinism (73.78 ms)
+         -> State bytes: 697, post-reset max sample delta: 0.00e0
+  [PASS] DSP Invariance     | Variable Block-Size Invariance (1, 17, 64, 512) (64.89 ms)
+         -> Max delta across block sizes: 0.00e0
+  [FAIL] Numerical Health   | Subnormal, +24 dBFS Overload & Recovery Health (252.77 ms)
+         -> NaNs: 0, Infs: 0, Subnormals: 0 | Nom(-12dB) Gain=-0.2dB | Hot(+24dB) Gain=-31.5dB (TP=-6.5dBTP) | Recovery delta=57.87dB
+         WARN: Post-overload hang: plugin failed to recover when input returned to -12 dBFS (recovery AC = -73.6 dBFS vs nominal -15.2 dBFS)
+  [PASS] Real-Time Safety   | Zero-Allocation Audio Thread & Thread-Check Audit (46.22 ms)
+         -> RT allocs: 0, RT frees: 0, bytes: 0, thread violations: 0
+  [PASS] Bypass & Smoothing | Bypass Null-Test & Parameter Zipper-Noise Audit (45.47 ms)
+         -> Bypass null residual: -400.0 dBFS | Max step slew: 0.1390/sample
+  [PASS] Extended Contracts | Format-Specific Extended Host & Plugin Contracts (0.03 ms)
+         -> IHostApplication::createInstance (IMessage + IAttributeList), IComponentHandler2 (setDirty & groupEdit), IProcessContextRequirements (0x07FF), IEditController2 (setKnobMode), IUnitInfo (1 units, 1 lists), IMidiMapping (0 standard CCs mapped)
+
+Summary: 8/9 checks passed (1 failed)

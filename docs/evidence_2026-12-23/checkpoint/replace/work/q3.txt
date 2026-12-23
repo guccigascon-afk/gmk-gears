@@ -1,0 +1,10 @@
+profiling|c++ microbenchmark library;nanobench;audio plugin benchmark;realtime sanitizer;callgrind regression
+juce-template|juce plugin template cmake;clap juce template;juce ai agent;juce starter ci
+validate|pluginval;vst3 validator;audio plugin testing python;plugin null test;audio plugin host command line;vst3 offline render
+listening|webmushra;abx test web audio;listening test framework;blind listening test;mushra python
+op-compare|ngspice pytest;spice regression test;circuit simulation unit test;ngspice test framework
+evidence|evidence ledger agent;claim provenance;data version control;citation verification agent
+mcp|ngspice mcp;spice mcp server;juce mcp;datasheet mcp;audio analysis mcp;plot digitizer mcp
+erc|spice netlist lint;electrical rule check python;skidl;circuit lint
+sources|schematic archive;datasheet downloader;service manual archive;web archive cli
+netimage|schematic to netlist;circuit diagram recognition;schematic image netlist;schematic netlist llm

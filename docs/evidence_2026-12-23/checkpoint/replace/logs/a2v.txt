@@ -1,0 +1,79 @@
+   Compiling thiserror v1.0.69
+   Compiling thiserror-impl v1.0.69
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+real	0m39.472s
+user	2m21.108s
+sys	0m4.875s
+warning: ngspice 42 found; use 47 or newer (older versions can be over 1000x slower here)
+== default: simulating the circuit in SPICE (a few minutes)
+  section 1/20 done
+  section 2/20 done
+  section 3/20 done
+  section 4/20 done
+  section 5/20 done
+  section 6/20 done
+  section 7/20 done
+  section 8/20 done
+  section 9/20 done
+  section 10/20 done
+  section 11/20 done
+  section 12/20 done
+  section 13/20 done
+  section 14/20 done
+  section 15/20 done
+  section 16/20 done
+  section 17/20 done
+  section 18/20 done
+  section 19/20 done
+  section 20/20 done
+== default: rendering the model and comparing
+| Check | Result | Value | Limit | Worst case |
+|---|---|---|---|---|
+| frequency response | pass | 0.006812 | 0.1 | sweep at -6 dBFS |
+| static gain | pass | 0.0004904 | 0.1 | 5000 Hz at -28 dBFS |
+| harmonics | pass | 0.1495 | 1 | H5 of 5000 Hz at -4 dBFS |
+| attack | pass | 0 | 0.05 | no gain change in either |
+| release | pass | 0 | 0.05 | no gain change in either |
+| intermodulation | pass | 0.1022 | 1 | -6 dBFS |
+| burst waveform null | pass | -105 | -40 | dB relative to reference |
+== max: simulating the circuit in SPICE (a few minutes)
+  section 1/20 done
+  section 2/20 done
+  section 3/20 done
+  section 4/20 done
+  section 5/20 done
+  section 6/20 done
+  section 7/20 done
+  section 8/20 done
+  section 9/20 done
+  section 10/20 done
+  section 11/20 done
+  section 12/20 done
+  section 13/20 done
+  section 14/20 done
+  section 15/20 done
+  section 16/20 done
+  section 17/20 done
+  section 18/20 done
+  section 19/20 done
+  section 20/20 done
+== max: rendering the model and comparing
+| Check | Result | Value | Limit | Worst case |
+|---|---|---|---|---|
+| frequency response | pass | 0.009483 | 0.1 | sweep at -6 dBFS |
+| static gain | pass | 0.0003842 | 0.1 | 5000 Hz at -4 dBFS |
+| harmonics | pass | 0.05918 | 1 | H3 of 5000 Hz at -28 dBFS |
+| attack | pass | 0 | 0.05 | reference 0.00 ms, model 0.00 ms |
+| release | pass | 0 | 0.05 | reference 0.07 ms, model 0.07 ms |
+| intermodulation | pass | 0.01067 | 1 | -6 dBFS |
+| burst waveform null | pass | -90.2 | -40 | dB relative to reference |
+== min: simulating the circuit in SPICE (a few minutes)
+Terminated
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-a085tpij', '/mp-5rj8woo0', '/mp-f9lpa7hc', '/mp-u05u0wyb', '/mp-7enk81iq'}
+  warnings.warn(

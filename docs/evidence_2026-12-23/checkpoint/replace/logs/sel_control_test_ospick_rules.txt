@@ -1,0 +1,18 @@
+PASS 0.a bass cap: 30 Hz + 0.3% H3 must FAIL (> +5 dB @ 90 Hz), got +9.5 dB @ 90 Hz
+PASS 0.a bass cap: 30 Hz + 0.05% H3 must PASS (<= -4 dB), got -6.0 dB
+PASS 0.a negative control: broadband pink noise does not false-trigger bass cap, got -999.0 dB
+PASS 0.a non-integer-bin bass: 41.2 Hz + 0.3% H5 must FAIL (> +5 dB @ 206 Hz), got +9.6 dB @ 206 Hz
+PASS 0.a short-frame guard (n=2048): tiny linear offset at 30 Hz must PASS, got -342.4 dB
+PASS 0.a: MUSIC contains a bass signal
+PASS bass signal at 48000 Hz: length ok, peak <= 1
+PASS bass signal at 96000 Hz: length ok, peak <= 1
+PASS 0.a on MUSIC bass signal: 0.3% H3 error must FAIL (> +5 dB @ 123 Hz), got +18.7 dB @ 123 Hz
+PASS 0.a on MUSIC bass signal: tiny linear offset must PASS, got -348.9 dB
+PASS 0.e linear/alias split: droop lin=-0.50 dB alias=-999.0 dB; +tone alias=+35.9 dB
+PASS 0.e independent mag/phase tracking: lin=+0.05 dB / +20.0 deg
+PASS 0.e dbfs_to_dbu: 1V/FS=[-18.79, -0.79], +22dBu/+6dB gain=[10.0, 28.0]
+PASS 0.e default dBFS on opto_comp (1 V/FS): want --os 2 + dBFS/+6 dBFS stability, got os=2 rc=0
+PASS bad --dbfs '-18,abc': rc=1, traceback=False, msg=FAIL os-pick --dbfs: want comma-separated numbers (e.g. -18,0), got '-18,abc'
+PASS bad --input-gain '6dB': rc=1, traceback=False, msg=FAIL os-pick --input-gain: want one number, got '6dB'
+PASS bad --levels ',': rc=1, traceback=False, msg=FAIL os-pick --levels: want comma-separated numbers (e.g. -18,0), got ','
+PASS H2 ospick empty array guard: kept=[] (want [])

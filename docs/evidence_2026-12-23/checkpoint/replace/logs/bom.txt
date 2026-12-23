@@ -1,0 +1,8 @@
+71 parts; victim ['R1', '100k', '1', 'fitted']
+clean            kit rc=0 ok                                                                          | BOMDiff ERR Use individual references instead of K1P1
+value changed    kit rc=1 FAIL MAIN.R1: value mismatch (netlist=100k, bom=123k)                       | BOMDiff ERR Use individual references instead of K1P1
+part missing     kit rc=1 FAIL MAIN.R1: in netlist (R 100k) but missing in BOM                        | BOMDiff ERR Use individual references instead of K1P1
+part extra       kit rc=1 FAIL R999: in BOM (1k) but missing in netlist                               | BOMDiff ERR Use individual references instead of K1P1
+duplicate ref    kit rc=1 FAIL MAIN.R1: duplicate ref in BOM                                          | BOMDiff ERR Use individual references instead of K1P1
+DNP but in net   kit rc=1 FAIL MAIN.R1: in netlist (R 100k) but missing in BOM                        | BOMDiff ERR Use individual references instead of K1P1
+qty wrong        kit rc=1 FAIL .R1: qty=3 != 1 refs                                                   | BOMDiff ERR Use individual references instead of K1P1

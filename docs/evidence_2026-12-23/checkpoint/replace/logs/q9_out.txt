@@ -1,0 +1,166 @@
+## electrical rule check python  N=2
+Naam/boardwright	3	MIT	2026-06-01	JSON-described perfboard / stripboard / breadboard layout for humans and AI agents — 
+AltiumDeveloper/a365-erc-sdk	0	none	2026-12-22	Python SDK for writing custom Electrical Rule Checks (ERC) in Altium 365
+## circuit topology check floating node  N=0
+## spice deck checker  N=0
+## netlist static analysis analog  N=0
+## ngspice golden regression  N=0
+## operating point assertion spice  N=0
+## spice measurement validation python  N=0
+## circuit simulation test framework  N=9
+brunoleomenezes/quantum_sphincs_api_demo	3	NOASSERTION	2025-07-29	Demonstration of resilience in post-quantum cryptography using SPHINCS+. This project
+Bonthu-Namo-Sai-Reddy/Hybrid-ATPG-Compression-A-Novel-Approach-for-Efficient-Test-Data-Reduction	1	MIT	2025-04-04	Efficient-Test-Pattern-Compression: This repository provides a framework for compress
+callmetechnophile/circuits	0	none	2026-12-22	Proposed agentic scientific research framework for reproducible literature review, hy
+KarthikS98/Fault-Simulation-Framework-for-ATPG-Analysis	0	MIT	2026-03-21	A Python-based GUI framework for Automated Test Pattern Generation (ATPG) and fault s
+## bom cross check netlist  N=0
+## kicad bom compare csv  N=1
+emreeoz/BOMDiff	0	MIT	2026-12-21	A free, open-source, privacy-first PCB Bill of Materials comparison tool for electron
+## component list compare schematic  N=0
+## parts bom verification python  N=2
+lktie/bom-alternative-finder	0	MIT	2026-07-06	Automated BOM alternative parts finder using the DigiKey API — spec-verified, in-stoc
+zhao0524/Rivet	0	none	2026-11-30	AI-assisted hardware builder: turn a photo or prompt into an interactive 3D parts mod
+## koren model optimizer  N=0
+## gummel poon fit python  N=0
+## jfet parameter extraction  N=0
+## device model fitting ngspice  N=0
+## tube model extraction triode pentode  N=0
+## diode iv curve fit  N=3
+DavidWinge/fitR	1	GPL-3.0	2021-11-08	Fits diode IV curves to a modified diode equation containing a series resistance.
+dr-davismunene/iv-curve-fitting	0	MIT	2026-12-05	Nonlinear fitting of diode I-V curves with series resistance (Lambert W) and paramete
+maufder/fit_solarcell	0	MIT	2025-09-04	A Python script to fit 1-, 2- and 3-diode equivalent circuit to solar cell IV curves
+## ngspice python wrapper  N=3
+eps82/lyngspice	8	MIT	2026-12-17	Yet another ngspice wrapper for Python, with added features but keeping it simple
+SJTU-YONGFU-RESEARCH-GRP/strained-device-model	1	NOASSERTION	2026-10-08	This repository provides a device-agnostic strain-aware SPICE wrapper and a Python wo
+fhormot/spiceybun	0	MIT	2026-08-08	A Python wrapper for NGSPICE
+## harmonic balance python circuit  N=1
+timecino-hub/usimmics-mcp-bridge	0	MIT	2026-10-28	Local MCP server that lets AI assistants build, simulate and preview uSimmics 5.9 cir
+## spice simulator rust library  N=1
+GLODI-Engineering/general-mna	1	AGPL-3.0	2026-12-19	Modified nodal analysis library for general-simulator: descriptor-DAE circuit assembl
+## circuit simulator python mna audio  N=0
+## nodal dk method  N=4
+jardamacak/NodalDKFramework	21	NOASSERTION	2017-02-01	Framework for virtual analog modelling using Nodal DK method
+jatinchowdhury18/NDK-Framework	11	MIT	2025-06-11	A Python system that generates C++/Eigen code for circuit models using the Nodal-DK M
+JamesStubbsEng/Nodal_DK_Matlab	1	MIT	2022-07-16	Nodal DK Method applied to various circuits
+mikcik91/guitar_analog_effect	0	GPL-3.0	2026-12-04	Real-time analog guitar effect circuit emulation plugin (VST3/Standalone) using the D
+## wave digital filter generator  N=5
+TheLittleEngineers/CoCoDragonFlexiMIDI-V1R2	9	none	2020-09-28	CC-FlexiMIDI-V1R0-03.09.2009 and CC-FlexiMIDI-V1R1-03.09.2009 : Updated to CC-FlexiMI
+surabhi176/Low-Cost-Programmable-Pulse-Generator	1	none	2020-06-23	Using an ARM M4F core TM4C123GH6PM microcontroller and used Code Composer Studio vers
+sidhantp1906/analog-to-digital-clock-generator	0	Apache-2.0	2021-07-17	Here i designed a converter circuit which converts analog sine signal to digital cloc
+thatomaelane/Signal-Generator-and-Frequency-Analysis-Signal-Processing-Project	0	none	2026-08-01	An interactive MATLAB GUI and Proteus simulation for generating, analyzing, and filte
+## analog circuit to c++ code  N=5
+ihilburn/SharpFurnace	1	GPL-2.0	2015-11-14	C# source code for running a Paleomag Furnace directly from a Windows PC and Measurem
+axs-14/Analog-Circuit-Simulation	0	none	2025-05-21	Analogue Circuit Simulation (PHYS30762) — Designed and implemented a modular analogue
+chris-051/a-simple-and-intuitive-active-Analog-Filter-design-tool	0	GPL-3.0	2026-09-22	A "vibe-coded" tool that allows you to easily make active analog filters in Sallen-Ke
+andreicr307/project_tuner_musical_instruments	0	none	2023-04-12	An electronical project hardware (PCB implementation, circuit components projection) 
+## spice to vst  N=1
+somewheresystems/analog-to-vst	24	MIT	2026-10-11	Agent skill and template: turn analog circuits into SPICE-validated VST3/CLAP plugins
+## realtime audio safety checker  N=0
+## cpp benchmark perf counters  N=3
+czhao-dev/linux-perf-analyzer	1	MIT	2026-07-31	Linux/C++ CLI for benchmarking, perf-counter capture, and regression detection with c
+DominikHorn/cpp-benchmark	0	MIT	2021-03-27	A wrapper around google benchmark that uses perf counters
+cs24m539/Performance-Analysis-of-GPT-2---Assignment	0	none	2025-11-14	This assignment involves benchmarking GPT-2 medium model using llama.cpp under differ
+## audio plugin performance test  N=3
+zszszszsz/.config	381	MIT	2023-10-05	# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODUL
+chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020	332	none	2024-04-12	NOTICE This repository contains the public FTC SDK for the SKYSTONE (2019-2020) compe
+Mergemat/mud	1	MIT	2026-12-23	Build native audio plugins with your AI coding agent. MUD compiles real-time DSP and 
+## allocation detector audio thread  N=0
+## juce starter cmake catch2  N=0
+## audio plugin starter kit  N=1
+hfjooste/UltimateStarterKit	360	MIT	2024-11-20	The Ultimate Starter Kit plugin to speed up development of Unreal Engine games
+## juce project generator  N=7
+phelankane/Live-Lessons-Generator	8	none	2021-02-16	 The Live Lessons Generator is a free stand alone app that allows educators to incorp
+cocotone/deno-juce-project-generator	5	BSD-3-Clause	2026-12-07	JUCE project generator with Deno and TypeScript.
+tensquaresoftware/luthier	4	NOASSERTION	2026-12-23	One-shot desktop generator for ready-to-build, CMake-based JUCE plugin starter projec
+artqcid/wogd-juce-project-generator	1	MIT	2026-01-03	App to generate Juce Plugin Dev Projects with different Web-Frontends and for differe
+## vst3 au clap template github actions  N=0
+## audio plugin testing cli  N=5
+zszszszsz/.config	381	MIT	2023-10-05	# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODUL
+CNTRUN/Termux-command	119	none	2018-04-27	char const* const commands[] = { "aapt", " aapt", " zipalign", "abduco", " abduco", "
+Wirtexxx/plugin-sorter	2	MIT	2026-12-03	🎛️ Free macOS plugin manager for music producers: sort VST3 and VST plugins into deve
+mikcik91/automixer	2	MIT	2026-12-02	Modern C++20 automixer audio plugin (JUCE/CMake): Dugan gain-sharing and gated NOM mi
+## vst3 measurement thd  N=1
+6ix-star/plugin-bench	0	MIT	2026-12-20	Measure what a VST3 plugin actually does: latency, frequency response, THD, attack/re
+## plugin null test render  N=4
+chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020	332	none	2024-04-12	NOTICE This repository contains the public FTC SDK for the SKYSTONE (2019-2020) compe
+v9l9/minecraft-	7	none	2020-09-21	[21Sep2020 05:55:44.354] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: Mod
+suricoy/bootstrap	1	none	2013-08-21	/* ===================================================  * bootstrap-transition.js v2.
+synchain-oss/reaper-harness	0	MIT	2026-12-23	Unattended REAPER host tests for VST3 plugins on Windows: render null tests, bypass, 
+## audio plugin validator  N=25
+CNTRUN/Termux-command	119	none	2018-04-27	char const* const commands[] = { "aapt", " aapt", " zipalign", "abduco", " abduco", "
+HermeticOrmus/claude-code-game-development	90	MIT	2026-10-04	Game development for Claude Code: 22 game plugins (Godot, Unity, Unreal, multiplayer,
+cyrillsemenov/headless-plugin-host	10	MIT	2026-12-23	Headless CLAP/VST3/AU2 plugin loader, validator and measuring tool
+KristofferKarlAxelEkstrand/jucebox	4	none	2026-08-14	Production-ready JUCE template for cross-platform audio plugins (VST3/AU/Standalone) 
+## mushra  N=241
+audiolabs/webMUSHRA	444	NOASSERTION	2026-05-20	a MUSHRA compliant web audio API based experiment software
+sp-nitech/listen-and-rate	31	BSD-3-Clause	2026-12-02	A lightweight, self-hostable tool for conducting subjective listening tests in a brow
+st3ph/mushraider	24	NOASSERTION	2022-10-27	Simple Raid Planner mainly designed for MMORPG.
+tone-3000/t3k-mushra	10	MIT	2026-06-01	Web-based MUSHRA-style listening tests on audio samples.
+## abx test python  N=5
+lrvick/python-abx	3	GPL-2.0	2016-04-26	A simple GTK application for performing ABX audio compression testing using python an
+oxtoacart/pyabx	2	Apache-2.0	2018-06-13	Python script for ABX testing with a USB-relay
+abiks-xakep/abx-test-project	1	GPL-3.0	2025-02-03	launcher for minecraft on PYTHON
+guanyouwang2004-star/music-audio-skills	0	MIT	2026-12-20	Four Codex skills with offline Python tools for music analysis, ABX listening tests, 
+## audio perceptual evaluation web interface  N=0
+## double blind audio  N=12
+MRC01/ABXAudio	2	none	2024-03-03	A/B/X double blind audio testing
+SCIBERCODE/abx	2	none	2024-02-07	Double-blind ABX testing tool
+BillyFuccilloJr/Billy-Fuccillo-Jr	2	none	2014-10-18	The 2015 Altima 3.5 SV and 3.5 SL trims now come standard with the Technology bundle 
+acknak/AudioTester	1	none	2012-08-09	double-blind trials code for wav
+## artifact checksum manifest cli  N=3
+dogskip/release-checksum	0	none	2026-07-18	Generate and verify deterministic SHA-256 manifests for release artifacts
+Neko-Inference/Neko-AI-Public	0	none	2026-11-09	Public release artifacts for Neko-AI — the Neko CLI binary, its checksum and the upda
+polsala/Shippo	0	MIT	2025-12-15	Shippo is a Rust-based, polyglot release orchestrator that plans, builds, packages, s
+## claims evidence ledger  N=227
+PerryLink/dsh-research-report	223	Apache-2.0	2026-12-22	Verifiable research-report engine for DeepSeek Harness: content-addressed evidence le
+qkal/Canny	137	MIT	2026-11-13	Stops AI coding agents from claiming work is done without evidence. Deterministic hoo
+tonyblu331/research-proof	52	MIT	2026-12-23	Pressure-test research claims with falsifiable evidence plans, adversarial checks, fr
+lu90/industry-research-skill	6	Apache-2.0	2026-07-22	Evidence-aware industry and company research skill for AI agents, with Deep Search, C
+## reproducibility lock file data  N=1
+DHI-Technologies-Inc/paper-data-cviu	0	none	2026-10-16	Result files and scripts supporting two DHI papers: amodal counting calibration and p
+## provenance tracking files sha256  N=0
+## mcp server spice  N=41
+arwidcool/BetterSPICE	860	NOASSERTION	2026-12-17	Free, open-source circuit simulator that runs while you draw. Wires show their voltag
+Cognitohazard/ltspice-mcp	115	GPL-3.0	2026-12-23	MCP server giving LLMs the ability to design, simulate, and analyze SPICE circuits vi
+yxy050208/multisim-mcp	78	MIT	2026-12-16	Unofficial MCP server for AI-driven NI Multisim circuit generation, simulation, data 
+clanker-lover/spicebridge	54	GPL-3.0	2026-04-06	MCP server that gives AI assistants direct access to ngspice circuit simulation — des
+## mcp server vst  N=7
+agrathwohl/carla-mcp-server	13	GPL-3.0	2026-06-19	An MCP server for controlling the Carla audio plugin host
+Julalo/FLCreator	4	none	2026-05-11	FL Studio Producer Brain — MCP server that gives Claude full knowledge of your FL Stu
+XDSK-Phase/cubase-mcp	2	none	2026-12-17	Model Context Protocol (MCP) server for Steinberg Cubase Pro 15 on Windows — 81 tools
+DylanCop/fl-studio-mcp	1	MIT	2026-11-14	MCP server that lets an AI control FL Studio: transport, mixer, channels, VST/plugin 
+## mcp ngspice  N=39
+arwidcool/BetterSPICE	860	NOASSERTION	2026-12-17	Free, open-source circuit simulator that runs while you draw. Wires show their voltag
+Cognitohazard/ltspice-mcp	115	GPL-3.0	2026-12-23	MCP server giving LLMs the ability to design, simulate, and analyze SPICE circuits vi
+clanker-lover/spicebridge	54	GPL-3.0	2026-04-06	MCP server that gives AI assistants direct access to ngspice circuit simulation — des
+gtnoble/ngspice-mcp	20	none	2025-04-13	An MCP server for interfacing with the ngspice circuit simulator
+## mcp datasheet  N=67
+Ssbullock/kicad-pilot	88	MIT	2026-12-17	99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB & S
+I-CAN-hack/pdf-mcp	84	MIT	2026-10-19	PDF MCP server with image rendering capabilities. Useful for automatically searching 
+mert-ozkul/ozdisan-mcp	36	MIT	2026-12-21	Özdisan MCP: Claude, Cursor ve VS Code için ozdisan.com elektronik komponent arama, p
+octoco-ltd/sheetsdata-mcp	14	MIT	2026-12-23	Electronic component datasheets for AI agents: pinouts, specs, package info and desig
+## claude skill audio plugin  N=54
+glifxyz/glif-mcp-server	227	MIT	2026-12-18	Glif's hosted MCP server, plugin and skills for creating images, video and audio. Wor
+iPlug3/audio-plugin-dev-skills	113	MIT	2026-02-11	Claude Code marketplace for audio plugin development skills.
+TheAudioProgrammer/claude-audio-plugin-project-planner-skill	26	none	2026-04-28	
+timliudev/line-cli-skills	25	NOASSERTION	2026-12-22	Claude Code plugins: use your personal LINE account via the unofficial line-cli, plus
+## agent skill spice  N=24
+JonathanLiu1401/Aspice	39	MIT	2026-12-14	Agentic SPICE: a Claude Code skill for transistor-level analog CMOS design and Cadenc
+somewheresystems/analog-to-vst	24	MIT	2026-10-11	Agent skill and template: turn analog circuits into SPICE-validated VST3/CLAP plugins
+Lieubk/automotive-safety-security-assurance-kit	5	MIT	2026-11-19	Process, safety and security assurance for automotive ECU software: Claude Code skill
+spiceai/skills	3	MIT	2026-12-20	A collection of skills for AI coding agents working with the Spice.ai
+## SKILL.md dsp  N=1
+j33bs/dspy-skills	0	none	2026-04-22	DSPy Skills Library — Expert SKILL.md files for dynamic agent retrieval
+## claude code skill electronics  N=48
+Keitark/pcba-design-skills	99	MIT	2026-09-22	Modular Codex and Claude Code skills for electronic product planning, circuit review,
+SPREsxm/claude-pcb-designer	30	MIT	2026-09-13	Open Agent Skill for PCB design, review, deterministic calculations, DFM, and fabrica
+ctresb/hardware-design-toolkit	27	MIT	2026-11-08	Claude Code skills that take an idea for an electronic device to a design that is rea
+ericshang98/hw-review	15	MIT	2026-06-01	硬件开发助手 — 一个为 Claude Code 打造的 Skill：逐引脚、逐器件、有证据地审查从原理图到固件的设计。Evidence before claims.
+## schematic archive audio  N=0
+## datasheet download tool  N=4
+shibishetty77/espressif-document-downloader	1	none	2026-07-10	Python automation tool that downloads Espressif technical documents (Datasheets, Hard
+AmbitiousAvacado/Trafag-Datasheet-Search-Tool	0	none	2026-10-08	Locally download and search through Trafag Product Datasheets for Windows. 
+RockingAayush/Datasheet-Explorer	0	MIT	2026-01-26	A simple tool that helps you download datasheets as pdfs and extract parameters using
+sckulkarni246/ti-docs-syncer	0	MIT	2025-04-27	This is a Python-based tool which allows *anyone* to download datasheets, TRMs and er
+## vintage synth schematics  N=0
+## component datasheet search api  N=1
+omkarcloud/digikey-scraper	1	none	2026-11-04	REST API to search electronic components and get detailed part specifications, tiered
