@@ -1,3 +1,4 @@
+# OLD runtime (550b225), kept for comparison; figures of the present DSP are in cpu_product.txt
 # where the time goes: shipped R7 DSP, 8x, stereo, % of one core at a 48 kHz host. S1 = V1 + 6AS6 (nv 6, M 42, ns 11; 48/15 in PK), S2 = V2 pair + output transformer (nv 4, M 24, ns 8). newton = mean iterations, max | load average 2.48 2.59 2.79 before, 2.70 2.63 2.80 after (other jobs on the machine)
 TR       1 kHz -18 dBFS  | S1  53.5% newton 1.79 mean 3 max | S2  21.3% newton 1.00 mean 2 max | plugin  80.7%, rest (filters, runtime)   5.9% | newton failures 0
 TR       1 kHz 0 dBFS    | S1  63.6% newton 2.06 mean 4 max | S2  23.1% newton 1.02 mean 2 max | plugin  89.2%, rest (filters, runtime)   2.6% | newton failures 0
