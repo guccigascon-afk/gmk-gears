@@ -1,7 +1,7 @@
 # Build-vs-reuse survey (S0-S5). Plan and deletion list: plan.md. Queries: queries.tsv.
 
 ## Bottom line
-Existing tools do not slim this kit much: about 300 lines proven, about 790 more unproven, of 30,926. Most lines are the DSP core (stays), its tests (9,641) and gate rules.
+Existing tools do not slim this kit: 0 lines proven removable under the strict rule, about 60 dead, about 1,090 removable only if some behaviours are dropped, of 30,926. No tested image-to-netlist tool produced a usable netlist. Round 2 detail (S1 trials, reading test, command use, dead code) is in plan.md and supersedes the S1 and wire-diff verdicts below.
 
 ## Trials
 | Stage | Tool, licence | Result | Verdict |
@@ -11,11 +11,11 @@ Existing tools do not slim this kit much: about 300 lines proven, about 790 more
 | S1 | CircuitSchematicImageInterpreter, MIT | IndexError on its own test image and on a rendered ce_bjt (after fixing a hard-coded Windows path) | reject |
 | S1 | CircuitToSPICE, Apache-2.0 | no trained weights found in repo | not run |
 | S1 | SINA (paper claims 96.5%) | needs OpenAI and Google Vision keys | not run |
-| S1 | netgen-lvs, GPL (separate program) | TS500 176 parts: 100/100 injected errors; kit wire-diff 75/100 | REPLACE wire-diff |
-| S2 | ngspice through `gmk spice ac` | agrees on linear circuit; `gmk ac` -3.62 vs +12.87 dB on ce_bjt | REPLACE `gmk ac` FR |
+| S1 | netgen-lvs, GPL (separate program) | TS500 176 parts: 100/100 injected errors; kit wire-diff 75/100 | use alongside (not a full replacement) |
+| S2 | ngspice through `gmk spice ac` | agrees on linear circuit; `gmk ac` -3.62 vs +12.87 dB on ce_bjt | use alongside (`--sens` stays) |
 | S4 | zimtohrli, Apache-2.0 | monotonic distance for added H3; no thresholds | cross-check only |
 | S5 | DVC, Apache-2.0 | flagged edited evidence and netlist change; a hand-edited dvc.lock passes `status`, caught only by `repro -f` | use alongside |
-| S5 | sha256sum | 79/79 | REPLACE manifest check |
+| S5 | sha256sum | 79/79 | use alongside |
 | any | skills CLI | `npx skills add <kit> --list` lists only the root skill, not the three sub-skills | use alongside |
 
 Not run: PartsPlan, PCBKit, BoardRepo (Claude plugins, not enabled; MCP), Melange, NDK-Framework, plugin-analyser, Steinberg/clap validators, webMUSHRA, mutmut (installed only), pedalboard (installed only).
@@ -29,5 +29,5 @@ Not run: PartsPlan, PCBKit, BoardRepo (Claude plugins, not enabled; MCP), Melang
 AGPL/GPL tools run as separate programs (WebPlotDigitizer, netgen) put no obligation on the plugin. Code or generated code placed inside the plugin does: Melange output is GPL-3 (its README says so); pedalboard is GPL-3, keep it out of the product.
 
 ## Not searched
-Glama HTTP API needs a key (searched through Alexandria glama-ai instead). PyPI has no search API (only web/GitHub and direct installs). Codex and Gemini plugin catalogues: no search interface used. GitHub search was unauthenticated (token invalid): top 8-10 results per query, no code search. MCP registry matches name substrings only. Some groups' GitHub queries returned 0 because every word must match.
+Glama HTTP API needs a key (searched through Alexandria glama-ai instead). PyPI has no search API (only web/GitHub and direct installs). Codex and Gemini plugin catalogues: no search interface used. GitHub: round 2 redid zero-hit queries with authenticated `gh api` (top results only, no code search). MCP registry matches name substrings only.
 Downloads are in dl/ (untrusted). Changes outside this folder: apt netgen-lvs and tesseract-ocr, cargo monolith, playwright chromium. The kit repo was only read.
