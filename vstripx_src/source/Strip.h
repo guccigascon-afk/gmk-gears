@@ -100,7 +100,7 @@ struct Voice {
             vdl::RawBlock::clr(t.cut[k]); vdl::RawBlock::clr(t.boost[k]); vdl::RawBlock::clr(t.lp[k]);
             t.on[k] = t.bon[k] = t.lon[k] = true;
         }
-        t.t1.phi = 0; t.t1.vp = 0;
+        t.t1.phi = 0; t.t1.vp = 0; t.im = 0;
         for (int k = 0; k < 4; ++k) vdl::RawBlock::clr(t.coil.lp[k]);
         for (int k = 0; k < vdl::ts500::kCoreBins; ++k) t.core.p[k] = 0;
         for (int k = 0; k < 4; ++k) { t.headErr.net.s[k] = 0; t.headErr.J[k] = 0; }

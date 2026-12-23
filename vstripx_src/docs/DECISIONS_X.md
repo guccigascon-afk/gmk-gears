@@ -137,3 +137,6 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 
 ## 2026-12-23 · Runtime sync (`gmk_dk_runtime.h=1fd93046`)
 - Kit `fix/solver-converge`: bộ giải bỏ giới hạn số vòng, thêm kernel đèn (MP573 không có đèn). Điều phối đo 4 s stereo (sine, 5 kHz 0 dBFS, noise, burst +24 dBFS), quality 0/1/2: đầu ra giống từng bit bản cũ, CPU không tăng.
+
+## 2026-12-23 · `reset()` xóa cả dòng từ hóa T2 của tape
+- `Voice::resetTape` sót `RawBlock::im`: sau stop/start đầu ra lệch engine mới tới 0,056 FS (18 ca: 3 quality x 6 cài đặt; 12 ca lệch, 6 ca có compression 80 mà drive mặc định hoặc 0 thì không). Thêm `t.im = 0`: 18/18 ca trùng từng bit. Test: `native_check` khối (b2), đỏ trước (0,0316), xanh sau.
