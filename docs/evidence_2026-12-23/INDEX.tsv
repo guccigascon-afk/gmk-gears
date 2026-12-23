@@ -13,3 +13,4 @@ Audit of the owner's past requests	prompt_audit.txt	done	kit ledger rows 20-27
 V-STRIP X silence after +24 dBFS	checkpoint/vsx_recovery/README.md	cause found: MP573 blocking, ngspice agrees; B-E breakdown missing in the model	M4
 Proposal V4 review	checkpoint/proposal/proposal_items.tsv (rows V4:)	answered item by item	M2, M3, M4
 MP573 T2_SAT: sources and bounds	checkpoint/mp573_m4/a_t2sat/	kept, a ceiling and not a measurement; one bench reading decides	M4, ledger 34b
+MP573 B-E breakdown: which transistor sets the recovery	checkpoint/mp573_m4/be_split/	BC550C alone; 2N6488 has no effect from 5 to 60 V	M4

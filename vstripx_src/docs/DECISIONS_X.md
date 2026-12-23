@@ -146,3 +146,6 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 
 ## 2026-12-23 · `reset()` xóa cả dòng từ hóa T2 của tape
 - `Voice::resetTape` sót `RawBlock::im`: sau stop/start đầu ra lệch engine mới tới 0,056 FS (18 ca: 3 quality x 6 cài đặt; 12 ca lệch, 6 ca có compression 80 mà drive mặc định hoặc 0 thì không). Thêm `t.im = 0`: 18/18 ca trùng từng bit. Test: `native_check` khối (b2), đỏ trước (0,0316), xanh sau.
+
+## 2026-12-23 · MP573: đánh thủng B-E của BC550C 8,2 V (`mp573_dk.h=431ca459`)
+- 6 -> 8,2 V, đo trên họ hàng (BC107, BC846B), không phải trên BC550C; nguồn và độ nhạy ở `mp573_gate/docs/DECISIONS_MP573.md`. Hồi phục của lõi MP573 sau burst +12/+18/+24 dBFS: 110/145/160 -> 130/195/220 ms.

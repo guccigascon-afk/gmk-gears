@@ -1,5 +1,5 @@
 # netlist netlist/MP573_R2.net sha256 42b27d1c
-# dsp sha256 dsp/source/gmk_dk_runtime.h=471d7de0 dsp/source/mp573_dk.h=e5f3f33a dsp/source/mp573_trim.h=33a50951 spice/models.lib=0031f480
+# dsp sha256 dsp/source/gmk_dk_runtime.h=471d7de0 dsp/source/mp573_dk.h=431ca459 dsp/source/mp573_trim.h=33a50951 spice/models.lib=080a5f11
 # cmd: g++ -O3 -std=c++17 -Idsp/source dsp/bench/cpu_bench.cpp -o /tmp/mp573_cpu_bench && /tmp/mp573_cpu_bench
-# note: 23/12 runtime 471d7de0 + B-E breakdown rerun (Linux, 4-core VM, other job paused, load 1.25-1.58). Same definition as G2 (DK core MIC10 fit, 1 channel, 1 kHz 0 dBu, internal 96k, min of 5, no JUCE oversampler). Median of 5 runs: 9.24/9.30/9.42/9.46/9.50%. Runtime 1fd93046 without breakdown interleaved on same machine: 9.16/9.22/9.34/10.81/14.70%, median 9.34%. Instructions per sample (callgrind, g++ -O3, 1 kHz, 96k): -22 dBFS 3478 (old 3478), 0 dBFS 14276 (old 14158).
-rate 48000: 9.42% @ 48k
+# note: 23/12 BC550C VBBE 8.2 V rerun (Linux, 4-core VM, no other job, load 0.96-1.20, host noisy). Same definition as G2 (DK core MIC10 fit, 1 channel, 1 kHz 0 dBu, internal 96k, min of 5, no JUCE oversampler). 5 interleaved runs, old header (6 V) 9.59/11.25/13.86/14.17/16.02%, this one 9.37/10.18/10.48/10.92/11.83%: no difference that can be measured.
+rate 48000: 10.48% @ 48k

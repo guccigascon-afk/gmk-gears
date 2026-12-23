@@ -1,0 +1,3 @@
+area 4.59 cm2
+1 gap(s) in the path: L with ideal steel 2.97 H (measured 1.57: steel mu_r 2213) | LS 0.119 per half primary
+2 gap(s) in the path: L with ideal steel 1.48 H (measured 1.57: more than the gap allows, 6 % over) | LS 0.159 per half primary
