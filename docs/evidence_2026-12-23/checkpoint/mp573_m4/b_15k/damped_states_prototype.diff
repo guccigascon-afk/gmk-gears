@@ -1,0 +1,60 @@
+--- a/gmk_dk_runtime.h
++++ b/gmk_dk_runtime.h
+@@ -378,6 +378,7 @@
+ #ifndef GMK_DK_FAST_THETA
+ #define GMK_DK_FAST_THETA 0.35
+ #endif
++inline double gR[64];
+ constexpr double kActiveTheta = GMK_DK_FAST_THETA;                  // 0.35 * Vt (~9 mV) fast-path / active-set threshold
+ 
+ // sinh(a) - a and cosh(a) - 1 by Taylor series for |a| < 1 (error < 5e-19): no libm call and no cancellation in the saturable-core current
+@@ -1041,7 +1042,7 @@
+         for (auto& t : cfg.bdc) bdc[t.r] += t.v;
+         for (auto& t : cfg.d) dd[t.r] += t.v;
+         for (int i = 0; i < M; ++i) for (int j = 0; j < M; ++j) {                // Cd = U Q
+-            double acc = 0; for (int q = 0; q < ns; ++q) acc += Um[i * ns + q] * Qm[q * M + j]; Cd[i * M + j] = acc; }
++            double acc = 0; for (int q = 0; q < ns; ++q) acc += Um[i * ns + q] * Qm[q * M + j] * rw(q); Cd[i * M + j] = acc; }
+         Pu.assign(nv, 0); Pdc.assign(nv, 0); PU.assign(nv * ns, 0); Km.assign(nv * nv, 0); syncKmT();
+         Su.assign(ns, 0); Sdc.assign(ns, 0); SU.assign(ns * ns, 0); SN.assign(ns * nv, 0); DU.assign(ns, 0); DN.assign(nv, 0);
+         s.assign(ns, 0); s2.assign(ns, 0); v.assign(nv, 0); vdc.assign(nv, 0); vn.assign(nv, 0); cur.assign(nv, 0); Ji.assign(nv * nv, 0);
+@@ -2668,7 +2669,7 @@
+         for (int k = 0; k < m; ++k) {
+             for (int q = 0; q < nv; ++q) { double acc = 0; for (int i = 0; i < M; ++i) acc += NvM[q * M + i] * Zm[(size_t)i * m + k]; anc.LZp[q * m + k] = acc; }
+             { double acc = 0; for (int i = 0; i < M; ++i) acc += dd[i] * Zm[(size_t)i * m + k]; anc.LZd[k] = acc; }
+-            for (int a = 0; a < ns; ++a) { double acc = 0; for (int i = 0; i < M; ++i) acc += 2 * K * Qm[a * M + i] * Zm[(size_t)i * m + k]; anc.LZs[a * m + k] = acc; }
++            for (int a = 0; a < ns; ++a) { double acc = 0; for (int i = 0; i < M; ++i) acc += K * rw(a) * (1.0 + rr(a)) * Qm[a * M + i] * Zm[(size_t)i * m + k]; anc.LZs[a * m + k] = acc; }
+         }
+         anc.Pu0 = Pu; anc.Pdc0 = Pdc; anc.PU0 = PU; anc.Km0 = Km;
+         anc.DU0 = DU; anc.DN0 = DN; anc.Su0 = Su; anc.Sdc0 = Sdc; anc.SU0 = SU; anc.SN0 = SN;
+@@ -2741,6 +2742,8 @@
+         return true;
+     }
+ 
++    static double rr(int q) { return gR[q]; }
++    static double rw(int q) { return 0.5 * (1.0 + gR[q]); }
+     void assembleG() noexcept {
+         std::fill(G.begin(), G.end(), 0.0);
+         for (auto& t : c->G0) G[t.r * M + t.c] += t.v;
+@@ -2807,10 +2810,10 @@
+         for (int j = 0; j < nv; ++j) { double acc = 0; for (int i = 0; i < M; ++i) acc += dd[i] * Xc(i, 2 + ns + j); DN[j] = acc; }
+         for (int a = 0; a < ns; ++a) {
+             double su = 0, sdc_ = 0;
+-            for (int i = 0; i < M; ++i) { double w = 2 * K * Qm[a * M + i]; if (w == 0) continue; su += w * Xc(i, 0); sdc_ += w * Xc(i, 1); }
++            for (int i = 0; i < M; ++i) { double w = K * rw(a) * (1.0 + rr(a)) * Qm[a * M + i]; if (w == 0) continue; su += w * Xc(i, 0); sdc_ += w * Xc(i, 1); }
+             Su[a] = su; Sdc[a] = sdc_;
+-            for (int j = 0; j < ns; ++j) { double acc = 0; for (int i = 0; i < M; ++i) acc += 2 * K * Qm[a * M + i] * Xc(i, 2 + j); SU[a * ns + j] = acc - (a == j ? 1.0 : 0.0); }
+-            for (int j = 0; j < nv; ++j) { double acc = 0; for (int i = 0; i < M; ++i) acc += 2 * K * Qm[a * M + i] * Xc(i, 2 + ns + j); SN[a * nv + j] = acc; }
++            for (int j = 0; j < ns; ++j) { double acc = 0; for (int i = 0; i < M; ++i) acc += K * rw(a) * (1.0 + rr(a)) * Qm[a * M + i] * Xc(i, 2 + j); SU[a * ns + j] = acc - (a == j ? rr(a) : 0.0); }
++            for (int j = 0; j < nv; ++j) { double acc = 0; for (int i = 0; i < M; ++i) acc += K * rw(a) * (1.0 + rr(a)) * Qm[a * M + i] * Xc(i, 2 + ns + j); SN[a * nv + j] = acc; }
+         }
+         syncKmT(); tubeMats();
+     }
+@@ -3894,7 +3897,7 @@
+         }
+         vdc = v; vprev = v; vpp = v; pinOk = false;
+         rebuild(2 * fs); luValid = false; fails = 0; samples = 0; iters = 0; maxit = 0;
+-        for (int a = 0; a < ns; ++a) { double acc = 0; for (int i = 0; i < M; ++i) acc += Qm[a * M + i] * xdc[i]; s[a] = K * acc; }
++        for (int a = 0; a < ns; ++a) { double acc = 0; for (int i = 0; i < M; ++i) acc += Qm[a * M + i] * xdc[i]; s[a] = K * rw(a) * acc; }
+         sdc = s; devdc = dev;
+         buildLinear();
+         return ok;

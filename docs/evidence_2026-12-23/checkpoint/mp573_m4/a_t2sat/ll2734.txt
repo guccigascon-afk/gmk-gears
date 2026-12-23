@@ -1,0 +1,8 @@
+flux linkage per half: 0.0719 Wb-turns per tesla; at 1.5 T (0.9 DC + 0.6 signal) 0.1079
+LS per half | sinh(x)/x at 1.5 T (magnetizing current over linear) | H2, H3 % at the maximum level
+0.0289 | 5.62 | 6.93 1.85
+0.0500 | 1.98 | 2.13 0.42
+0.0800 | 1.33 | 0.81 0.14
+0.1050 | 1.19 | 0.47 0.07
+0.1420 | 1.10 | 0.26 0.04
+0.2000 | 1.05 | 0.13 0.02

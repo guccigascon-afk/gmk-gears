@@ -1,0 +1,33 @@
+# damped step on ALL states: state update s = K(1+r)q - r s_old, r = 1 is today's trapezoid. 96 kHz, 15 kHz (lyap, then traj + spec.py)
+9
+== r 1.0
+fs 96000 f 15000 +0.0 dBFS null dB per 50 ms: -16 -10 -13 -11 -9 -9 | fails 0 maxit 200
+th_96000.bin       fund 29.060 dBV | in 20 Hz-20 kHz without fundamental: total -15.4 dBc, worst line -26.1 at 6000 Hz | 30k -27.4 45k -16.1
+fs 96000 f 15000 +3.0 dBFS null dB per 50 ms: -10 -7 -6 -7 -7 -7 | fails 0 maxit 200
+th_96000.bin       fund 29.388 dBV | in 20 Hz-20 kHz without fundamental: total -12.0 dBc, worst line -20.2 at 6000 Hz | 30k -10.7 45k -18.1
+== r 0.95
+fs 96000 f 15000 +0.0 dBFS null dB per 50 ms: -176 -58 -100 -69 -42 -36 | fails 0 maxit 131
+th_96000.bin       fund 29.726 dBV | in 20 Hz-20 kHz without fundamental: total -30.0 dBc, worst line -32.7 at 6000 Hz | 30k -21.9 45k -17.7
+fs 96000 f 15000 +3.0 dBFS null dB per 50 ms: -13 -20 -20 -31 -56 -70 | fails 0 maxit 200
+th_96000.bin       fund 30.472 dBV | in 20 Hz-20 kHz without fundamental: total -19.3 dBc, worst line -21.5 at 6000 Hz | 30k -12.7 45k -18.3
+== r 0.9
+fs 96000 f 15000 +0.0 dBFS null dB per 50 ms: -181 -180 -180 -180 -179 -179 | fails 0 maxit 200
+th_96000.bin       fund 29.580 dBV | in 20 Hz-20 kHz without fundamental: total -34.5 dBc, worst line -36.4 at 9000 Hz | 30k -23.6 45k -19.7
+fs 96000 f 15000 +3.0 dBFS null dB per 50 ms: -24 -37 -85 -108 -116 -117 | fails 0 maxit 200
+th_96000.bin       fund 30.445 dBV | in 20 Hz-20 kHz without fundamental: total -25.2 dBc, worst line -26.6 at 6000 Hz | 30k -12.9 45k -19.1
+== r 0.85
+fs 96000 f 15000 +0.0 dBFS null dB per 50 ms: -181 -181 -181 -180 -180 -180 | fails 0 maxit 200
+th_96000.bin       fund 29.493 dBV | in 20 Hz-20 kHz without fundamental: total -36.1 dBc, worst line -37.9 at 9000 Hz | 30k -24.0 45k -20.4
+fs 96000 f 15000 +3.0 dBFS null dB per 50 ms: -176 -178 -180 -179 -179 -179 | fails 0 maxit 200
+th_96000.bin       fund 30.430 dBV | in 20 Hz-20 kHz without fundamental: total -27.1 dBc, worst line -29.0 at 6000 Hz | 30k -13.4 45k -19.0
+== r 0.8
+fs 96000 f 15000 +0.0 dBFS null dB per 50 ms: -182 -181 -181 -181 -181 -181 | fails 0 maxit 200
+th_96000.bin       fund 29.430 dBV | in 20 Hz-20 kHz without fundamental: total -36.9 dBc, worst line -39.2 at 9000 Hz | 30k -24.1 45k -20.6
+fs 96000 f 15000 +3.0 dBFS null dB per 50 ms: -181 -181 -180 -180 -179 -179 | fails 0 maxit 200
+th_96000.bin       fund 30.416 dBV | in 20 Hz-20 kHz without fundamental: total -28.9 dBc, worst line -31.3 at 6000 Hz | 30k -13.9 45k -18.7
+== r 0.7
+fs 96000 f 15000 +0.0 dBFS null dB per 50 ms: -182 -181 -181 -181 -181 -181 | fails 0 maxit 103
+th_96000.bin       fund 29.315 dBV | in 20 Hz-20 kHz without fundamental: total -38.7 dBc, worst line -42.2 at 9000 Hz | 30k -23.9 45k -20.8
+fs 96000 f 15000 +3.0 dBFS null dB per 50 ms: -181 -180 -181 -180 -180 -180 | fails 0 maxit 200
+th_96000.bin       fund 30.387 dBV | in 20 Hz-20 kHz without fundamental: total -31.5 dBc, worst line -33.7 at 9000 Hz | 30k -14.8 45k -17.7
+

@@ -1,0 +1,22 @@
+# vr.cpp + damped_states_prototype.diff, 96 kHz, 15 kHz: damping r only on the listed states ('-' none, 'all')
+-                          r 1.00 +0 dBFS null    -9 | in-band  -20.8 dBc fund 29.056 | small-signal 20 kHz 7.3322 dB
+all                        r 0.90 +0 dBFS null  -179 | in-band  -34.5 dBc fund 29.575 | small-signal 20 kHz 7.0624 dB
+13,14                      r 0.80 +0 dBFS null  -179 | in-band  -33.5 dBc fund 29.587 | small-signal 20 kHz 7.2275 dB
+13,14                      r 0.60 +0 dBFS null  -180 | in-band  -35.5 dBc fund 29.413 | small-signal 20 kHz 7.1030 dB
+13,14,16                   r 0.80 +0 dBFS null  -180 | in-band  -37.0 dBc fund 29.540 | small-signal 20 kHz 7.1108 dB
+14                         r 0.00 +0 dBFS null  -181 | in-band  -34.6 dBc fund 29.397 | small-signal 20 kHz 7.2944 dB
+14,16                      r 0.60 +0 dBFS null  -181 | in-band  -35.6 dBc fund 29.570 | small-signal 20 kHz 7.0783 dB
+-                          r 1.00 +3 dBFS null    -7 | in-band  -17.6 dBc fund 29.387 | small-signal 20 kHz 7.3322 dB
+all                        r 0.90 +3 dBFS null  -113 | in-band  -25.3 dBc fund 30.442 | small-signal 20 kHz 7.0624 dB
+13,14                      r 0.80 +3 dBFS null  -179 | in-band  -23.6 dBc fund 30.393 | small-signal 20 kHz 7.2275 dB
+13,14                      r 0.60 +3 dBFS null  -179 | in-band  -27.1 dBc fund 30.293 | small-signal 20 kHz 7.1030 dB
+13,14,16                   r 0.80 +3 dBFS null  -179 | in-band  -27.2 dBc fund 30.418 | small-signal 20 kHz 7.1108 dB
+14                         r 0.00 +3 dBFS null  -179 | in-band  -17.4 dBc fund 30.330 | small-signal 20 kHz 7.2944 dB
+14,16                      r 0.60 +3 dBFS null  -178 | in-band  -28.2 dBc fund 30.421 | small-signal 20 kHz 7.0783 dB
+-                          r 1.00 +6 dBFS null   -79 | in-band  -13.1 dBc fund 30.599 | small-signal 20 kHz 7.3322 dB
+all                        r 0.90 +6 dBFS null   -92 | in-band  -13.2 dBc fund 30.731 | small-signal 20 kHz 7.0624 dB
+13,14                      r 0.80 +6 dBFS null  -180 | in-band  -12.9 dBc fund 30.718 | small-signal 20 kHz 7.2275 dB
+13,14                      r 0.60 +6 dBFS null  -172 | in-band  -19.3 dBc fund 30.642 | small-signal 20 kHz 7.1030 dB
+13,14,16                   r 0.80 +6 dBFS null  -173 | in-band  -16.7 dBc fund 30.741 | small-signal 20 kHz 7.1108 dB
+14                         r 0.00 +6 dBFS null  -188 | in-band  -15.7 dBc fund 30.668 | small-signal 20 kHz 7.2944 dB
+14,16                      r 0.60 +6 dBFS null  -167 | in-band  -16.5 dBc fund 30.738 | small-signal 20 kHz 7.0783 dB

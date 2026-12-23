@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """MP573 (MIC10, trim 0 dB) after an overload burst: the DSP that ships must come back like ngspice with the same netlist, cards and base-emitter breakdown.
-Usage: test_overload_recovery.py <gmk.py> [VBBE]          VBBE given: emit a header at that voltage instead of testing the shipped one (sensitivity runs)
+Usage: test_overload_recovery.py <gmk.py> [VBBE | BC550C=8.2,2N6488=6]          given: emit a header at that voltage (all transistors, or each its own) instead of testing the shipped one (sensitivity runs)
 
 Signal as V-STRIP X hph: 1 kHz, 0 dBFS = +22 dBu (13.794 V peak); -12 dBFS, then 85.3 ms at +6 / +12 / +18 / +24 dBFS, then -12 dBFS again.
 Reference: `gmk.py spice deck` from the cards WITHOUT the breakdown keys (ngspice's Gummel-Poon has none) plus one diode B-E per transistor written here:
@@ -10,7 +10,7 @@ PASS: |C++ - ngspice| recovery <= 10 ms or 10 %, level in every window after rec
 import math, os, re, subprocess, sys, tempfile
 import concurrent.futures as cf
 import numpy as np
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); GMK = os.path.abspath(sys.argv[1]); ALT = float(sys.argv[2]) if len(sys.argv) > 2 else None
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); GMK = os.path.abspath(sys.argv[1]); ALT = sys.argv[2] if len(sys.argv) > 2 else None; ALT = {m: float(v) for m, v in (x.split('=') for x in ALT.split(','))} if ALT and '=' in ALT else float(ALT) if ALT else None
 FULL, T1, T2, T3 = 13.794, 2048 / 48e3, 6144 / 48e3, 10240 / 48e3; TAIL = 1.0; TAU = 100.0; LEVELS = (6, 12, 18, 24)
 SET = 'SW4?10=HI,RLY1?=LO,SW1=LO,RLY2?=LO,RLY3?=LO,P2=0.12039'
 CIRC = ['--map', os.path.join(ROOT, 'docs', 'sync_map.tsv'), '--gnd', 'GND,0V', '--load', 'OUT_P,OUT_N=24k', '--rs', '150', '--in', 'IN_P,IN_N', '--out', 'OUT_P,OUT_N']
@@ -68,7 +68,7 @@ def recovery(t, e):
 
 
 def main():
-    c = cards(); vb = {n: ALT or p.get('VBBE', 0.0) for n, p in c.items()}
+    c = cards(); vb = {n: ALT[n] if isinstance(ALT, dict) else ALT or p.get('VBBE', 0.0) for n, p in c.items()}
     if not all(vb.values()): print('FAIL cards without VBBE:', ', '.join(n for n, v in vb.items() if not v), '-> compared with VBBE 6 V'); vb = {n: v or 6.0 for n, v in vb.items()}; bad = ['cards without VBBE']
     else: bad = []
     open(P('plain.lib'), 'w', encoding='utf-8').write(KEYS.sub('', open(LIB, encoding='utf-8').read()))
@@ -81,7 +81,7 @@ def main():
     extra += core_lines(deck, extra)
     inc = os.path.join(ROOT, 'dsp', 'source')
     if ALT:
-        lib = KEYS.sub('', open(LIB, encoding='utf-8').read()); open(P('alt.lib'), 'w', encoding='utf-8').write(re.sub(r'(?m)^(\.MODEL .*)\)\s*$', rf'\1 VBBE={ALT:g} NBBE=1 IBBE=1e-05)', lib))
+        lib = KEYS.sub('', open(LIB, encoding='utf-8').read()); open(P('alt.lib'), 'w', encoding='utf-8').write(re.sub(r'(?m)^(\.MODEL (\S+) .*)\)\s*$', lambda m: f'{m[1]} VBBE={vb[m[2]]:g} NBBE=1 IBBE=1e-05)', lib))
         inc = P('alt'); os.makedirs(inc); sh([sys.executable, '-I', GMK, 'dk', 'emit', NET, '--models', P('alt.lib'), *CIRC, '--outdir', inc, '--name', 'mp573', '--config', 'MIC10=' + SET])
     open(P('m.cpp'), 'w').write(SRC); sh(['g++', '-std=c++17', '-O2', '-I', inc, P('m.cpp'), '-o', P('m')])
 

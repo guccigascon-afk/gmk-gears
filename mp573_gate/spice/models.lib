@@ -4,9 +4,11 @@
 * 2N6488 (Q6): 2026-12-10 fit từ datasheet onsemi 2N6487/D Rev.16 (Fig.8 hFE, Fig.10 VBE @ VCE=2 V, số hóa tay -> spice/2N6488_onsemi_fig8_fig10.csv),
 *   fit_curve bjt + ngspice: hFE median 10,6 %, Ic@Vbe median 15 % (~8 mV Vbe). CJE/CJC từ Fig.7 (Cib/Cob NPN); TF=3,8 ns giữ như card cũ (fT >= 5 MHz min thỏa;
 *   TF 31,8 ns = fT 5 MHz cho khác biệt dưới ngưỡng tai, reports/q6_card_swap.txt). Fit range Ic 0,2-10 A; điểm làm việc 63,8 mA ngoài range (ngoại suy), bias do P2 trim.
-* VBBE NBBE IBBE (đánh thủng ngược B-E, khóa thêm của kit 0.16.31+; ngspice bỏ qua, `gmk spice` thêm diode B-E): UNVERIFIED.
-*   VBBE = 6 V là GUESS trong khoảng 5-9 V: datasheet chỉ cho mức sàn V(BR)EBO min 5,0 V @ IE = 10 uA (onsemi BC550C) và VEBO max 5 V (2N6488), không có trị điển hình.
-*   IBBE = 10 uA = dòng đo của mức sàn đó; NBBE = 1 mặc định VBIC. Độ nhạy 5/6/9 V: docs/DECISIONS_MP573.md 2026-12-23.
+* VBBE NBBE IBBE (đánh thủng ngược B-E, khóa thêm của kit 0.16.31+; ngspice bỏ qua, `gmk spice` thêm diode B-E): UNVERIFIED cho cả hai linh kiện.
+*   BC550C VBBE = 8,2 V: ĐO TRÊN HỌ HÀNG, không phải trên BC550C. BC107 và BC846B trên máy vẽ đặc tuyến: gãy sắc ở 8,2-8,3 V (cr4.globalspec.com/thread/72501, đọc qua kết quả tìm kiếm);
+*   NPN tín hiệu nhỏ khác 8,7 V (element14, 12/02/2017), 2N2219A 7,2 V (PMC10648019). Datasheet onsemi BC550C chỉ cho mức sàn V(BR)EBO min 5,0 V @ IE = 10 uA.
+*   2N6488 VBBE = 6 V: GUESS, không có số đo (VEBO max 5 V). Không ảnh hưởng: đổi từ 5 đến 60 V thời gian hồi phục không đổi.
+*   IBBE = 10 uA = dòng đo của mức sàn; NBBE = 1 mặc định VBIC. Độ nhạy: docs/DECISIONS_MP573.md 2026-12-23.
 * gmk: VERIFIED src=S017 fit_range=BC549_BC550_2mA_5V_Vbe660mV_hFE497
 .MODEL BC550C npn
 +IS=1.641e-14 NF=0.9969 ISE=1.151e-16 NE=1.208 BF=509 IKF=0.0863 VAF=66.64
@@ -16,7 +18,7 @@
 +CJE=1.119e-11 VJE=0.6755 MJE=0.3391
 +TF=5.25e-10 XTF=22.74 VTF=2 ITF=0.368
 +CJC=3.693e-12 VJC=0.5083 MJC=0.3642 XCJC=1 TR=0.0008 FC=0.9552
-+VBBE=6 NBBE=1 IBBE=1e-5
++VBBE=8.2 NBBE=1 IBBE=1e-5
 * gmk: UNVERIFIED src=onsemi_2n6487d fit_range=Ic[0.2,10]A_Vce2V plot-read
 .MODEL 2N6488 npn
 +IS=1.2573e-11 BF=234.1 VAF=100 IKF=0.90086 NF=1.0039 ISE=5.5377e-12 NE=1.5044

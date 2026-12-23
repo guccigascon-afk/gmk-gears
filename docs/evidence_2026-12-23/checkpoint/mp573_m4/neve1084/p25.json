@@ -1,0 +1,72 @@
+{
+ "name": "p25",
+ "images": [
+  "images/diva_p25.png"
+ ],
+ "axes": [
+  {
+   "name": "F14",
+   "type": "xy",
+   "xLog": true,
+   "yLog": false,
+   "calibration": {
+    "x1": [
+     141.1,
+     2192.7,
+     5
+    ],
+    "x2": [
+     1546.0,
+     2192.7,
+     5000
+    ],
+    "y1": [
+     141.1,
+     2192.7,
+     0
+    ],
+    "y2": [
+     141.1,
+     1426.4,
+     1.2
+    ]
+   },
+   "checks": [
+    {
+     "px": [
+      609.7,
+      2192.7
+     ],
+     "x": 50
+    },
+    {
+     "px": [
+      141.1,
+      1809.2
+     ],
+     "y": 0.6
+    }
+   ]
+  }
+ ],
+ "datasets": [
+  {
+   "name": "F14_H2",
+   "axes": "F14",
+   "vector": {
+    "pdf": "diva.pdf",
+    "page": 25,
+    "series": 4
+   }
+  },
+  {
+   "name": "F14_H3",
+   "axes": "F14",
+   "vector": {
+    "pdf": "diva.pdf",
+    "page": 25,
+    "series": 5
+   }
+  }
+ ]
+}

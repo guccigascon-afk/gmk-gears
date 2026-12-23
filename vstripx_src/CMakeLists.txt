@@ -29,6 +29,19 @@ if(BUILD_TESTING)
     target_compile_features(sc_check PRIVATE cxx_std_17)
     add_test(NAME sc_check COMMAND sc_check)
 
+    # MP573 solver tolerance: the reference build solves to 1e-10 V, the other one is what ships
+    foreach(t IN ITEMS mp573_tol_ref mp573_tol)
+        add_executable(${t} tests/mp573_tol.cpp)
+        target_include_directories(${t} PRIVATE source)
+        target_compile_features(${t} PRIVATE cxx_std_17)
+        target_compile_definitions(${t} PRIVATE NOMINMAX)
+    endforeach()
+    target_compile_definitions(mp573_tol_ref PRIVATE VSX_TOL_REF GMK_DK_STEP_TOL=1e-10)
+    add_test(NAME mp573_tol_ref COMMAND mp573_tol_ref mp573_tol_ref.f64)
+    add_test(NAME mp573_tol COMMAND mp573_tol mp573_tol_ref.f64)
+    set_tests_properties(mp573_tol_ref PROPERTIES FIXTURES_SETUP mp573_tol_reference)
+    set_tests_properties(mp573_tol PROPERTIES FIXTURES_REQUIRED mp573_tol_reference)
+
     # Ablation render binaries required by tests/verify_x.py alias gates
     function(vdl_add_ablation_render name)
         add_executable(${name} tests/render.cpp)

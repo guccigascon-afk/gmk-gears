@@ -1,0 +1,9 @@
+# spectrum of 15 kHz, last 0.1 s (traj + spec.py); r_ = 0 dBFS, r3_ = +3 dBFS; 96000b = input 1e-9 larger
+r_96000.bin        fund 29.060 dBV | in 20 Hz-20 kHz without fundamental: total -15.4 dBc, worst line -26.1 at 6000 Hz | 30k -27.4 45k -16.1
+r_192000.bin       fund 29.595 dBV | in 20 Hz-20 kHz without fundamental: total -34.9 dBc, worst line -38.5 at 3000 Hz | 30k -28.3 45k -14.7
+r_384000.bin       fund 29.600 dBV | in 20 Hz-20 kHz without fundamental: total -62.6 dBc, worst line -63.9 at 6000 Hz | 30k -29.8 45k -16.7
+r_768000.bin       fund 29.590 dBV | in 20 Hz-20 kHz without fundamental: total -69.3 dBc, worst line -71.5 at 18000 Hz | 30k -30.0 45k -16.8
+r_3072000.bin      fund 29.589 dBV | in 20 Hz-20 kHz without fundamental: total -102.9 dBc, worst line -105.9 at 18000 Hz | 30k -30.0 45k -16.9
+r3_96000.bin       fund 29.388 dBV | in 20 Hz-20 kHz without fundamental: total -12.0 dBc, worst line -20.2 at 6000 Hz | 30k -10.7 45k -18.1
+r3_192000.bin      fund 30.108 dBV | in 20 Hz-20 kHz without fundamental: total -19.0 dBc, worst line -24.2 at 12000 Hz | 30k -12.5 45k -15.3
+r3_3072000.bin     fund 30.614 dBV | in 20 Hz-20 kHz without fundamental: total -91.5 dBc, worst line -95.7 at 12000 Hz | 30k -13.5 45k -13.8

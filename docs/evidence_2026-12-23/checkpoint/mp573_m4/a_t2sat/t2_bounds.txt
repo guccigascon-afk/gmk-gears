@@ -1,0 +1,10 @@
+1 VTB1148, +10 dBu primary, 20 Hz, measured THD+N 0.080 % (hysteresis and noise included, so LS below the solved value is excluded)
+   LM 0.33 H/half: LS 0.0288539 alone gives H3 0.092 % ; LS >= 0.0309
+   LM 0.475 H/half: LS 0.0288539 alone gives H3 0.064 % ; LS >= 0.0259
+2 LO1166/A, 1 % at 20 Hz, +31.4 dBu secondary
+   source+DCR 14.2 ohm: LS = 0.053
+   source+DCR 164.2 ohm: LS = 0.132
+3 construction: f = N A B, extra steel MMF at 1.85 T against the gap line
+   1 gap(s) of 0.003 inch in the path: LS = 0.105; linear L per half 0.58 H
+   2 gap(s) of 0.003 inch in the path: LS = 0.142; linear L per half 0.29 H
+model in use: DC flux 0.0421, peak AC flux at +20 dBu out 20 Hz 0.0256, LS 0.0288539 -> bias at 1.46 LS, peak 2.35 LS
