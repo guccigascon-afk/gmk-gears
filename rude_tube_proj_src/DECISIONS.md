@@ -440,7 +440,17 @@ Người thiết kế: "build it strictly to the schematic" (thread 49623 #218).
 - Đồ thị của người thiết kế (+4,0/+1,8/+0,9/+0,5 dB @20/30/50/100 Hz; prototype nối nhầm biến áp vào, chuẩn yếu): R7 ở 8 H không khớp; chỉ gần ở 35 H và trên 30 Hz.
 - dk và ngspice: lệch gain ≤ 0,04 dB, H2…H4 ≤ 0,35 dB. Chỉ chứng minh bộ giải.
 - **Còn là phỏng đoán:** thẻ đèn (mọi thẻ UNVERIFIED), L và hệ số ghép hai biến áp, bão hòa lõi (chưa mô hình), cực tính TR_OUT, R_METER, nấc TRIM1, chiều wiper pot ra.
-- DSP vẫn sinh từ R5, CHƯA sinh lại. Chủ project chưa duyệt gì ở đây.
+- Chủ project chưa duyệt gì ở đây.
+
+#### DSP sinh từ R7 (`rudetube_dk.h` c5f5f759, 2026-12-23)
+
+**LỖI MỞ: âm thanh CHƯA khóa.** Tín hiệu to làm bộ giải bỏ dở một số mẫu, đầu ra nhảy (`evidence/solver_not_converged_r7.txt`).
+- Chuẩn để khóa là nghiệm **đã hội tụ** của phương trình mạch, không phải đầu ra bản hiện hành (điều phối quyết).
+- Nguyên nhân: plugin gọi `setRtMode(true)` (`bridge.py` của kit), giới hạn Newton còn 16 vòng, cứu hộ giảm chấn 12, dò nguồn 4 bước × 8 vòng. Hết cả ba thì dùng lại điện áp đèn của mẫu trước. Nâng riêng một trong ba giới hạn là hết lỗi ở các điểm đã thử (null ≤ −156 dB). Dung sai không ảnh hưởng; giới hạn lưới 1 V/vòng chỉ góp thêm vòng ở Overdrive.
+- Phạm vi: 12/13 cấu hình ở 15 kHz 0 dBFS (trừ TR_LPF); Overdrive lỗi từ 1 kHz 0 dBFS; Drive tối đa thì từ −18 dBFS. Null xấu nhất đã đo ở núm mặc định −23,6 dB (P1_OD2 15 kHz 0 dBFS).
+- ngspice (P1_OD2, 1 kHz 0 dBFS và 5 kHz −6 dBFS): tại mọi mẫu lỗi đã so, nghiệm hội tụ gần ngspice hơn (ví dụ lệch 0,7 V so với 6,2 V).
+- `verify-cpp` không thấy vì chương trình thử của nó không bật `setRtMode`; log của nó có mẫu cần tới 35 vòng.
+- Cách sửa nhỏ nhất: bỏ giới hạn thời gian thực ở `bridge.py` (một dòng), rồi sinh lại. Bản nháp: 0 mẫu lỗi, số vòng trung bình giảm, nhưng một mẫu có thể tới 338 vòng. Chỉ nâng Newton lên 100 vẫn sót 2 mẫu (TR_OD2, Drive tối đa). Chưa sửa: kit đang khóa.
 
 ## CPU (mỗi phiên bản DSP, cùng máy)
 
