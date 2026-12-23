@@ -213,3 +213,18 @@ Bản mới nhất ở dòng cuối. Agent đọc dòng này đầu mỗi phiên
   - OFF (chỉ T1 + tầng ra + T2): H2 −72,8 · H3 −60,4 · H4 −76,3 · H5 −68,0 · H7 −76,0 dBc. JPK đăng phổ một máy tốt ở bypass (ảnh 404), nói "It is normal that some distortion remains in bypass because the signal still goes through the in and out transformers and the output amp stage"; người ráp: "about 60dB difference between 1st and 3rd harmonic", giống máy mình. Netlist cho −103 dBc, sản phẩm ON Lo −154 dBc (srcaudit mục 4). Tức H3 khoảng −60 dBc của biến áp/tầng ra ở 1 kHz đang THIẾU trong cả Oracle và sản phẩm: đúng trên ngưỡng nghe H3 (−67). Một mức, một tần số, không tách được T1/tầng ra/T2: chưa đủ để dựng luật, KHÔNG thêm.
   - ON (SAT ~): H2 −60,1 · H3 −32,9 · H5 −58,5 · H7 −73,1 dBc, và "On TP3, the level of overtones jump up, especially the uneven ones (3kHz, 5kHz, 7...)", tức sinh ra giữa TP2 và TP3 (chỗ HD1). KHÔNG dùng làm đích: máy này được đưa lên vì nghi hỏng, đã thay một op-amp bằng TL072, JPK nghi sai linh kiện, không có kết luận. Để tới −32,9 cần Rayleigh gần 2, khi đó 100 Hz lệch −4,2 dB so với máy tốt: mâu thuẫn.
 - Phát hiện kèm, chưa sửa: LF của model thấp hơn 1 kHz so với cả hai máy: 80 Hz (0,25 VAC) / 1 kHz (0,4 VAC), BIAS right: JPK 6,1/9,2 = −3,57 dB, Christoph 5,5/8,1 = −3,36 dB, model −4,12 dB (thiếu 0,5–0,8 dB, trên ngưỡng 0,5 dB băng rộng). Tilt TP3/TP2 cùng dấu (+0,29 dB) nên nghi cuộn HD1 không phẳng hoàn toàn. Sửa = đổi mạng LHS/RHS trong netlist (khóa mới, cần Thang duyệt); hai coil thay của hãng đã lệch nhau khoảng 1 dB ở bass (topic 134).
+
+### 2026-12-23 · M3.3 Zener D1/D2: giữ card, đã biết vì sao lệch datasheet
+- Đường cong datasheet nay có (đọc từ đường vẽ vector trong PDF, không đọc mắt; điểm và sha256 ở `tests/probe_zener_units.txt`): chiều thuận Vishay BZX55 hình 6 (đúng họ linh kiện), chiều ngược onsemi BZX84C2V4 hình 7 (khác hãng, cùng loại 2,4 V @ 5 mA).
+- Nguyên nhân: card để chiều THUẬN thấp hơn datasheet 0,16–0,17 V (5 µA–0,5 mA; 0,49 so với 0,655 V ở 0,13 mA), chiều ngược cao hơn 0,01–0,08 V. Cả chuỗi thấp hơn điển hình khoảng 0,1 V ở 100 µA. H3 rất nhạy: thay bằng đường datasheet thì H3 Mid 0/+6 dBu đổi −72,9/−54,1 → −80,5/−59,0 dBc, Hi +6 dBu −38,1 → −42,5 dBc. Đó là "lệch H3 tới 5 dB".
+- Phân xử bằng 5 máy, mỗi máy chạy đúng DRIVE của nó (suy từ số đo SAT −; bench cũ dùng DRIVE của JPK cho cả 5):
+
+| Đường cong | Mid: trung bình / rms | Hi: trung bình / rms (dB, model − máy) |
+|---|---|---|
+| Đang dùng | +0,18 / 0,18 | −0,02 / 0,12 |
+| Thuận theo datasheet | +0,24 / 0,25 | +0,28 / 0,30 |
+| Thuận + ngược theo datasheet | +0,24 / 0,24 | +0,24 / 0,26 |
+| Như trên, dời về 2,40 V @ 5 mA | +0,28 / 0,28 | +0,43 / 0,44 |
+
+- QUYẾT: không đổi card, không đổi sản phẩm. Đường datasheet điển hình xa máy thật hơn ở cả 4 cột; phần thấp hơn 0,1 V nằm trong dung sai chọn zener (2,28–2,56 V). Hi đổi 0,30 dB khi chuỗi đổi 0,167 V, nên trung bình 5 máy ghim điện áp chuỗi tốt hơn datasheet. Chỗ còn mở: chia phần thuận/ngược và độ dốc, chỉ số đo V-I hoặc H3 của một máy tốt mới phân được. Trạng thái card vẫn UNVERIFIED.
+- Dụng cụ: `ngfit2.py zener` không có tham số `NBV` nên không khớp nổi zener điện áp thấp (sai lớn nhất 1102 %); `fit_curve.py zener` của kit mất hẳn nhánh ngược (100 %). Thêm `NBV` vào `ngfit2` thì còn 11 % (tới 1 mA). Lỗi kit, chỉ báo.
