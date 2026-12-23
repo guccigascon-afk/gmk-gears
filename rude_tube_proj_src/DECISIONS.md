@@ -309,3 +309,11 @@ Thứ tự block (S2–R5): đã hoàn tất R5 (`RUDETUBE_R5.net`, `771c1a40`) 
 - **CTest (`/tmp/rt_build`, `VDL_BUILD_PLUGIN=ON -DVDL_JUCE_DIR=/tmp/juce`, Release)**: **3/3 PASS** (`core_check` 6.86 s, `runtime_check` 1.24 s, `callback_rt` 2.81 s; total 10.90 s).
 - **`evidence/pluginval_r5_s10.txt`** (`pluginval 1.0.4 --strictness-level 10 --validate-in-process --skip-gui-tests --timeout-ms 120000 /tmp/rt_build/VDLComp_artefacts/Release/VST3/RudeTube.vst3`, stamped with `gmk.py dsp-stamp` for `f58b3ff7`/`36e6bc32`, seed `0x38d7f81`): **`SUCCESS`** (`rc=0`).
 - **`gmk check`**: `rc=0` (`PASS KÈM 1 ACCEPT CHƯA DUYỆT`). **`gmk check --release`**: expected `FAIL` (`rc=1`) because R5 block status remains `THEORY` (`EF86`/`6AS6`/`E88CC` remain `UNVERIFIED` — `E88CC` passed plate `curve-check` `8.06%`/`3.04%` but `method=missing` + grid-current proxy, `EF86` fails `52.12%`, `6AS6` fails `63.10%`) and `targets:` is unanchored (`UNANCHORED`).
+
+## Đèn: lỗi thật và số đo — 2026-12-23 (chưa đổi model, chưa sinh lại DSP)
+- **Rò lưới giả:** `ISG=1e-6` (PROXY) cho dòng bão hòa ngược 1 µA mỗi lưới. V3_G (2 lưới E88CC, R10 = 1M) đứng ở +2,000 V thay vì ~0 V; với `ISG=1e-9`: +0,002 V, V3_P 114,3 → 146,8 V. H3 ở +14 dBu đổi 6 dB (TR), 13 dB (P1) (`dk thd`, có WARN chưa settle). Null với oracle không bắt được vì oracle dùng cùng thẻ.
+- **EF86 52,12 % là bằng chứng cũ:** 6 hàng −3,5 V từng chép từ −3,0 V; CSV hiện tại đúng, `curve-check` chạy lại: max 25,99 %, median 2,60 %.
+- **EF86 so bảng khuếch đại điện trở (`EF86_Philips.pdf` trang 2, Ra 100k, Rg2 390k, Rk 1k):** thẻ hiện tại gain thấp 1,95…2,48 dB, Ik cao 12…22 %. Fit chung đường cong + bảng: gain −0,24…−0,52 dB, Ik +6…+16 % (`sources/tools/ef86_anchor_fit.py`).
+- **6AS6:** GE và Raytheon lệch nhau (cùng điểm −4 V: GE/Raytheon trung vị 1,42), không trộn được. V2 làm việc ở Vg2 22…92 V; chỉ Raytheon có đường Vg2 60/80/100 V.
+- **E88CC:** số hóa Philips trang C (375 điểm, `sources/curves/E88CC_philips_pC.csv`). Thẻ JJ hiện tại trong vùng V3 (Vg −2…−5 V, 3…16 mA): lệch tối đa 27,5 %. Koren fit Vg ≥ −5 V: 9,5 % (MU=33.992 EX=1.243 KG1=212.614 KP=258.339 KVB=1443.845).
+- Thêm tham số vào phương trình Koren (độ dốc, gối, điện áp tiếp xúc) đã thử: gain/Ik gần như không tốt hơn. KHÔNG mở rộng engine cho việc này.
