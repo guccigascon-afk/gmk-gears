@@ -1,4 +1,4 @@
-# V-STRIP X 0.1.0-r5 (kit 0.16.31, runtime 13e7168f; r3 gate table below is historical) | Sổ
+# V-STRIP X 0.1.0-r5 (kit 0.16.31, runtime 2abb3d79; r3 gate table below is historical) | Sổ
 
 Strip = composition of locked donors. No netlist of its own: each block keeps its donor's netlist/ledger. Gate here = donor
 byte identity + per-block identity gates + strip gates. Evidence: `evidence/` (source sha of all `source/*` = 20caf8b6 at
@@ -130,3 +130,7 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 ## 2026-12-23 · Runtime sync (`gmk_dk_runtime.h=13e7168f`)
 - Kit P0 (NaN guard `nv == 0` và đường bảng, từ chối bảng cho OPTO/HYST). `mp573_dk.h` không có OPTO, HYST hay bảng; `MP573Engine` render bit-identical với runtime trước (`e9ad4ad8`) ở 1 kHz +4/+14/+18 dBu và 15 kHz +10 dBu.
 - V-STRIP X trên runtime này (Linux local, 23/12): build OK, ctest 3/3 PASS, `verify_x` PASS (polarity-null −137,68 dB). Pluginval, ASan, Windows: NOT RUN local, xem CI PR #11.
+
+## 2026-12-23 · Runtime sync (`gmk_dk_runtime.h=2abb3d79`)
+- Kit PR #22 + #23 (#23: dòng lưới GG/XI/CG cho pentode). `mp573_dk.h` không đổi; lõi DK MIC10 render bit-identical với runtime `13e7168f` ở 1 kHz +4/+14/+18 dBu, 15 kHz +10 dBu, 50 Hz +22 dBu.
+- V-STRIP X trên runtime này (Linux local, 23/12): build OK, ctest 3/3 PASS, `verify_x` PASS (polarity-null −137,68 dB), `bench 48000 5` = 14,367%, pluginval strictness 10 SUCCESS, ASan/UBSan `native_check`+`sc_check`+`callback_check` PASS. Windows: NOT RUN local, xem CI.
