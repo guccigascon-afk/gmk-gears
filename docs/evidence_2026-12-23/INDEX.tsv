@@ -12,3 +12,4 @@ CPU prototype	checkpoint/cpu/	paused	milestone 1
 Audit of the owner's past requests	prompt_audit.txt	done	kit ledger rows 20-27
 V-STRIP X silence after +24 dBFS	checkpoint/vsx_recovery/README.md	cause found: MP573 blocking, ngspice agrees; B-E breakdown missing in the model	M4
 Proposal V4 review	checkpoint/proposal/proposal_items.tsv (rows V4:)	answered item by item	M2, M3, M4
+Search by circuit family	family_search.tsv	open, rows added per search	MP573 T2, TS500, Rude Tube output transformer
