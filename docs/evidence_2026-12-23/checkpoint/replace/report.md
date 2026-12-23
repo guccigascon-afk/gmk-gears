@@ -68,3 +68,139 @@ Not covered: gr_db, tau, wav_null_db, wav_fr_db (needs the DK engine for a WAV),
 | jinxuansama/evidence-ledger (MIT) | not run: its README asks people not to give the code to Claude; only the README was read | GUESS: hash + exact excerpt audit | fetch, plan |
 study.py is project telemetry and template-hole checking; no candidate searched for beyond the ledger queries (not reached).
 Net lines: 0. The hash/quote/chain part is about 60 lines of 659 and an adapter would be about as long (estimate).
+
+### dsh-rep-verify run
+All 17 invalid fixtures: `RESULT FAILED` rc=1 (tampered snapshot, broken audit chain, bad quote hash, broken seal); 3 valid: `RESULT verified` rc=0. Log logs/rep_all.txt.
+
+## 4. Netlist checks
+SKiDL 3.1.0 (MIT) ERC through a 21-line .net reader (work/skidl_erc.py); TS500.net with one injected defect each (work/mk.py). audit_netlist.py without / with `--golden` vs new SKiDL messages:
+| Defect | audit_netlist | with --golden | SKiDL ERC |
+|---|---|---|---|
+| duplicate ref, part without value, unreadable value | caught (3/3) | caught | missed (3/3) |
+| duplicate pin, pin without net, floating net, wrong net on a pin | caught (4/4) | caught | caught (4/4) |
+| changed value, removed part | missed | caught | missed |
+| op-amp supply pin open | missed | only as a change vs golden | caught: `Unconnected pin: POWER-IN pin 4/4 of OPA2134/MAIN_U1` |
+| two op-amp outputs shorted | missed | only as a change vs golden | caught: `Pin conflict on net DRIVE_INV_OUT ... OUTPUT connected to OUTPUT` |
+SKiDL is an extra S1 check (+21 lines), not a replacement; the clean netlist gives 19 unconnected-pin warnings (open throws).
+spice-lint (MIT, 2026-08-21): `bin/spice-lint deck.cir` on two decks from `gmk spice deck`: `netlist propre` (clean); on the kit's .net format: 51 errors (330R values, no .end). Lints decks only; saves 0.
+netgen-lvs: tested in round 2 of the earlier survey (100/100), not repeated.
+
+## 5. Measuring a built plugin (ear.py 337, ospick.py 418, audit-4b)
+Test plugin: scratchpad/sync3/build-rel/.../V-STRIP X.vst3 (Linux), nothing modified.
+- pedalboard 0.9.26 (GPL-3, test use only): `python -I work/pb.py "<vst3>"` -> `loaded V-STRIP X 0.7s 17 params`; `H2..H5 dBc [-31.8 -40.4 -48. -57.8]`; `gmk ear --thd` on the same WAV gives the same four values. It can only render; the kit's verdict table stays.
+- headless-plugin-host `hph` 0.1.0 (MIT, last commit 2026-12-23, created 2026-11-05, 10 stars). Built from source after a partial read (build scripts; search for process spawns and network calls), not a full audit of 49k lines:
+  `CARGO_HOME=$W/cargo CARGO_TARGET_DIR=$W/hph-target cargo build --release --locked -p hph-cli -j 3` (3m50)
+  `xvfb-run -a hph-target/release/hph validate "<vst3>" --sample-rate 48000` -> `Summary: 8/9 checks passed (1 failed)`; zero audio-thread allocations; bypass null -400 dBFS.
+  Failed check: `recovery AC = -73.6 dBFS vs nominal -15.2 dBFS` after a +24 dBFS burst. NOT diagnosed: could be slow compressor release or a real latch. Worth a check by the plugin's owner.
+  `hph analyze "<vst3>" thdn` -> `THD=15.9763%`, H2 -17.86 dBc. Its test level was not checked, so this is NOT comparable with the pedalboard run.
+  Covers: host checks, THD/FR/IMD/dynamics numbers, A/B compare, TOML regression suites, MCP. Not seen: comparison with a circuit oracle, kit ear thresholds, NMR-based oversampling choice.
+- Net lines: 0 removed. Use hph as an extra S4 check beside pluginval.
+- JClones/VST3PluginAnalyzer (MIT, 2026-11-11), Plugalyzer (GPL-3, 2026-10-31), Conceptual-Machines/plugin-analyser (MIT, 2025-12-01, README lists macOS/Windows only): cloned, NOT run = GUESS.
+
+## 6. Build templates: NOT TRIED (GUESS)
+Pamplejuce (MIT, 2026-12-14) README and top of CMakeLists.txt read only: C++23, JUCE 9, Catch2, pluginval, signing, 305 lines of workflow. The two DSP bases have CMakeLists of 47 and 49 lines, so little to save there.
+
+## 7. Agent skills: searched, SKILL.md bodies NOT read, none installed or tried
+GUESS from names, descriptions and sizes only. Read before installing:
+- shortwavlabs/agent-skills (2026-12-19, no licence file at repo root): circuit-to-dsp, spice-circuit-modeling, juce-plugin, vintage-dsp-modeling, guitar-gear-qa
+- kunitoki/sonic-skills (public domain, 2026-05-21): audio-performance-debug, audio-dsp-review, juce-review, vst3-review
+- iPlug3/audio-plugin-dev-skills (MIT, 2026-02-11): validate-pluginval, validate-vst3
+- aklofas/kicad-happy spice (MIT); rolandzwaga/krate-audio testing-dsp-analysis (MIT); mcorbett51090/RavenClaude audio-dsp-engineering (MIT)
+Command form printed by the CLI: `npx skills add <owner/repo>`. No `npx skills add` was run.
+
+## Verdicts
+| Part | Best candidate | Tested | Net lines | Verdict |
+|---|---|---|---|---|
+| fit_curve diode/zener/BJT/JFET | scipy + ngspice as the model (work/ngfit2.py, own glue) | yes | about -135 | adopt after kit selftest passes with it |
+| fit_curve triode | lmfit | yes, same minimum | 0 | do not |
+| sources.py | dsh-rep-verify | verifier only | 0 | do not |
+| study.py | none searched | no | 0 | open |
+| anchor.py | pytest + ngspice | yes, partial cover | 0 | do not replace |
+| anchor parse_targets | frictionless | 11/16 | about -50 at the cost of 5 missed errors | do not |
+| audit_netlist | SKiDL ERC as an extra | yes | +21 | add (finds 2 defects the kit misses) |
+| ear / os-pick / audit-4b | hph as an extra | yes | 0 | add as an extra S4 check |
+| build templates, skills | - | no | - | open |
+
+## Not started
+BOM compare, op-compare, gen_consts and check_sync against an outside tool (files read, no trial); KiCad ERC, circuit-synth, spicelib (last two installed in venv only); schema validators for the source manifest; netlist-side PySpice; study.py; a build with Pamplejuce; reading and trying any skill; other skill indexes.
+
+## Next step
+1. Copy the kit to a scratch folder, put work/ngfit2.py in place of fit_diode..fit_jfet (keep the VAF=100 / LAMBDA=0.01 output format), run `gmk.py selftest` and tests/test_bjt_models.py. Only then is -135 proven.
+2. Read the skill files listed in 7, then try them on one S1 and one S4 task.
+3. BOM compare, op-compare, gen_consts.
+
+## Notes for whoever continues
+- Python: $W/venv (3.13), $W/cacevenv (3.12). Clones in $W/dl are untrusted; run with -I. Kit and plugin repos were only read.
+- jinxuansama/evidence-ledger asks not to have its code given to Claude: only its README was read; leave it out.
+- `gh api repos/<x>` metadata is blocked in this session; `gh api search/...` and `git clone` work.
+- No heavy process is left running.
+- Fixed on the way: a first dsh-rep-verify loop printed rc=0 for everything because of a shell mistake; logs/rep_all.txt is the correct run.
+
+## Query log (UTC time, query); the `npx skills find` lines are included
+Only the queries are stored, not the result lists.
+    2026-12-23T06:32:16Z	gh search/repositories q=koren tube fit
+    2026-12-23T06:32:19Z	gh search/repositories q=vacuum tube model fitting spice
+    2026-12-23T06:32:22Z	gh search/repositories q=triode spice model parameter extraction
+    2026-12-23T06:32:24Z	gh search/repositories q=spice model parameter extraction diode bjt python
+    2026-12-23T06:32:26Z	gh search/repositories q=ngspice optimizer
+    2026-12-23T06:32:29Z	gh search/repositories q=datasheet to spice model
+    2026-12-23T06:32:32Z	gh search/repositories q=ngspice regression test
+    2026-12-23T06:32:34Z	gh search/repositories q=spice netlist lint
+    2026-12-23T06:32:37Z	gh search/repositories q=netlist ERC spice python
+    2026-12-23T06:32:39Z	gh search/repositories q=research provenance ledger citation evidence
+    2026-12-23T06:32:42Z	gh search/repositories q=audio plugin test python vst3
+    2026-12-23T06:32:44Z	gh search/repositories q=vst3 plugin analyser null test thd
+    2026-12-23T06:32:47Z	gh search/repositories q=pamplejuce
+    2026-12-23T06:32:49Z	gh search/repositories q=juce plugin template cmake pluginval
+    2026-12-23T06:32:52Z	gh search/repositories q=aliasing measurement audio plugin
+    2026-12-23T06:32:54Z	gh search/code q=filename:SKILL.md juce
+    2026-12-23T06:33:04Z	gh search/code q=filename:SKILL.md ngspice
+    2026-12-23T06:33:14Z	gh search/code q=filename:SKILL.md vst3
+    2026-12-23T06:33:22Z	gh search/code q=filename:SKILL.md "audio dsp"
+    2026-12-23T06:33:30Z	gh search/code q=filename:SKILL.md schematic netlist
+    2026-12-23T06:33:39Z	gh search/code q=filename:SKILL.md spice simulation circuit
+    2026-12-23T06:33:49Z	gh search/code q=filename:SKILL.md SIMD real-time audio
+    2026-12-23T06:33:56Z	gh search/code q=filename:SKILL.md pluginval
+    2026-12-23T06:34:06Z	gh search/code q=filename:SKILL.md "wave digital"
+    2026-12-23T06:34:14Z	npx skills find juce
+    2026-12-23T06:34:15Z	npx skills find vst3
+    2026-12-23T06:34:17Z	npx skills find ngspice
+    2026-12-23T06:34:18Z	npx skills find audio dsp
+    2026-12-23T06:34:19Z	npx skills find spice
+    2026-12-23T06:34:21Z	npx skills find circuit analysis
+    2026-12-23T06:34:22Z	npx skills find schematic
+    2026-12-23T06:34:23Z	npx skills find simd performance
+    2026-12-23T06:34:25Z	npx skills find pluginval
+    2026-12-23T06:34:26Z	npx skills find analog modeling
+    2026-12-23T06:35:15Z	gh search/repositories q=tube model finder
+    2026-12-23T06:35:18Z	gh search/repositories q=uTracer spice
+    2026-12-23T06:35:20Z	gh search/repositories q=vacuum tube spice model
+    2026-12-23T06:35:23Z	gh search/repositories q=diode curve fitting spice parameters
+    2026-12-23T06:35:26Z	gh search/repositories q=transistor gummel poon parameter extraction
+    2026-12-23T06:35:28Z	gh search/repositories q=compact model parameter extraction python
+    2026-12-23T06:35:31Z	gh search/repositories q=plugalyzer
+    2026-12-23T06:35:33Z	gh search/repositories q=vst3 command line host render
+    2026-12-23T06:35:36Z	gh search/repositories q=audio plugin measurement THD frequency response python
+    2026-12-23T06:35:38Z	gh search/repositories q=audio unit tests python plugin pytest
+    2026-12-23T06:35:41Z	gh search/repositories q=ngspice pytest
+    2026-12-23T06:35:43Z	gh search/repositories q=spice measure assertion spec yaml
+    2026-12-23T06:35:46Z	gh search/repositories q=circuit characterization ngspice specification
+    2026-12-23T06:35:48Z	gh search/repositories q=pluginval github action
+    2026-12-23T06:35:51Z	gh search/repositories q=audio plugin test framework catch2
+    2026-12-23T06:35:53Z	gh search/repositories q=claim citation verify quote source hash
+    2026-12-23T06:35:55Z	gh search/repositories q=web page snapshot sha256 evidence cli
+    2026-12-23T06:35:58Z	gh search/repositories q=bill of materials compare diff kicad
+    2026-12-23T06:36:00Z	gh search/repositories q=realtime sanitizer audio
+    2026-12-23T06:36:03Z	gh search/repositories q=THD aliasing plugin doctor open source
+    2026-12-23T09:48:09Z	gh search/repositories q=THD python audio
+    2026-12-23T09:48:11Z	gh search/repositories q=PEAQ python
+    2026-12-23T09:48:14Z	gh search/repositories q=audio null test python
+    2026-12-23T09:48:17Z	gh search/repositories q=noise to mask ratio audio
+    2026-12-23T09:48:20Z	gh search/repositories q=audio quality metric python perceptual
+    2026-12-23T09:48:22Z	gh search/repositories q=waveform analysis THD
+    2026-12-23T09:48:25Z	gh search/repositories q=vst3 host python
+    2026-12-23T09:48:28Z	gh search/repositories q=pedalboard plugin test
+    2026-12-23T09:48:30Z	gh search/repositories q=juce cmake template
+    2026-12-23T09:48:33Z	gh search/repositories q=clap validator
+    2026-12-23T09:48:36Z	gh search/repositories q=bom diff
+    2026-12-23T09:48:39Z	gh search/repositories q=abx test audio python
