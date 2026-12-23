@@ -14,3 +14,4 @@ V-STRIP X silence after +24 dBFS	checkpoint/vsx_recovery/README.md	cause found: 
 Proposal V4 review	checkpoint/proposal/proposal_items.tsv (rows V4:)	answered item by item	M2, M3, M4
 MP573 T2_SAT: sources and bounds	checkpoint/mp573_m4/a_t2sat/	kept, a ceiling and not a measurement; one bench reading decides	M4, ledger 34b
 MP573 B-E breakdown: which transistor sets the recovery	checkpoint/mp573_m4/be_split/	BC550C alone; 2N6488 has no effect from 5 to 60 V	M4
+Neve 1084 H2/H3 against frequency beside the MP573 model	checkpoint/mp573_m4/neve1084/	model 19 to 63 dB cleaner from 100 Hz to 2 kHz; the plots contradict their own percent plot; nothing fitted	M4
