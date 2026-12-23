@@ -24,7 +24,7 @@
       "name": "core RT/reset/finite/silence/bypass-PDC, five rates",
       "status": "PASS",
       "returncode": 0,
-      "output": "daw_stress_44k: cpu=27.0% peak=0.00 (limit <=16.0, cpu<100%)\nrate=44100 latency=76 accumulated_failures=0\nrate=48000 latency=76 accumulated_failures=0\nrate=88200 latency=76 accumulated_failures=0\nrate=96000 latency=76 accumulated_failures=0\nrate=192000 latency=76 accumulated_failures=0\nalloc=0 free=0 failures=0\n"
+      "output": "daw_stress_44k: cpu=47.6% peak=0.00 (limit <=16.0, cpu<100%)\nrate=44100 latency=79 accumulated_failures=0\nrate=48000 latency=79 accumulated_failures=0\nrate=88200 latency=79 accumulated_failures=0\nrate=96000 latency=79 accumulated_failures=0\nrate=192000 latency=79 accumulated_failures=0\nalloc=0 free=0 failures=0\n"
     },
     {
       "name": "model/runtime contracts",
@@ -38,17 +38,18 @@
     "Silence/reset and exact delayed bypass are base contracts; document justified device-specific changes"
   ],
   "source_sha256": {
+    "source/.gmk_bak/gmk_dk_runtime.h.bak-13e7168f47419798b6ddce8e54ec71b0b6fb10313a4a1761fa12e1b7e2aff2df": "13e7168f47419798b6ddce8e54ec71b0b6fb10313a4a1761fa12e1b7e2aff2df",
     "source/Block.h": "32375016c7b8d6104fa8c1422c297dada9f164894f29a610f7b3cc57bc225090",
-    "source/CompModel.h": "95bf4c8b7e79d0889ae91e73161ce32bc7f8bf9f43d85eb751e0bcef06c11955",
+    "source/CompModel.h": "82986358e7e31a9e93825c60ace696ed8f4e3ca087835a5c0abc2f2191bdbcf6",
     "source/CompRuntime.h": "2306d634079c263cbd23491e8e4d652cd49fe7394796881525091f81db349914",
     "source/DspCore.h": "4c7de9168ad559f8281dcf19e2d7428f78f038939443b72c71448c4e70240e5b",
-    "source/Params.h": "74479d64cfe760f236e410fdc999f9fcd0fb8a31927d0d37424948ded65c161a",
+    "source/Params.h": "7cf6861ef6e3b27568acd99c71c0bd2665558396aa629530f9b8d7f8957315d4",
     "source/PluginProcessor.cpp": "89a361379df1838fbf6849cf991e882778ab16e16ce872c65bd33ac960d433dd",
-    "source/PluginProcessor.h": "359ba43f2086d6104fa8c1422c2a760336d2e5f1dd591570fff1bfcce7be1b5107f7478861",
+    "source/PluginProcessor.h": "359ba43f2086d13c2a760336d2e5f1dd591570fff1bfcce7be1b5107f7478861",
     "source/Transport.h": "efdfe119a1a76942eb342e6dcc194174193b06e375028d7808ce9146ca134510",
-    "source/gmk_dk_runtime.h": "f58b3ff760bba1f5de1ea1e7e07c0b6b98529d6518a77e4344e08fcac67eb841",
+    "source/gmk_dk_runtime.h": "2abb3d7961b708074b0aaecc7576562ff99853dce2b9e78ae94ab0029b13adb0",
     "source/net_consts.h": "3dadd363fbc22b718f240cbc20e05cc09901d232c94ee77f94f5ef8f71a47bcb",
-    "source/rudetube_dk.h": "36e6bc32fa109bc223fef1e85cb51f1ae6a5024ac2abb0166e75ea836d17a770"
+    "source/rudetube_dk.h": "c5f5f75931c01795fdb2df3d27ba823ee46a0c796352b249bda989a73387081f"
   },
   "C_heap_instrumentation": "linker-wrapped"
 }
