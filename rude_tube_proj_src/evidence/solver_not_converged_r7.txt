@@ -1,0 +1,192 @@
+# CLOSED 2026-12-23: fixed in the kit solver and regenerated, see solver_converged_r7.txt. Everything below describes the OLD runtime (550b225).
+# OPEN DEFECT: the shipped R7 DSP (rudetube_dk.h c5f5f759, runtime 2abb3d7961b7, 8x, 48 kHz host) leaves samples unsolved on loud signals. 2026-12-23
+# All variants below are scratch copies; kit and generated code were not edited.
+# Cause: CompModel::prepare calls setRtMode(true) (from kit tools/gmk/dk/bridge.py:195). That caps plain Newton at 16 iterations (offline 100),
+# the damped rescue at 12 (200, step factor floor 0.125 instead of 1e-4) and source stepping at 4 steps of 8 iterations (32 of 60).
+# When all three run out the sample is NOT solved: v = vprev, i.e. the previous sample's tube voltages are reused, and the output jumps.
+
+## 1. One change at a time; null against the fully converged solver (step tolerance 1e-13, caps 300/400, 32x60); stereo sine 0.5 s, right channel -6 dB
+# A shipped | B plain cap 300 | C damped cap 400 | D source stepping 32x60 | E only the damping floor 1e-4 | F grid limiter +1 V/iteration removed | G step tolerance 1e-13 | H setRtMode off
+# cfg 5 = P1_OD2, 0 = TR, 3 = P1; "fails" = unsolved samples, both channels
+cfg,f,dBFS ('5', '1000', '0') truth fails 0 iters 4.243
+   A_base     null   -57.8 dB fails     10 iters 3.160
+   B_plain    null  -161.6 dB fails      0 iters 3.158
+   C_damp     null  -161.6 dB fails      0 iters 3.159
+   D_src      null  -161.6 dB fails      0 iters 3.160
+   E_lam      null   -54.2 dB fails     22 iters 3.160
+   F_nolim    null   -57.8 dB fails     10 iters 3.160
+   G_tol      null   -57.8 dB fails     12 iters 4.246
+   H_offline  null  -161.6 dB fails      0 iters 3.158
+cfg,f,dBFS ('5', '1000', '-6') truth fails 0 iters 4.320
+   A_base     null   -58.4 dB fails      8 iters 3.226
+   B_plain    null  -162.4 dB fails      0 iters 3.225
+   C_damp     null  -162.4 dB fails      0 iters 3.225
+   D_src      null  -162.4 dB fails      0 iters 3.226
+   E_lam      null   -58.4 dB fails      8 iters 3.226
+   F_nolim    null   -58.4 dB fails      8 iters 3.226
+   G_tol      null   -58.4 dB fails      9 iters 4.321
+   H_offline  null  -162.4 dB fails      0 iters 3.225
+cfg,f,dBFS ('5', '5000', '-6') truth fails 0 iters 5.460
+   A_base     null   -40.5 dB fails    180 iters 4.190
+   B_plain    null  -162.2 dB fails      0 iters 4.137
+   C_damp     null  -162.2 dB fails      0 iters 4.166
+   D_src      null  -162.2 dB fails      0 iters 4.191
+   E_lam      null   -33.5 dB fails   1034 iters 4.225
+   F_nolim    null   -48.4 dB fails     50 iters 4.157
+   G_tol      null   -37.5 dB fails    277 iters 5.520
+   H_offline  null  -162.2 dB fails      0 iters 4.137
+cfg,f,dBFS ('5', '5000', '0') truth fails 0 iters 5.580
+   A_base     null   -33.8 dB fails    536 iters 4.408
+   B_plain    null  -159.7 dB fails      0 iters 4.335
+   C_damp     null  -159.7 dB fails      0 iters 4.372
+   D_src      null  -159.7 dB fails      0 iters 4.410
+   E_lam      null    -9.1 dB fails   6966 iters 4.937
+   F_nolim    null   -61.8 dB fails     20 iters 4.329
+   G_tol      null   -32.9 dB fails    710 iters 5.664
+   H_offline  null  -159.7 dB fails      0 iters 4.335
+cfg,f,dBFS ('5', '15000', '0') truth fails 0 iters 8.155
+   A_base     null   -23.6 dB fails   6000 iters 7.353
+   B_plain    null  -155.7 dB fails      0 iters 6.773
+   C_damp     null  -155.7 dB fails      0 iters 6.994
+   D_src      null  -155.7 dB fails      0 iters 7.506
+   E_lam      null     1.9 dB fails  92694 iters 14.533
+   F_nolim    null   -33.5 dB fails   3023 iters 6.930
+   G_tol      null   -23.1 dB fails   6455 iters 8.763
+   H_offline  null  -155.7 dB fails      0 iters 6.773
+cfg,f,dBFS ('0', '15000', '0') truth fails 0 iters 8.136
+   A_base     null   -32.7 dB fails   4529 iters 6.705
+   B_plain    null  -157.0 dB fails      0 iters 6.380
+   C_damp     null  -157.0 dB fails      0 iters 6.637
+   D_src      null  -157.0 dB fails      0 iters 7.280
+   E_lam      null   -32.7 dB fails   4529 iters 6.705
+   F_nolim    null   -32.7 dB fails   4529 iters 6.750
+   G_tol      null   -32.0 dB fails   7064 iters 8.653
+   H_offline  null  -157.0 dB fails      0 iters 6.380
+cfg,f,dBFS ('3', '15000', '0') truth fails 0 iters 7.607
+   A_base     null   -35.0 dB fails    469 iters 6.291
+   B_plain    null  -157.7 dB fails      0 iters 6.255
+   C_damp     null  -157.7 dB fails      0 iters 6.275
+   D_src      null  -157.7 dB fails      0 iters 6.317
+   E_lam      null   -31.4 dB fails    668 iters 6.301
+   F_nolim    null   -49.0 dB fails    266 iters 6.298
+   G_tol      null   -34.4 dB fails    610 iters 7.654
+   H_offline  null  -157.7 dB fails      0 iters 6.255
+
+# -> Raising any ONE of the three caps removes these failures (null -156 dB or better). Tolerance: no effect. The 1 V grid limiter costs iterations
+#    in the overdriven modes (fewer failures without it) but none of the TR failures come from it: a contributor, not the cause.
+
+## 2. Largest iteration count of a sample with plain cap 300 (config, Hz, dBFS; L/R channel, sum of both partitions), grid limiter as shipped / +1 V removed / -5 V removed / both removed
+5 1000 0 Bm iters/solve 3.158 fails 0 bad 0 maxit L 22 R 20
+5 1000 0 Bnolim1 iters/solve 3.159 fails 0 bad 0 maxit L 21 R 20
+5 1000 0 Bnolim5 iters/solve 3.158 fails 0 bad 0 maxit L 22 R 20
+5 1000 0 Bnolim15 iters/solve 3.159 fails 0 bad 0 maxit L 21 R 20
+5 5000 0 Bm iters/solve 4.335 fails 0 bad 0 maxit L 30 R 27
+5 5000 0 Bnolim1 iters/solve 4.320 fails 0 bad 0 maxit L 22 R 23
+5 5000 0 Bnolim5 iters/solve 4.345 fails 0 bad 0 maxit L 92 R 47
+5 5000 0 Bnolim15 iters/solve 4.312 fails 0 bad 0 maxit L 22 R 23
+5 15000 0 Bm iters/solve 6.773 fails 0 bad 0 maxit L 48 R 39
+5 15000 0 Bnolim1 iters/solve 6.642 fails 0 bad 0 maxit L 31 R 25
+5 15000 0 Bnolim5 iters/solve 7.024 fails 0 bad 0 maxit L 48 R 40
+5 15000 0 Bnolim15 iters/solve 6.530 fails 0 bad 0 maxit L 25 R 24
+0 15000 0 Bm iters/solve 6.380 fails 0 bad 0 maxit L 22 R 18
+0 15000 0 Bnolim1 iters/solve 6.427 fails 0 bad 0 maxit L 22 R 18
+0 15000 0 Bnolim5 iters/solve 6.380 fails 0 bad 0 maxit L 22 R 18
+0 15000 0 Bnolim15 iters/solve 6.427 fails 0 bad 0 maxit L 22 R 18
+3 15000 0 Bm iters/solve 6.255 fails 0 bad 0 maxit L 22 R 19
+3 15000 0 Bnolim1 iters/solve 6.277 fails 0 bad 0 maxit L 22 R 19
+3 15000 0 Bnolim5 iters/solve 6.255 fails 0 bad 0 maxit L 22 R 19
+3 15000 0 Bnolim15 iters/solve 6.277 fails 0 bad 0 maxit L 22 R 19
+
+## 3. All 13 configurations, 0.25 s, Bias 0.5; "drive 1" = Drive and Output at maximum. base = shipped, fix = plain cap 100 only. Points without failures omitted
+TR drive 0.5 15000 0 base iters/solve 6.611 fails 1711 bad 0 maxit L 56 R 17
+TR drive 1 15000 0 base iters/solve 7.592 fails 2217 bad 0 maxit L 62 R 54
+TR_OD1 drive 0.5 15000 0 base iters/solve 7.217 fails 3045 bad 0 maxit L 59 R 53
+TR_OD1 drive 1 5000 -6 base iters/solve 4.793 fails 4 bad 0 maxit L 50 R 20
+TR_OD1 drive 1 15000 0 base iters/solve 9.335 fails 5066 bad 0 maxit L 61 R 63
+TR_OD2 drive 0.5 5000 -6 base iters/solve 4.295 fails 1 bad 0 maxit L 37 R 16
+TR_OD2 drive 0.5 15000 -18 base iters/solve 5.711 fails 1 bad 0 maxit L 55 R 15
+TR_OD2 drive 0.5 15000 0 base iters/solve 8.036 fails 4183 bad 0 maxit L 60 R 58
+TR_OD2 drive 1 1000 0 base iters/solve 3.341 fails 34 bad 0 maxit L 60 R 59
+TR_OD2 drive 1 1000 0 fix iters/solve 3.332 fails 1 bad 0 maxit L 142 R 27
+TR_OD2 drive 1 5000 -6 base iters/solve 4.892 fails 284 bad 0 maxit L 53 R 59
+TR_OD2 drive 1 15000 -18 base iters/solve 6.616 fails 800 bad 0 maxit L 54 R 59
+TR_OD2 drive 1 15000 -18 fix iters/solve 6.397 fails 1 bad 0 maxit L 44 R 140
+TR_OD2 drive 1 15000 0 base iters/solve 10.454 fails 8356 bad 0 maxit L 62 R 62
+P1 drive 0.5 15000 0 base iters/solve 6.303 fails 335 bad 0 maxit L 57 R 52
+P1 drive 1 15000 0 base iters/solve 7.278 fails 1906 bad 0 maxit L 97 R 89
+P1_OD1 drive 0.5 1000 0 base iters/solve 3.213 fails 3 bad 0 maxit L 55 R 18
+P1_OD1 drive 0.5 5000 -6 base iters/solve 4.232 fails 33 bad 0 maxit L 56 R 58
+P1_OD1 drive 0.5 15000 -18 base iters/solve 4.821 fails 13 bad 0 maxit L 58 R 55
+P1_OD1 drive 0.5 15000 0 base iters/solve 7.448 fails 2507 bad 0 maxit L 59 R 60
+P1_OD1 drive 1 1000 0 base iters/solve 3.347 fails 391 bad 0 maxit L 58 R 54
+P1_OD1 drive 1 5000 -6 base iters/solve 4.730 fails 772 bad 0 maxit L 58 R 58
+P1_OD1 drive 1 15000 -18 base iters/solve 5.958 fails 1048 bad 0 maxit L 59 R 60
+P1_OD1 drive 1 15000 0 base iters/solve 8.084 fails 5684 bad 0 maxit L 98 R 96
+P1_OD2 drive 0.5 1000 0 base iters/solve 3.174 fails 4 bad 0 maxit L 57 R 55
+P1_OD2 drive 0.5 5000 -6 base iters/solve 4.197 fails 85 bad 0 maxit L 58 R 57
+P1_OD2 drive 0.5 15000 -18 base iters/solve 5.096 fails 123 bad 0 maxit L 58 R 53
+P1_OD2 drive 0.5 15000 0 base iters/solve 7.166 fails 3186 bad 0 maxit L 59 R 61
+P1_OD2 drive 1 1000 -18 base iters/solve 3.072 fails 1 bad 0 maxit L 50 R 19
+P1_OD2 drive 1 1000 0 base iters/solve 3.335 fails 19 bad 0 maxit L 55 R 58
+P1_OD2 drive 1 5000 -6 base iters/solve 4.687 fails 1049 bad 0 maxit L 89 R 55
+P1_OD2 drive 1 15000 -18 base iters/solve 6.110 fails 1827 bad 0 maxit L 91 R 95
+P1_OD2 drive 1 15000 0 base iters/solve 9.007 fails 7901 bad 0 maxit L 97 R 94
+PK1 drive 0.5 15000 0 base iters/solve 6.362 fails 396 bad 0 maxit L 51 R 16
+PK1 drive 1 5000 -6 base iters/solve 4.570 fails 1 bad 0 maxit L 53 R 17
+PK1 drive 1 15000 0 base iters/solve 7.288 fails 1369 bad 0 maxit L 95 R 60
+PK2 drive 0.5 15000 0 base iters/solve 6.340 fails 256 bad 0 maxit L 51 R 16
+PK2 drive 1 15000 0 base iters/solve 7.253 fails 1288 bad 0 maxit L 100 R 60
+PK3 drive 0.5 15000 0 base iters/solve 6.310 fails 96 bad 0 maxit L 52 R 18
+PK3 drive 1 5000 -6 base iters/solve 4.581 fails 1 bad 0 maxit L 52 R 17
+PK3 drive 1 15000 0 base iters/solve 7.277 fails 1211 bad 0 maxit L 97 R 60
+PK4 drive 0.5 15000 0 base iters/solve 6.348 fails 170 bad 0 maxit L 61 R 17
+PK4 drive 1 5000 -6 base iters/solve 4.596 fails 1 bad 0 maxit L 52 R 16
+PK4 drive 1 15000 0 base iters/solve 7.378 fails 1496 bad 0 maxit L 99 R 60
+P1_SQ drive 0.5 15000 0 base iters/solve 6.245 fails 1513 bad 0 maxit L 56 R 16
+P1_SQ drive 1 15000 0 base iters/solve 6.620 fails 2191 bad 0 maxit L 60 R 56
+P1_OD2_PAD drive 0.5 5000 -6 base iters/solve 3.941 fails 8 bad 0 maxit L 55 R 50
+P1_OD2_PAD drive 0.5 15000 -18 base iters/solve 4.599 fails 14 bad 0 maxit L 55 R 52
+P1_OD2_PAD drive 0.5 15000 0 base iters/solve 6.559 fails 2593 bad 0 maxit L 57 R 61
+P1_OD2_PAD drive 1 1000 0 base iters/solve 3.046 fails 2 bad 0 maxit L 53 R 46
+P1_OD2_PAD drive 1 5000 -6 base iters/solve 3.972 fails 167 bad 0 maxit L 51 R 54
+P1_OD2_PAD drive 1 15000 -18 base iters/solve 5.013 fails 347 bad 0 maxit L 53 R 55
+P1_OD2_PAD drive 1 15000 0 base iters/solve 7.399 fails 5891 bad 0 maxit L 60 R 58
+# -> plain cap 100 alone still leaves 2 unsolved samples (TR_OD2, Drive max). With setRtMode(true) removed (the kit's offline limits) there are none:
+# TR_OD2 drive 1: 1 kHz 0 dBFS 34 -> 0; 15 kHz -18 dBFS 800 -> 0; 15 kHz 0 dBFS 8356 -> 0; P1_OD2 7901 -> 0; TR_OD1 5066 -> 0.
+# Mean iterations fall (10.45 -> 8.50 in the worst case); the worst single sample needs 338.
+
+## 4. ngspice as judge, P1_OD2, output waveform at 384 kHz from the operating point, no resampling filters
+5000 Hz A 1.0956 V peak, 60 ms, ngspice step 1/2 of 384 kHz: shipped caps vs ngspice -26.6 dB, converged vs ngspice -27.2 dB
+  failed solve at 9.503 ms, next 20 samples, max error: shipped 9.531 V, converged 1.188 V
+  failed solve at 17.503 ms, next 20 samples, max error: shipped 8.103 V, converged 1.346 V
+  failed solve at 37.901 ms, next 20 samples, max error: shipped 5.005 V, converged 0.689 V
+  failed solve at 40.701 ms, next 20 samples, max error: shipped 4.484 V, converged 0.643 V
+  failed solve at 41.701 ms, next 20 samples, max error: shipped 4.529 V, converged 0.626 V
+  failed solve at 47.500 ms, next 20 samples, max error: shipped 2.880 V, converged 2.057 V
+  failed solve at 47.701 ms, next 20 samples, max error: shipped 5.510 V, converged 0.651 V
+  failed solve at 50.500 ms, next 20 samples, max error: shipped 3.983 V, converged 0.829 V
+1000 Hz A 2.186 V peak, 40 ms, ngspice step 1/2 of 384 kHz: shipped caps vs ngspice -40.7 dB, converged vs ngspice -41.3 dB
+  failed solve at 36.482 ms, next 20 samples, max error: shipped 2.611 V, converged 0.684 V
+5000 Hz A 1.0956 V peak, 60 ms, ngspice step 1/4 of 384 kHz: shipped caps vs ngspice -26.0 dB, converged vs ngspice -26.6 dB
+  failed solve at 9.503 ms, next 20 samples, max error: shipped 9.772 V, converged 1.200 V
+  failed solve at 17.503 ms, next 20 samples, max error: shipped 8.669 V, converged 1.911 V
+  failed solve at 37.901 ms, next 20 samples, max error: shipped 6.156 V, converged 0.708 V
+  failed solve at 40.701 ms, next 20 samples, max error: shipped 4.328 V, converged 0.799 V
+  failed solve at 41.701 ms, next 20 samples, max error: shipped 4.541 V, converged 0.614 V
+  failed solve at 47.500 ms, next 20 samples, max error: shipped 3.010 V, converged 1.670 V
+  failed solve at 47.701 ms, next 20 samples, max error: shipped 5.582 V, converged 0.651 V
+  failed solve at 50.500 ms, next 20 samples, max error: shipped 3.428 V, converged 1.385 V
+1000 Hz A 2.186 V peak, 40 ms, ngspice step 1/4 of 384 kHz: shipped caps vs ngspice -39.3 dB, converged vs ngspice -39.8 dB
+  failed solve at 36.482 ms, next 20 samples, max error: shipped 2.553 V, converged 0.742 V
+1000 Hz converged at 1 x 384 kHz vs ngspice (1/4 step): -39.8 dB
+5000 Hz converged at 1 x 384 kHz vs ngspice (1/4 step): -26.6 dB
+1000 Hz converged at 4 x 384 kHz vs ngspice (1/4 step): -60.1 dB
+5000 Hz converged at 4 x 384 kHz vs ngspice (1/4 step): -46.5 dB
+1000 Hz converged at 16 x 384 kHz vs ngspice (1/4 step): -57.2 dB
+5000 Hz converged at 16 x 384 kHz vs ngspice (1/4 step): -42.5 dB
+# -> at every unsolved sample the converged solver is nearer to ngspice. The common floor (-27 / -40 dB) is the 384 kHz step on the clipping edges: it drops to -46 / -60 dB at 4x finer steps.
+
+## 5. Why verify-cpp passed: its test program never calls setRtMode(true), so it ran with the offline limits. Its own log shows samples with 17 to 35 iterations at 0 and +6 dBu,
+# more than the 16 the product allows (evidence/verify_cpp_r7_product.txt, column newton=mean/max). The ngspice runs were also at 1 kHz only. Level and configuration were covered.
+
+## 6. Demo WAVs, shipped against setRtMode removed: Triode default identical; pentode full overdrive null -58.2 dB, 31 samples off by more than 0.01 FS at about 20 places, largest 0.025 FS.

@@ -187,3 +187,56 @@ Bản mới nhất ở dòng cuối. Agent đọc dòng này đầu mỗi phiên
 - Chặn tái phát: `tests/pots_probe.cpp` khai vị trí pot của sản phẩm theo control; kit `audit-4b --dsp` FAIL khi `--set` lệch > 1e-3; `check --release` FAIL khi evidence audit-4b thiếu dòng `pots:` (`kit/tests/test_audit4b_pot_probe.py`). `--vfs-out 62.326` = 58,14 (fit theo gain, DECISIONS mục 15/12) dời 0,604 dB: vẫn là số fit, chưa suy ra từ mạch.
 - Pha tuyến tính (+0,47°/kHz, không phải méo) tách theo TP ở 10 kHz: XFMR K mặc định 0,99999 (PLACEHOLDER) 1,82°; GBW op-amp Oracle 10 MHz generic, datasheet OPA2134 8 MHz (https://www.ti.com/lit/ds/symlink/opa2134.pdf) 1,09°; C54/C64 47p tầng U12 (netlist; sản phẩm dùng x2 phẳng) ~1,09°; HD1 0,32°; bilinear 4x 0,4°. Z3002E: 20 Hz–20 kHz ±0,2 dB, pha 3,5° @20 kHz với tải 10k (https://carnhill.co.uk/wp-content/uploads/2019/07/Z3002E.pdf), không có leakage/K. T2: part không công bố.
 - C54/C64 vào sản phẩm đã làm + test (pha 15 kHz 6,88 -> 5,48°, 1 kHz 0,48 -> 0,38°, CPU 48k 5,26 %) nhưng chưa đưa vào: đổi source làm `anchor_main_r5.txt` STALE và lệnh anchor hiện FAIL ở guard kit 0.16.21 ("T01 fr_db ... Q1 OPEN"). Chờ sửa guard hoặc chuyển targets sang `out_dbu`.
+
+### 2026-12-23 · M3.1 Dừng/phát: `reset()` trả về máy mới
+- Lỗi: host dừng xử lý bằng `reset()` (VST3 `setProcessing(false)`), TS500 không khai nên trạng thái cũ sống sót. Test trước khi sửa (`tests/callback_rt.cpp`, plugin JUCE thật): 6/6 ca `reset()` FAIL, lệch tới 0,899 FS so với bản mới; 6/6 ca dừng + `prepareToPlay` đã đúng từ trước (lệch 0).
+- Sửa: `Engine::reset()` không tham số, gọi lại `prepare` ở rate đang dùng (không heap, `rt_probe` canh); `VdlProcessor::reset()` gọi nó. Sau sửa: 12/12 ca lệch 0, `processBlock` + `reset()` alloc 0 / free 0. `product_test` thêm 3 kiểm (4 rate x 3 mode, trùng từng bit). CI `ts500-windows` bật `VDL_BUILD_CALLBACK_RT`.
+- Âm và CPU không đổi: audit-4b Mid in lại giống bản trước (trừ 0,1 dB ở một spur −161 dBc); CPU xen kẽ 5 vòng, nhỏ nhất cũ/mới: 48k 1503,4/1506,2, 96k 1459,1/1463,7, 192k 770,8/767,0 ns/mẫu stereo.
+- "4 mẫu không giải được ở 15 V": là 4 lần giải lỗi trên 288 000 (15 điểm x 9 600 mẫu x 2 kênh) của bộ giải DK khi chạy cả mạch TS500 với sine 15 V đỉnh (+22,7 dBu, trên 0 dBFS = 13,79 V): 60 Hz 1, 1 kHz 1, 15 kHz 2; bộ giải cũ không chặn vòng lặp cũng đúng 4. Sản phẩm KHÔNG dính: `source/` không chứa runtime DK, tầng phi tuyến là bảng/công thức đóng (0 vòng Newton). Chỉ ảnh hưởng nếu đem Oracle chạy trên +22 dBu.
+- Dòng cũ "C54/C64 ... chưa đưa vào" đã hết hiệu lực: `u12` có trong `RawBlocks.h`.
+
+### 2026-12-23 · M3.2 Bão hòa lõi HD1: giữ TẮT
+- Nguồn sơ cấp, manual hãng (`sources/ts500-usermanual-01.pdf`, sha256 c70823c2, mục "In use"): "Some distortion is produced at low frequencies by the magnetic material. It is mostly third harmonic and it has the effect of reinforcing the low end perception. It is present at fairly low levels and increases with signal amplitude." Trang sản phẩm (`sources/ev/S017.txt`): "An actual iron core inductor (HD1) is used to simulate the electrical and magnetic behavior of a recording head, including its inductive reactance and core saturation." Manual không nói linh kiện nào (T1, HD1 hay T2) và không cho số nào.
+- So TẮT / tanh 2,725 (lớp cũ) / Rayleigh (từ trễ ở trường yếu, luật có cơ sở nhất cho "H3 từ mức thấp") / ghép hai luật, 26 cấu hình, 7 hàng số đo: `tests/probe_hd1_core.{cpp,txt}`. `kHeadC` giải lại cho từng luật trên hàng JPK. Lệch model − máy (dB):
+
+| Luật | TP3/TP2 JPK | Christoph 1k | Christoph 100 Hz | tilt | Mid/Lo | Hi/Lo | 80 Hz/1 kHz |
+|---|---|---|---|---|---|---|---|
+| TẮT (đang dùng) | +0,10 | +0,08 | −0,21 | −0,29 | +0,20 | +0,07 | −0,65 |
+| tanh 2,725 | 0,00 | +0,01 | −0,23 | −0,24 | +0,24 | +0,11 | −0,59 |
+| tanh 1,0 | 0,00 | +0,18 | +0,25 | +0,06 | +0,41 | +0,36 | −0,26 |
+| Rayleigh 0,05 | 0,00 | −0,06 | −0,46 | −0,40 | +0,16 | 0,00 | −0,74 |
+| Rayleigh 1,0 | 0,00 | −0,64 | −2,71 | −2,07 | −0,46 | −0,94 | −2,06 |
+
+- QUYẾT: TẮT. (1) Cấu hình nào cũng làm ít nhất một hàng xấu đi; (2) sai hình: mọi luật tĩnh cho H3 ở 1 kHz gần bằng ở 50 Hz (tanh +4 dBu: −56,1 / −56,8 dBc), còn manual nói méo ở tần số thấp. Giới hạn: chênh TẮT/tanh trên các hàng này ≤ 0,10 dB, dưới độ phân giải DMM 2 chữ số, nên số đo hiện có KHÔNG chứng minh lõi tuyến tính; chúng chỉ loại lõi méo mạnh (tanh ≤ 1,5, Rayleigh ≥ 0,2).
+- Phép đo quyết định: 1 máy tốt, SAT −, BIAS right, DRIVE giữa, quét sine 50 Hz và 1 kHz, −20/−8/+4 dBu, đọc H3 tại TP3 và XLR (card âm thanh là đủ). Ở 50 Hz, −8 dBu: TẮT −116, tanh −81, Rayleigh 0,05 −68 dBc; độ dốc phân biệt luật: 24 dB mỗi 12 dB là tanh, 12 dB mỗi 12 dB là Rayleigh. Thêm TP3/TP2 ở 100 Hz với TP2 = 1 và 6 VAC tách tilt tần số khỏi nén theo mức.
+- SỐ ĐO MỚI (chưa ai mở ảnh trước đây): phổ máy thật, forum topic 85 (https://www.soundskulptor.com/forum/index.php?topic=85.0), 1 kHz, 1 VAC tại TP7, ảnh imgur của người ráp, số hóa bằng `tests/probe_span_digitise.py`:
+  - OFF (chỉ T1 + tầng ra + T2): H2 −72,8 · H3 −60,4 · H4 −76,3 · H5 −68,0 · H7 −76,0 dBc. JPK đăng phổ một máy tốt ở bypass (ảnh 404), nói "It is normal that some distortion remains in bypass because the signal still goes through the in and out transformers and the output amp stage"; người ráp: "about 60dB difference between 1st and 3rd harmonic", giống máy mình. Netlist cho −103 dBc, sản phẩm ON Lo −154 dBc (srcaudit mục 4). Tức H3 khoảng −60 dBc của biến áp/tầng ra ở 1 kHz đang THIẾU trong cả Oracle và sản phẩm: đúng trên ngưỡng nghe H3 (−67). Một mức, một tần số, không tách được T1/tầng ra/T2: chưa đủ để dựng luật, KHÔNG thêm.
+  - ON (SAT ~): H2 −60,1 · H3 −32,9 · H5 −58,5 · H7 −73,1 dBc, và "On TP3, the level of overtones jump up, especially the uneven ones (3kHz, 5kHz, 7...)", tức sinh ra giữa TP2 và TP3 (chỗ HD1). KHÔNG dùng làm đích: máy này được đưa lên vì nghi hỏng, đã thay một op-amp bằng TL072, JPK nghi sai linh kiện, không có kết luận. Để tới −32,9 cần Rayleigh gần 2, khi đó 100 Hz lệch −4,2 dB so với máy tốt: mâu thuẫn.
+- Phát hiện kèm, chưa sửa: LF của model thấp hơn 1 kHz so với cả hai máy: 80 Hz (0,25 VAC) / 1 kHz (0,4 VAC), BIAS right: JPK 6,1/9,2 = −3,57 dB, Christoph 5,5/8,1 = −3,36 dB, model −4,12 dB (thiếu 0,5–0,8 dB, trên ngưỡng 0,5 dB băng rộng). Tilt TP3/TP2 cùng dấu (+0,29 dB) nên nghi cuộn HD1 không phẳng hoàn toàn. Sửa = đổi mạng LHS/RHS trong netlist (khóa mới, cần Thang duyệt); hai coil thay của hãng đã lệch nhau khoảng 1 dB ở bass (topic 134).
+
+### 2026-12-23 · M3.3 Zener D1/D2: giữ card, đã biết vì sao lệch datasheet
+- Đường cong datasheet nay có (đọc từ đường vẽ vector trong PDF, không đọc mắt; điểm và sha256 ở `tests/probe_zener_units.txt`): chiều thuận Vishay BZX55 hình 6 (đúng họ linh kiện), chiều ngược onsemi BZX84C2V4 hình 7 (khác hãng, cùng loại 2,4 V @ 5 mA).
+- Nguyên nhân: card để chiều THUẬN thấp hơn datasheet 0,16–0,17 V (5 µA–0,5 mA; 0,49 so với 0,655 V ở 0,13 mA), chiều ngược cao hơn 0,01–0,08 V. Cả chuỗi thấp hơn điển hình khoảng 0,1 V ở 100 µA. H3 rất nhạy: thay bằng đường datasheet thì H3 Mid 0/+6 dBu đổi −72,9/−54,1 → −80,5/−59,0 dBc, Hi +6 dBu −38,1 → −42,5 dBc. Đó là "lệch H3 tới 5 dB".
+- Phân xử bằng 5 máy, mỗi máy chạy đúng DRIVE của nó (suy từ số đo SAT −; bench cũ dùng DRIVE của JPK cho cả 5):
+
+| Đường cong | Mid: trung bình / rms | Hi: trung bình / rms (dB, model − máy) |
+|---|---|---|
+| Đang dùng | +0,18 / 0,18 | −0,02 / 0,12 |
+| Thuận theo datasheet | +0,24 / 0,25 | +0,28 / 0,30 |
+| Thuận + ngược theo datasheet | +0,24 / 0,24 | +0,24 / 0,26 |
+| Như trên, dời về 2,40 V @ 5 mA | +0,28 / 0,28 | +0,43 / 0,44 |
+
+- QUYẾT: không đổi card, không đổi sản phẩm. Đường datasheet điển hình xa máy thật hơn ở cả 4 cột; phần thấp hơn 0,1 V nằm trong dung sai chọn zener (2,28–2,56 V). Hi đổi 0,30 dB khi chuỗi đổi 0,167 V, nên trung bình 5 máy ghim điện áp chuỗi tốt hơn datasheet. Chỗ còn mở: chia phần thuận/ngược và độ dốc, chỉ số đo V-I hoặc H3 của một máy tốt mới phân được. Trạng thái card vẫn UNVERIFIED.
+- Dụng cụ: `ngfit2.py zener` không có tham số `NBV` nên không khớp nổi zener điện áp thấp (sai lớn nhất 1102 %); `fit_curve.py zener` của kit mất hẳn nhánh ngược (100 %). Thêm `NBV` vào `ngfit2` thì còn 11 % (tới 1 mA). Lỗi kit, chỉ báo.
+
+### 2026-12-23 · M3.4 T2 (biến áp ra): LM, K, `--vfs-out`
+- Mã linh kiện: KHÔNG TÌM ĐƯỢC. Partslist 04 chỉ ghi "Ratio 1:2, Line output transformer"; ảnh board trong assembly guide 04 bị che trắng nhãn. "OEP" chỉ là suy luận cho T1, không nguồn nào nói T2 là OEP. Họ OEP A262 bị loại: hộp T2 trên ảnh khoảng 45 x 55 mm (thước: 7 bước chân DIP của U7 = 17,78 mm), A262 là 27,94 x 22,9 mm (https://www.farnell.com/cad/4001014.pdf); A262A6E DCR 15/20 ohm, máy thật TP7-0V 5,2 ohm.
+- LM (10 H, PLACEHOLDER), `tests/probe_t2_lm.txt`: từ 0,5 H trở lên `ear` BỎ QUA (20 Hz ≤ 0,03 dB, ≤ 4,5°); 0,25 H −0,12 dB / 9° và 0,125 H −0,45 dB / 18° ở 20 Hz = GHI. Méo ở mức lớn nhạy hơn: 40 Hz, ra khoảng 8,7 VAC, H2/H3 −100 dBc ở ≥ 2 H, −48 ở 1 H, −30 ở 0,5 H (dòng từ hóa ăn vào 32 mA của tầng class A). Phần cứng chỉ loại được ≤ 0,125 H: tỉ số 40 Hz 7,5"/30" đo +1,96 dB; model +1,95 (10 H), +1,89 (0,5 và 0,25 H), +1,48 (0,125 H).
+- K (0,99999, PLACEHOLDER) nhạy hơn LM: điện cảm rò (1−K)·LM = 0,1 mH hiện tại. 1 mH cho −0,32 dB @10 kHz, −1,1 dB @20 kHz = SỬA; 5 mH cho −4,6 dB @10 kHz, trái với hàng 10 kHz của máy (sản phẩm, không có rò, lệch −0,14…+0,25 dB; DMM ở 10 kHz không chắc). Rò thật có thể tới cỡ 1 mH, nên treble trên 10 kHz UNVERIFIED tối đa khoảng 1 dB. Phép đo quyết định: XLR ở 1/10/20 kHz bằng card âm thanh, tải 10k; và cầu LCR ở TP7-0V khi nối tắt ngõ ra.
+- `--vfs-out` nay SUY RA từ mạch: **62,2956 V/FS** (`tests/probe_vfs_out.{cpp,txt}`: 13,790838 x 0,692042 x 0,932836 x 4,030303 x 0,454954 x 4, nhân tải T2 1,908069/2). Số fit cũ 62,326 lệch 0,004 dB: nó không che sai số gain nào. audit-4b r12 chạy lại với số suy ra: gain sản phẩm so với Oracle +0,032…+0,040 dB (−20…+6 dBu; số cũ +0,037…+0,044), H3 ở +6 dBu −53,8 so với −54,0 dBc, mọi hàng BỎ QUA.
+- Sai số tuyệt đối so với máy thật vẫn còn, và là của mạch, không phải của phép fit: 1 kHz SAT − model 9,64 V, JPK 9,2 V = +0,40 dB (pot 20 %, DMM 2 chữ số).
+- Trạng thái T2_LM, T2_K: UNVERIFIED. Netlist, sản phẩm không đổi.
+
+### 2026-12-23 · M3.5 Cổng kiểm và CPU sau M3
+- CPU xen kẽ cũ (main b4ce782) / mới, 5 vòng, ns mỗi mẫu stereo, nhỏ nhất: 48k 1513,6 / 1513,4 · 96k 1476,4 / 1473,4 · 192k 785,2 / 774,7. Trung vị: 1555/1573 · 1485/1494 · 809/839; các vòng lệch nhau tới 20 %, nên kết luận chỉ là "không thấy tăng".
+- PASS tại máy này: `check_layout`, `manifest --verify-copies`, `same_files.py`, `check --release` TS500, `check --release --allow-accept` MP573 (2 ACCEPT chưa duyệt, có từ trước), `check` rude_tube (1 ACCEPT chưa duyệt, có từ trước), `test_audit_fixes.py` 26/26 không SKIPPED, CTest TS500 3/3, pluginval mức 10.

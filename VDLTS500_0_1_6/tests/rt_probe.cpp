@@ -76,6 +76,7 @@ int main(int argc,char** argv){
             vdl::Targets t;t.driveDb=b%2?36:-24;t.outputDb=b%2?6:-12;t.mode=m;t.bypass=b%3==0;t.measurement=b%2==0;
             engine.process(ch,channels,size,t);if(size)checksum+=l[size-1]+r[0];
             for(int c=0;c<channels;++c)for(int i=0;i<size;++i)if(!std::isfinite(ch[c][i]))return 3;
+            if(b==7)engine.reset();   // host stop: may run on the audio thread, so it is guarded too
         }
         armed=false;
     }

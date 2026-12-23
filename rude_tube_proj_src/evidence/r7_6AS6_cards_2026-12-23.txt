@@ -1,0 +1,31 @@
+# 6AS6 cards judged in the operating region of V6AS6 in R7. old = MU 30.051 EX 1.352 KG1 704.646 KG2 712.4 KP 168.764 KVB 27.122 (prov); new = MU 25.17 EX 1.749 KG1 1387.926 KG2 1648.343 KP 180.04 KVB 36.048 (refit)
+# operating points over BIAS (ngspice), V to cathode, TRIM1 3k:
+# TR old: Va=Vg2 32/47/76/96/106 V, Vg1 0/-0.83/-2.00/-2.78/-3.21 at BIAS 0/.05/.2/.5/1; new: 39/51/77/94/104 V, 0/-0.81/-1.99/-2.81/-3.26
+# P1 old: Va 141/143/139/127/118, Vg2 24/37/69/100/121; new: Va 135/139/147/150/151, Vg2 31/42/67/87/99
+# plate swing at +4 dBu in: about 20 V peak (TR), 41 V peak (P1). No Raytheon curve below Vg2 60 V: pentode under BIAS about 0.2 and triode under about 0.1 are extrapolation.
+# V2 region: Vg2 60..120, Va 25..200, Ia 0.05..2.1, Ig2 0.05..0.9 mA
+prov   Ia median 5.6% p90 25.7% max 50% bias +2.5% n=236 | Ig2 median 97.3% p90 100.0% max 100% bias -97.3% n=117
+refit  Ia median 12.2% p90 30.2% max 59% bias +5.5% n=236 | Ig2 median 13.1% p90 66.9% max 100% bias -5.0% n=117
+# quiescent only: Vg2 60..120, Va 40..160, Ia 0.8..2.1, Ig2 0.3..0.7 mA
+prov   Ia median 3.7% p90 13.4% max 19% bias +2.8% n=87 | Ig2 median 62.8% p90 100.0% max 100% bias -62.8% n=55
+refit  Ia median 7.9% p90 21.6% max 25% bias +7.8% n=87 | Ig2 median 7.6% p90 16.0% max 22% bias -0.9% n=55
+# gm from the Raytheon transfer curves (Ia against Vg1 at fixed Vg2, Va), local slope over +-0.15 V
+Vg2 60 Va 120 Ia 0.40 mA: curve gm 0.90 mA/V (Vg1 -1.80) | prov 1.00 (Vg1 -1.88) | refit 0.95 (Vg1 -1.82)
+Vg2 60 Va 120 Ia 0.95 mA: curve gm 1.74 mA/V (Vg1 -1.40) | prov 1.75 (Vg1 -1.48) | refit 1.55 (Vg1 -1.38)
+Vg2 60 Va 120 Ia 1.40 mA: curve gm 2.11 mA/V (Vg1 -1.15) | prov 2.13 (Vg1 -1.24) | refit 1.88 (Vg1 -1.12)
+Vg2 60 Va 120 Ia 1.85 mA: curve gm 2.36 mA/V (Vg1 -0.95) | prov 2.40 (Vg1 -1.05) | refit 2.15 (Vg1 -0.90)
+Vg2 80 Va 120 Ia 0.39 mA: curve gm 0.61 mA/V (Vg1 -2.70) | prov 0.82 (Vg1 -2.70) | refit 0.83 (Vg1 -2.70)
+Vg2 80 Va 120 Ia 0.86 mA: curve gm 1.63 mA/V (Vg1 -2.25) | prov 1.44 (Vg1 -2.29) | refit 1.38 (Vg1 -2.27)
+Vg2 80 Va 120 Ia 1.43 mA: curve gm 2.03 mA/V (Vg1 -1.95) | prov 1.96 (Vg1 -1.95) | refit 1.84 (Vg1 -1.92)
+Vg2 80 Va 120 Ia 1.95 mA: curve gm 2.09 mA/V (Vg1 -1.70) | prov 2.30 (Vg1 -1.71) | refit 2.15 (Vg1 -1.66)
+Vg2 100 Va 120 Ia 0.40 mA: curve gm 0.60 mA/V (Vg1 -3.60) | prov 0.70 (Vg1 -3.55) | refit 0.75 (Vg1 -3.58)
+Vg2 100 Va 120 Ia 0.87 mA: curve gm 1.12 mA/V (Vg1 -3.05) | prov 1.28 (Vg1 -3.06) | refit 1.29 (Vg1 -3.11)
+Vg2 100 Va 120 Ia 1.39 mA: curve gm 1.66 mA/V (Vg1 -2.70) | prov 1.75 (Vg1 -2.72) | refit 1.73 (Vg1 -2.77)
+Vg2 100 Va 120 Ia 1.86 mA: curve gm 2.06 mA/V (Vg1 -2.45) | prov 2.08 (Vg1 -2.47) | refit 2.03 (Vg1 -2.52)
+Vg2 120 Va 120 Ia 0.40 mA: curve gm 0.45 mA/V (Vg1 -4.40) | prov 0.62 (Vg1 -4.40) | refit 0.69 (Vg1 -4.47)
+Vg2 120 Va 120 Ia 0.91 mA: curve gm 1.11 mA/V (Vg1 -3.80) | prov 1.18 (Vg1 -3.84) | refit 1.24 (Vg1 -3.95)
+Vg2 120 Va 120 Ia 1.38 mA: curve gm 1.64 mA/V (Vg1 -3.45) | prov 1.59 (Vg1 -3.50) | refit 1.62 (Vg1 -3.62)
+Vg2 120 Va 120 Ia 1.91 mA: curve gm 2.11 mA/V (Vg1 -3.15) | prov 1.95 (Vg1 -3.20) | refit 1.97 (Vg1 -3.32)
+# gm rms error over the 16 rows: prov 15.0%, refit 19.2%
+# breadboard (thread 45502, triode, 245 V, Ra 100k, Rk 1.7k, load 100k assumed): measured x11; prov x12.7, refit x11.6 WITHOUT a cathode bypass, x23.0 / x19.8 with one. The post does not say whether Rk was bypassed: unbypassed is inferred.
+# second real unit (pentode, Rk 220 / 5.2k): measured 1.7-1.8 / 0.9-0.96 mA; at 245 V prov 1.59/1.54, refit 1.64/1.13 (B+ of that unit not given)

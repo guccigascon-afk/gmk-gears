@@ -1,0 +1,1124 @@
+# audit-diff on R7: dk vs ngspice, operating point of every node and THD at 1 kHz; circuit input levels -30,-20,-12,0,6 dBu, 200 periods settled, last 10 analysed
+# Tool verdict is FAIL for every run: BYP_HOT, BYP_COLD, DI_TIP are contacts left open by the relays/DI switch (no part connected), dk prints them and ngspice has no such node.
+# Remaining rows: harmonics that differ by more than 0.2 dB (see 'solver FAIL'), and ngspice aborts at some time steps. Every time step that was run is kept below.
+
+== SUMMARY
+TR      100 steps/period: max DC diff 0.140 mV | -30.0 dBu: gain 0.0030 dB, harm 0.020 dB; -20.0 dBu: gain 0.0000 dB, harm 0.050 dB; -12.0 dBu: gain 0.0010 dB, harm 0.750 dB FAIL; +0.0 dBu: gain 0.0010 dB, harm 0.040 dB; +6.0 dBu: gain 0.0040 dB, harm 0.230 dB FAIL;
+TR      128 steps/period: max DC diff 0.140 mV | -30.0 dBu: gain 0.0020 dB, harm 0.010 dB; -20.0 dBu: gain 0.0020 dB, harm 0.240 dB FAIL; -12.0 dBu: gain 0.0020 dB, harm 1.400 dB FAIL; +0.0 dBu: gain 0.0020 dB, harm 0.110 dB; +6.0 dBu: gain 0.0010 dB, harm 0.030 dB;
+TR      160 steps/period: max DC diff 0.140 mV | -30.0 dBu: gain 0.0020 dB, harm 0.010 dB; -20.0 dBu: gain 0.0020 dB, harm 0.180 dB; -12.0 dBu: gain 0.0010 dB, harm 1.320 dB FAIL; +0.0 dBu: gain 0.0010 dB, harm 0.060 dB; +6.0 dBu: gain 0.0020 dB, harm 0.080 dB;
+TR      256 steps/period: max DC diff 0.140 mV | ngspice aborted: Timestep too small
+P1      128 steps/period: max DC diff 0.332 mV | -30.0 dBu: gain 0.0020 dB, harm 0.010 dB; -20.0 dBu: gain 0.0020 dB, harm 0.450 dB FAIL; -12.0 dBu: gain 0.0020 dB, harm 0.440 dB FAIL; +0.0 dBu: gain 0.0020 dB, harm 0.060 dB; +6.0 dBu: gain 0.0010 dB, harm 0.050 dB;
+P1      160 steps/period: max DC diff 0.332 mV | -30.0 dBu: gain 0.0010 dB, harm 0.050 dB; -20.0 dBu: gain 0.0010 dB, harm 0.350 dB FAIL; -12.0 dBu: gain 0.0010 dB, harm 0.470 dB FAIL; +0.0 dBu: gain 0.0010 dB, harm 0.080 dB; +6.0 dBu: gain 0.0010 dB, harm 0.010 dB;
+P1      256 steps/period: max DC diff 0.332 mV | -30.0 dBu: gain 0.0000 dB, harm 0.050 dB; -20.0 dBu: gain 0.0000 dB, harm 0.710 dB FAIL; -12.0 dBu: gain 0.0000 dB, harm 0.470 dB FAIL; +0.0 dBu: gain 0.0000 dB, harm 0.010 dB; +6.0 dBu: gain 0.0010 dB, harm 0.020 dB;
+P1_OD2  100 steps/period: max DC diff 0.332 mV | -30.0 dBu: gain 0.0030 dB, harm 0.160 dB; -20.0 dBu: gain 0.0040 dB, harm 0.200 dB; -12.0 dBu: gain 0.0020 dB, harm 0.140 dB; +0.0 dBu: gain 0.0340 dB, harm 2.630 dB FAIL; +6.0 dBu: gain 0.0800 dB, harm 5.840 dB FAIL;
+P1_OD2  128 steps/period: max DC diff 0.332 mV | -30.0 dBu: gain 0.0020 dB, harm 0.110 dB; -20.0 dBu: gain 0.0020 dB, harm 0.110 dB; -12.0 dBu: gain 0.0030 dB, harm 0.090 dB; +0.0 dBu: gain 0.0110 dB, harm 3.730 dB FAIL; +6.0 dBu: gain 0.0160 dB, harm 2.190 dB FAIL;
+P1_OD2  160 steps/period: max DC diff 0.332 mV | ngspice aborted: Timestep too small
+P1_OD2  256 steps/period: max DC diff 0.332 mV | -30.0 dBu: gain 0.0000 dB, harm 0.060 dB; -20.0 dBu: gain 0.0000 dB, harm 0.030 dB; -12.0 dBu: gain 0.0000 dB, harm 0.020 dB; +0.0 dBu: gain 0.0010 dB, harm 0.680 dB FAIL; +6.0 dBu: gain 0.0000 dB, harm 0.150 dB;
+PK1     100 steps/period: max DC diff 0.332 mV | -30.0 dBu: gain 0.0020 dB, harm 0.020 dB; -20.0 dBu: gain 0.0040 dB, harm 0.070 dB; -12.0 dBu: gain 0.0020 dB, harm 0.090 dB; +0.0 dBu: gain 0.0030 dB, harm 0.130 dB; +6.0 dBu: gain 0.0010 dB, harm 0.060 dB;
+PK1     128 steps/period: max DC diff 0.332 mV | -30.0 dBu: gain 0.0020 dB, harm 0.040 dB; -20.0 dBu: gain 0.0030 dB, harm 0.040 dB; -12.0 dBu: gain 0.0030 dB, harm 0.090 dB; +0.0 dBu: gain 0.0020 dB, harm 0.090 dB; +6.0 dBu: gain 0.0010 dB, harm 0.070 dB;
+PK1     160 steps/period: max DC diff 0.332 mV | ngspice aborted: Timestep too small
+PK1     256 steps/period: max DC diff 0.332 mV | ngspice aborted: Timestep too small
+
+######## P1_128
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 128 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0005
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1214
+SWA_2              152.292400   152.292732      -0.3316
+SWA_3               89.372340    89.372219      +0.1209
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                2.585983     2.585978      +0.0050
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0005
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +30.578   +30.576   0.0020    0.010  solver
+          +30.578   +30.576   0.0020    0.010  model
+  -20.0   +30.221   +30.219   0.0020    0.450  solver  FAIL
+          +30.221   +30.219   0.0020    0.450  model  (differs: op-amp macromodel / diode caps)
+  -12.0   +28.143   +28.141   0.0020    0.440  solver  FAIL
+          +28.143   +28.141   0.0020    0.440  model  (differs: op-amp macromodel / diode caps)
+   +0.0   +18.215   +18.213   0.0020    0.060  solver
+          +18.215   +18.213   0.0020    0.060  model
+   +6.0   +11.067   +11.066   0.0010    0.050  solver
+          +11.067   +11.066   0.0010    0.050  model
+
+=> FAIL audit-diff (5 row(s) above tolerance)
+
+######## P1_160
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 160 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0005
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1214
+SWA_2              152.292400   152.292732      -0.3316
+SWA_3               89.372340    89.372219      +0.1209
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                2.585983     2.585978      +0.0050
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0005
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +30.578   +30.577   0.0010    0.050  solver
+          +30.578   +30.577   0.0010    0.050  model
+  -20.0   +30.221   +30.220   0.0010    0.350  solver  FAIL
+          +30.221   +30.220   0.0010    0.350  model  (differs: op-amp macromodel / diode caps)
+  -12.0   +28.143   +28.142   0.0010    0.470  solver  FAIL
+          +28.143   +28.142   0.0010    0.470  model  (differs: op-amp macromodel / diode caps)
+   +0.0   +18.214   +18.213   0.0010    0.080  solver
+          +18.214   +18.213   0.0010    0.080  model
+   +6.0   +11.067   +11.066   0.0010    0.010  solver
+          +11.067   +11.066   0.0010    0.010  model
+
+=> FAIL audit-diff (5 row(s) above tolerance)
+
+######## P1_256
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 256 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0005
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1214
+SWA_2              152.292400   152.292732      -0.3316
+SWA_3               89.372340    89.372219      +0.1209
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                2.585983     2.585978      +0.0050
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0005
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +30.578   +30.578   0.0000    0.050  solver
+          +30.578   +30.578   0.0000    0.050  model
+  -20.0   +30.221   +30.221   0.0000    0.710  solver  FAIL
+          +30.221   +30.221   0.0000    0.710  model  (differs: op-amp macromodel / diode caps)
+  -12.0   +28.143   +28.143   0.0000    0.470  solver  FAIL
+          +28.143   +28.143   0.0000    0.470  model  (differs: op-amp macromodel / diode caps)
+   +0.0   +18.214   +18.214   0.0000    0.010  solver
+          +18.214   +18.214   0.0000    0.010  model
+   +6.0   +11.067   +11.066   0.0010    0.020  solver
+          +11.067   +11.066   0.0010    0.020  model
+
+=> FAIL audit-diff (5 row(s) above tolerance)
+
+######## P1_OD2_100
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 100 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0005
+DRIVE_3              0.000001    -0.000000      +0.0007
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0005
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0003
+OVERDRIVE_3          0.000000    -0.000000      +0.0000
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1214
+SWA_2              152.292400   152.292732      -0.3316
+SWA_3               89.372340    89.372219      +0.1209
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                2.585983     2.585978      +0.0050
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0007
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +47.704   +47.701   0.0030    0.160  solver
+          +47.704   +47.701   0.0030    0.160  model
+  -20.0   +38.339   +38.335   0.0040    0.200  solver
+          +38.339   +38.335   0.0040    0.200  model
+  -12.0   +30.028   +30.026   0.0020    0.140  solver
+          +30.028   +30.026   0.0020    0.140  model
+   +0.0   +17.572   +17.538   0.0340    2.630  solver  FAIL
+          +17.572   +17.538   0.0340    2.630  model  FAIL
+   +6.0   +10.561   +10.481   0.0800    5.840  solver  FAIL
+          +10.561   +10.481   0.0800    5.840  model  FAIL
+
+=> FAIL audit-diff (7 row(s) above tolerance)
+
+######## P1_OD2_128
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 128 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0005
+DRIVE_3              0.000001    -0.000000      +0.0007
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0005
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0003
+OVERDRIVE_3          0.000000    -0.000000      +0.0000
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1214
+SWA_2              152.292400   152.292732      -0.3316
+SWA_3               89.372340    89.372219      +0.1209
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                2.585983     2.585978      +0.0050
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0007
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +47.704   +47.702   0.0020    0.110  solver
+          +47.704   +47.702   0.0020    0.110  model
+  -20.0   +38.339   +38.337   0.0020    0.110  solver
+          +38.339   +38.337   0.0020    0.110  model
+  -12.0   +30.026   +30.023   0.0030    0.090  solver
+          +30.026   +30.023   0.0030    0.090  model
+   +0.0   +17.542   +17.531   0.0110    3.730  solver  FAIL
+          +17.542   +17.531   0.0110    3.730  model  FAIL
+   +6.0   +10.485   +10.501   0.0160    2.190  solver  FAIL
+          +10.485   +10.501   0.0160    2.190  model  FAIL
+
+=> FAIL audit-diff (7 row(s) above tolerance)
+
+######## P1_OD2_160
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 160 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0005
+DRIVE_3              0.000001    -0.000000      +0.0007
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0005
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0003
+OVERDRIVE_3          0.000000    -0.000000      +0.0000
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1214
+SWA_2              152.292400   152.292732      -0.3316
+SWA_3               89.372340    89.372219      +0.1209
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                2.585983     2.585978      +0.0050
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0007
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD FAILED TO RUN (dk_rc=0, sp_rc=1) ===
+  [spice thd] FAIL ngspice tran:
+  [spice thd] doAnalyses: TRAN:  Timestep too small; time = 6.29971e-08, timestep = 7.8125e-18: trouble with node "v2_p"
+  [spice thd] run simulation(s) aborted
+
+=> FAIL audit-diff (4 row(s) above tolerance)
+
+######## P1_OD2_256
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 256 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0005
+DRIVE_3              0.000001    -0.000000      +0.0007
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0005
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0003
+OVERDRIVE_3          0.000000    -0.000000      +0.0000
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1214
+SWA_2              152.292400   152.292732      -0.3316
+SWA_3               89.372340    89.372219      +0.1209
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                2.585983     2.585978      +0.0050
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0007
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +47.704   +47.704   0.0000    0.060  solver
+          +47.704   +47.704   0.0000    0.060  model
+  -20.0   +38.339   +38.339   0.0000    0.030  solver
+          +38.339   +38.339   0.0000    0.030  model
+  -12.0   +30.026   +30.026   0.0000    0.020  solver
+          +30.026   +30.026   0.0000    0.020  model
+   +0.0   +17.538   +17.537   0.0010    0.680  solver  FAIL
+          +17.538   +17.537   0.0010    0.680  model  (differs: op-amp macromodel / diode caps)
+   +6.0   +10.495   +10.495   0.0000    0.150  solver
+          +10.495   +10.495   0.0000    0.150  model
+
+=> FAIL audit-diff (4 row(s) above tolerance)
+
+######## PK1_100
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 100 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0005
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1215
+SWA_2              152.292400   152.292732      -0.3317
+SWA_3               89.372340    89.372219      +0.1210
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_4                2.585983     2.585978      +0.0050
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0005
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +28.965   +28.963   0.0020    0.020  solver
+          +28.965   +28.963   0.0020    0.020  model
+  -20.0   +28.743   +28.739   0.0040    0.070  solver
+          +28.743   +28.739   0.0040    0.070  model
+  -12.0   +27.373   +27.371   0.0020    0.090  solver
+          +27.373   +27.371   0.0020    0.090  model
+   +0.0   +18.193   +18.190   0.0030    0.130  solver
+          +18.193   +18.190   0.0030    0.130  model
+   +6.0   +11.086   +11.085   0.0010    0.060  solver
+          +11.086   +11.085   0.0010    0.060  model
+
+=> FAIL audit-diff (3 row(s) above tolerance)
+
+######## PK1_128
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 128 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0005
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1215
+SWA_2              152.292400   152.292732      -0.3317
+SWA_3               89.372340    89.372219      +0.1210
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_4                2.585983     2.585978      +0.0050
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0005
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +28.965   +28.963   0.0020    0.040  solver
+          +28.965   +28.963   0.0020    0.040  model
+  -20.0   +28.743   +28.740   0.0030    0.040  solver
+          +28.743   +28.740   0.0030    0.040  model
+  -12.0   +27.373   +27.370   0.0030    0.090  solver
+          +27.373   +27.370   0.0030    0.090  model
+   +0.0   +18.193   +18.191   0.0020    0.090  solver
+          +18.193   +18.191   0.0020    0.090  model
+   +6.0   +11.086   +11.085   0.0010    0.070  solver
+          +11.086   +11.085   0.0010    0.070  model
+
+=> FAIL audit-diff (3 row(s) above tolerance)
+
+######## PK1_160
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 160 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0005
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1215
+SWA_2              152.292400   152.292732      -0.3317
+SWA_3               89.372340    89.372219      +0.1210
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_4                2.585983     2.585978      +0.0050
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0005
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD FAILED TO RUN (dk_rc=0, sp_rc=1) ===
+  [spice thd] FAIL ngspice tran:
+  [spice thd] doAnalyses: TRAN:  Timestep too small; time = 6.27456e-08, timestep = 7.8125e-18: trouble with node "v2_p"
+  [spice thd] run simulation(s) aborted
+
+=> FAIL audit-diff (4 row(s) above tolerance)
+
+######## PK1_256
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 256 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0005
+HT_AB              239.370200   239.370201      -0.0009
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.161624     0.161624      +0.0003
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               89.372340    89.372219      +0.1215
+SWA_2              152.292400   152.292732      -0.3317
+SWA_3               89.372340    89.372219      +0.1210
+SWB_1                2.585983     2.585978      +0.0050
+SWB_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_4                2.585983     2.585978      +0.0050
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              120.062200   120.062276      -0.0757
+V1_K                 2.724918     2.724919      -0.0011
+V1_P                68.594730    68.594666      +0.0636
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0005
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD FAILED TO RUN (dk_rc=0, sp_rc=1) ===
+  [spice thd] FAIL ngspice tran:
+  [spice thd] doAnalyses: TRAN:  Timestep too small; time = 3.92455e-08, timestep = 4.88281e-18: trouble with node "v2_p"
+  [spice thd] run simulation(s) aborted
+
+=> FAIL audit-diff (4 row(s) above tolerance)
+
+######## TR_100
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 100 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0006
+HT_AB              238.602300   238.602287      +0.0126
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.175820     0.175820      +0.0001
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               97.240260    97.240285      -0.0254
+SWA_2               97.240270    97.240286      -0.0160
+SWA_3              229.328000   229.327970      +0.0299
+SWB_1                2.813120     2.813119      +0.0008
+SWB_2                2.813120     2.813119      +0.0008
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              119.652300   119.652346      -0.0455
+V1_K                 2.715170     2.715171      -0.0009
+V1_P                68.451530    68.451459      +0.0709
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0006
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +21.435   +21.432   0.0030    0.020  solver
+          +21.435   +21.432   0.0030    0.020  model
+  -20.0   +21.377   +21.377   0.0000    0.050  solver
+          +21.377   +21.377   0.0000    0.050  model
+  -12.0   +21.018   +21.017   0.0010    0.750  solver  FAIL
+          +21.018   +21.017   0.0010    0.750  model  (differs: op-amp macromodel / diode caps)
+   +0.0   +17.297   +17.296   0.0010    0.040  solver
+          +17.297   +17.296   0.0010    0.040  model
+   +6.0   +12.087   +12.083   0.0040    0.230  solver  FAIL
+          +12.087   +12.083   0.0040    0.230  model  (differs: op-amp macromodel / diode caps)
+
+=> FAIL audit-diff (5 row(s) above tolerance)
+
+######## TR_128
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 128 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0006
+HT_AB              238.602300   238.602287      +0.0126
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.175820     0.175820      +0.0001
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               97.240260    97.240285      -0.0254
+SWA_2               97.240270    97.240286      -0.0160
+SWA_3              229.328000   229.327970      +0.0299
+SWB_1                2.813120     2.813119      +0.0008
+SWB_2                2.813120     2.813119      +0.0008
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              119.652300   119.652346      -0.0455
+V1_K                 2.715170     2.715171      -0.0009
+V1_P                68.451530    68.451459      +0.0709
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0006
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +21.435   +21.433   0.0020    0.010  solver
+          +21.435   +21.433   0.0020    0.010  model
+  -20.0   +21.377   +21.375   0.0020    0.240  solver  FAIL
+          +21.377   +21.375   0.0020    0.240  model  (differs: op-amp macromodel / diode caps)
+  -12.0   +21.018   +21.016   0.0020    1.400  solver  FAIL
+          +21.018   +21.016   0.0020    1.400  model  FAIL
+   +0.0   +17.297   +17.295   0.0020    0.110  solver
+          +17.297   +17.295   0.0020    0.110  model
+   +6.0   +12.087   +12.086   0.0010    0.030  solver
+          +12.087   +12.086   0.0010    0.030  model
+
+=> FAIL audit-diff (6 row(s) above tolerance)
+
+######## TR_160
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 160 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0006
+HT_AB              238.602300   238.602287      +0.0126
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.175820     0.175820      +0.0001
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               97.240260    97.240285      -0.0254
+SWA_2               97.240270    97.240286      -0.0160
+SWA_3              229.328000   229.327970      +0.0299
+SWB_1                2.813120     2.813119      +0.0008
+SWB_2                2.813120     2.813119      +0.0008
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              119.652300   119.652346      -0.0455
+V1_K                 2.715170     2.715171      -0.0009
+V1_P                68.451530    68.451459      +0.0709
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0006
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD (dk thd vs ngspice .tran, tol 0.05 dB gain / 0.2 dBc harm > -90 dBc) ===
+solver row = ngspice on `dk match` cards (decides); model row = ngspice on the full cards (diode caps, op-amp macromodel): reported, FAIL only above 1.0 dB
+  Level   Gain DK   Gain SP    dGain   Max dH
+  -30.0   +21.435   +21.433   0.0020    0.010  solver
+          +21.435   +21.433   0.0020    0.010  model
+  -20.0   +21.377   +21.375   0.0020    0.180  solver
+          +21.377   +21.375   0.0020    0.180  model
+  -12.0   +21.018   +21.017   0.0010    1.320  solver  FAIL
+          +21.018   +21.017   0.0010    1.320  model  FAIL
+   +0.0   +17.297   +17.296   0.0010    0.060  solver
+          +17.297   +17.296   0.0010    0.060  model
+   +6.0   +12.087   +12.085   0.0020    0.080  solver
+          +12.087   +12.085   0.0020    0.080  model
+
+=> FAIL audit-diff (5 row(s) above tolerance)
+
+######## TR_256
+# cmd: gmk.py audit-diff netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -30,-20,-12,0,6 --ppc 256 --per 200 --ana 10
+=== LAYER 1A: DC OP (dk vs ngspice, tol 1.0 mV) ===
+Node                   DK (V)  ngspice (V)   Delta (mV)
+BPLUS              255.000000   255.000000      +0.0000
+BYP_COLD          FAIL value present on one side only
+BYP_HOT           FAIL value present on one side only
+C1_R2                0.000000     0.000000      +0.0000
+C4_R5                0.000000     0.000000      +0.0000
+DI_3                 0.000000    -0.000000      +0.0000
+DI_TIP            FAIL value present on one side only
+DRIVE_1              0.000000    -0.000000      +0.0001
+DRIVE_3              0.000001    -0.000000      +0.0006
+HT_AB              238.602300   238.602287      +0.0126
+L1_TOP               0.000000     0.000000      +0.0000
+LPF_1                0.000000    -0.000000      +0.0001
+LPF_2                       -            -            -  floating at DC (capacitors only): no operating point to compare
+METER_1              0.175820     0.175820      +0.0001
+NFB                 22.105950    22.105964      -0.0143
+OUTPUT_1             0.218871     0.218871      -0.0001
+OUTPUT_2             0.218871     0.218871      -0.0001
+OVERDRIVE_2          0.000000    -0.000000      +0.0001
+OVERDRIVE_3          0.000000    -0.000000      +0.0001
+PAD_1                0.218871     0.218871      -0.0001
+PAD_2                0.000000     0.000000      +0.0000
+SQUISH_1             0.000000     0.000000      +0.0000
+SWA_1               97.240260    97.240285      -0.0254
+SWA_2               97.240270    97.240286      -0.0160
+SWA_3              229.328000   229.327970      +0.0299
+SWB_1                2.813120     2.813119      +0.0008
+SWB_2                2.813120     2.813119      +0.0008
+SWB_4                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_5                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_6                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_7                       -            -            -  floating at DC (capacitors only): no operating point to compare
+SWB_BUS                     -            -            -  floating at DC (capacitors only): no operating point to compare
+TRFIN_OUT_1          0.000000    -0.000000      +0.0000
+TRIN_IN_1                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TRIN_IN_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_IN_1           0.000000     0.000000      +0.0000
+TROUT_OUT_1                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TROUT_OUT_2                 -            -            -  floating at DC (capacitors only): no operating point to compare
+TR_OUT_89                   -            -            -  floating at DC (capacitors only): no operating point to compare
+V1_G2              119.652300   119.652346      -0.0455
+V1_K                 2.715170     2.715171      -0.0009
+V1_P                68.451530    68.451459      +0.0709
+V2A_G                0.000006    -0.000000      +0.0061
+V2B_G                0.000006    -0.000000      +0.0061
+V2_G                 0.000006    -0.000000      +0.0061
+V2_K                 3.060065     3.060063      +0.0024
+V2_P               128.225100   128.225240      -0.1401
+V6AS6_G              0.000001    -0.000000      +0.0006
+XLR_IN_2                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_IN_3                    -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_2                   -            -            -  floating at DC (capacitors only): no operating point to compare
+XLR_OUT_3                   -            -            -  floating at DC (capacitors only): no operating point to compare
+
+=== LAYER 1B: FR (gmk ac vs ngspice .ac) ===
+SKIPPED: linear ac cannot reach --out through an unmodelled (nonlinear) part
+
+=== LAYER 1C: THD FAILED TO RUN (dk_rc=0, sp_rc=1) ===
+  [spice thd] FAIL ngspice tran:
+  [spice thd] doAnalyses: TRAN:  Timestep too small; time = 3.98524e-08, timestep = 4.88281e-18: trouble with node "v2_p"
+  [spice thd] run simulation(s) aborted
+
+=> FAIL audit-diff (4 row(s) above tolerance)

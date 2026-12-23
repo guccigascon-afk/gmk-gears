@@ -1,0 +1,17 @@
+# OLD runtime (550b225), kept for comparison; figures of the present DSP are in cpu_product.txt
+# where the time goes: shipped R7 DSP, 8x, stereo, % of one core at a 48 kHz host. S1 = V1 + 6AS6 (nv 6, M 42, ns 11; 48/15 in PK), S2 = V2 pair + output transformer (nv 4, M 24, ns 8). newton = mean iterations, max | load average 2.48 2.59 2.79 before, 2.70 2.63 2.80 after (other jobs on the machine)
+TR       1 kHz -18 dBFS  | S1  53.5% newton 1.79 mean 3 max | S2  21.3% newton 1.00 mean 2 max | plugin  80.7%, rest (filters, runtime)   5.9% | newton failures 0
+TR       1 kHz 0 dBFS    | S1  63.6% newton 2.06 mean 4 max | S2  23.1% newton 1.02 mean 2 max | plugin  89.2%, rest (filters, runtime)   2.6% | newton failures 0
+TR       15 kHz -6 dBFS  | S1 131.9% newton 4.88 mean 16 max | S2  34.1% newton 1.36 mean 3 max | plugin 168.0%, rest (filters, runtime)   2.0% | newton failures 0
+P1       1 kHz -18 dBFS  | S1  54.6% newton 1.88 mean 3 max | S2  23.0% newton 1.00 mean 2 max | plugin  83.7%, rest (filters, runtime)   6.1% | newton failures 0
+P1       1 kHz 0 dBFS    | S1  64.0% newton 2.08 mean 4 max | S2  22.8% newton 1.01 mean 2 max | plugin  88.9%, rest (filters, runtime)   2.1% | newton failures 0
+P1       15 kHz -6 dBFS  | S1 132.6% newton 5.02 mean 16 max | S2  31.5% newton 1.27 mean 3 max | plugin 168.9%, rest (filters, runtime)   4.9% | newton failures 0
+P1_OD2   1 kHz -18 dBFS  | S1  61.2% newton 1.89 mean 9 max | S2  23.1% newton 1.03 mean 2 max | plugin  91.3%, rest (filters, runtime)   7.1% | newton failures 0
+P1_OD2   1 kHz 0 dBFS    | S1  66.7% newton 2.13 mean 16 max | S2  23.7% newton 1.02 mean 3 max | plugin  91.9%, rest (filters, runtime)   1.5% | newton failures 1
+P1_OD2   15 kHz -6 dBFS  | S1 178.5% newton 6.32 mean 16 max | S2  30.9% newton 1.17 mean 3 max | plugin 207.0%, rest (filters, runtime)  -2.4% | newton failures 448
+PK1      1 kHz -18 dBFS  | S1  60.5% newton 2.00 mean 3 max | S2  22.4% newton 1.00 mean 2 max | plugin  85.7%, rest (filters, runtime)   2.7% | newton failures 0
+PK1      1 kHz 0 dBFS    | S1  68.0% newton 2.08 mean 4 max | S2  23.0% newton 1.01 mean 2 max | plugin  91.0%, rest (filters, runtime)  -0.1% | newton failures 0
+PK1      15 kHz -6 dBFS  | S1 134.1% newton 4.99 mean 16 max | S2  33.8% newton 1.28 mean 3 max | plugin 169.5%, rest (filters, runtime)   1.6% | newton failures 0
+TR_LPF   1 kHz -18 dBFS  | S1  28.8% newton 1.00 mean 3 max | S2  21.4% newton 1.00 mean 1 max | plugin  54.8%, rest (filters, runtime)   4.6% | newton failures 0
+TR_LPF   1 kHz 0 dBFS    | S1  36.7% newton 1.06 mean 2 max | S2  21.0% newton 1.00 mean 1 max | plugin  63.2%, rest (filters, runtime)   5.5% | newton failures 0
+TR_LPF   15 kHz -6 dBFS  | S1  64.3% newton 2.31 mean 4 max | S2  21.2% newton 1.00 mean 1 max | plugin  89.6%, rest (filters, runtime)   4.1% | newton failures 0

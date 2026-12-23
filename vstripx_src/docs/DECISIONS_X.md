@@ -1,4 +1,4 @@
-# V-STRIP X 0.1.0-r5 (kit 0.16.31, runtime 2abb3d79; r3 gate table below is historical) | Sổ
+# V-STRIP X 0.1.0-r5 (kit 0.16.31, runtime 1fd93046; r3 gate table below is historical) | Sổ
 
 Strip = composition of locked donors. No netlist of its own: each block keeps its donor's netlist/ledger. Gate here = donor
 byte identity + per-block identity gates + strip gates. Evidence: `evidence/` (source sha of all `source/*` = 20caf8b6 at
@@ -134,3 +134,15 @@ Tầng ra TS500 đổi theo donor (xem VDLTS500 DECISIONS 15/12). ctest 3/3, ver
 ## 2026-12-23 · Runtime sync (`gmk_dk_runtime.h=2abb3d79`)
 - Kit PR #22 + #23 (#23: dòng lưới GG/XI/CG cho pentode). `mp573_dk.h` không đổi; lõi DK MIC10 render bit-identical với runtime `13e7168f` ở 1 kHz +4/+14/+18 dBu, 15 kHz +10 dBu, 50 Hz +22 dBu.
 - V-STRIP X trên runtime này (Linux local, 23/12): build OK, ctest 3/3 PASS, `verify_x` PASS (polarity-null −137,68 dB), `bench 48000 5` = 14,367%, pluginval strictness 10 SUCCESS, ASan/UBSan `native_check`+`sc_check`+`callback_check` PASS. Windows: NOT RUN local, xem CI.
+
+## 2026-12-23 · Runtime sync (`gmk_dk_runtime.h=1fd93046`)
+- Kit `fix/solver-converge`: bộ giải bỏ giới hạn số vòng, thêm kernel đèn (MP573 không có đèn). Điều phối đo 4 s stereo (sine, 5 kHz 0 dBFS, noise, burst +24 dBFS), quality 0/1/2: đầu ra giống từng bit bản cũ, CPU không tăng.
+
+## 2026-12-23 · MP573 có đánh thủng ngược B-E (`gmk_dk_runtime.h=471d7de0`, `mp573_dk.h=e5f3f33a`)
+- `VBBE` = 6 V là GUESS (UNVERIFIED), nguồn và độ nhạy ở `mp573_gate/docs/DECISIONS_MP573.md`.
+- Hồi phục cả strip sau burst 1 kHz 85 ms (lệch dưới 1 dB so với mức cuối), trước/sau: +6 dBFS 80/80 ms, +12 130/110, +18 345/145, +24 620/160. 0 lần giải lỗi.
+- `bench 48000 2` xen kẽ 8 cặp: mới/cũ 1,007 (trong nhiễu của máy).
+- Linux local: build, ctest 3/3, `verify_x` (polarity-null −137,68 dB), `sound_probe`, pluginval strictness 10, ASan/UBSan `native_check`+`sc_check`+`callback_check` PASS. Windows: NOT RUN, xem CI.
+
+## 2026-12-23 · `reset()` xóa cả dòng từ hóa T2 của tape
+- `Voice::resetTape` sót `RawBlock::im`: sau stop/start đầu ra lệch engine mới tới 0,056 FS (18 ca: 3 quality x 6 cài đặt; 12 ca lệch, 6 ca có compression 80 mà drive mặc định hoặc 0 thì không). Thêm `t.im = 0`: 18/18 ca trùng từng bit. Test: `native_check` khối (b2), đỏ trước (0,0316), xanh sau.

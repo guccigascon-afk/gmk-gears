@@ -1,0 +1,104 @@
+# Rude Tube (GroupDIY) - R7 hardware baseline: production PCB "MAJ1 V1.0" (drask / bernbrue, Aug 2012), read from "Rude Tube Schematic.png".
+# Refs and values are the ones printed on that schematic. Connector pins are the node names (TRIN-IN-2 -> TRIN_IN_2).
+# Not on the schematic, each with its source in DECISIONS.md, block R7: R19 value (BOM), TR_IN / TR_OUT (thread 49623 #137, #138, #160, #165 + Edcor sheet),
+#   pots (BOM), METER resistance and TRIM1 setting. Relays K1/K2 are drawn: LO = O contact (bypass), HI = S contact (engaged).
+# Set K1P1, K1P2, K2P1, K2P2 = HI and SW_DI = LO for the line path.
+
+.section MAIN 1
+J1       EDGE     IO      1=XLR_IN_2 2=XLR_IN_3 3=XLR_OUT_2 4=XLR_OUT_3 5=0V 6=BPLUS 7=DI_TIP
+
+# --- Bypass relay K1 (input side), input transformer (Edcor WSM10K/10K, 1:1; pins 1/4 in, 5/8 out, centre taps 2 and 6 not connected) ---
+K1P1     SWITCH   SPDT    C=XLR_IN_2 LO=BYP_HOT HI=TRIN_IN_2
+K1P2     SWITCH   SPDT    C=XLR_IN_3 LO=BYP_COLD HI=TRIN_IN_1
+TR_IN    XFMR     1:1     P_TOP=TRIN_IN_2 P_BOTTOM=TRIN_IN_1 S_TOP=TRFIN_OUT_1 S_BOTTOM=0V
+
+# --- Input termination, Zobel, DI jack (DI-2 to DI-3 closed when no plug) ---
+R1       R        100k    1=TRFIN_OUT_1 2=0V
+C1       C        20p     1=TRFIN_OUT_1 2=C1_R2
+R2       R        32k     1=C1_R2 2=0V
+SW_DI    SWITCH   SPDT    C=DI_3 LO=TRFIN_OUT_1 HI=DI_TIP
+R3       R        1M      1=DI_3 2=0V
+
+# --- V1 EF86 (g3, pin 8, tied to the cathode) ---
+V1       PENTODE  EF86    P=V1_P G2=V1_G2 G=DI_3 K=V1_K
+R6       R        200k    1=HT_AB 2=V1_P
+R7       R        1M      1=HT_AB 2=V1_G2
+C5       C        470n    1=V1_G2 2=0V
+R4       R        2k8     1=V1_K 2=0V
+C4       C        100u    1=V1_K 2=C4_R5
+R5       R        150     1=C4_R5 2=0V
+
+# --- Coupling, LPF switch, overdrive divider and 3-position switch, drive pot ---
+C6       C        470n    1=V1_P 2=LPF_1
+SW_LPF   SWITCH   SPST    C=LPF_1 LO=- HI=LPF_2
+C7       C        220n    1=LPF_2 2=0V
+R8       R        470k    1=LPF_1 2=OVERDRIVE_2
+R9       R        470k    1=OVERDRIVE_2 2=OVERDRIVE_3
+R10      R        70k     1=OVERDRIVE_3 2=0V
+SW_OD    SWITCH   SP3T    C=DRIVE_1 LO=OVERDRIVE_3 MID=OVERDRIVE_2 HI=LPF_1
+P_DRIVE  POT      1M      HI=DRIVE_1 W=DRIVE_3 LO=0V
+R11      R        1M      1=DRIVE_3 2=0V
+R12      R        1k      1=DRIVE_3 2=V6AS6_G
+
+# --- 6AS6 stage (g3, pin 7, tied to the cathode) ---
+V6AS6    PENTODE  6AS6    P=SWA_2 G2=SWA_1 G=V6AS6_G K=SWB_1
+R13      R        100k    1=HT_AB 2=SWA_2
+R14      R        4M7     1=SWA_2 2=SWA_3
+R15      R        330k    1=HT_AB 2=SWA_3
+C9       C        220n    1=SWA_3 2=SQUISH_1
+R16      R        470k    1=SQUISH_1 2=0V
+SW_SQUISH SWITCH  SPST    C=SQUISH_1 LO=0V HI=-
+
+# --- Function rotary 2x6. Deck A: position 1 = plate (triode), 2-6 = screen feed. Deck B: 1,2 = C10, 3 = C11, 4 = C12, 5 = C13, 6 = C14 ---
+# TR: SWA=LO SWB1=LO | P1: SWA=HI SWB1=LO | PK1: HI,MID | PK2: HI,HI,SWB2=LO | PK3: HI,HI,MID | PK4: HI,HI,HI
+SWA      SWITCH   SPDT    C=SWA_1 LO=SWA_2 HI=SWA_3
+SWB1     SWITCH   SP3T    C=SWB_1 LO=SWB_2 MID=SWB_4 HI=SWB_BUS
+SWB2     SWITCH   SP3T    C=SWB_BUS LO=SWB_5 MID=SWB_6 HI=SWB_7
+C10      C        10u     1=SWB_2 2=0V
+C11      C        680n    1=SWB_4 2=L1_TOP
+C12      C        470n    1=SWB_5 2=L1_TOP
+C13      C        220n    1=SWB_6 2=L1_TOP
+C14      C        100n    1=SWB_7 2=L1_TOP
+L1       L        100u    1=L1_TOP 2=0V
+
+# --- Bias pot in parallel with TRIM1 + 1 mA meter ---
+P_BIAS   RHEOSTAT 10kA    1=SWB_1 2=0V
+TRIM1    TRIMMER  5k@3k   1=SWB_1 2=METER_1
+R_METER  R        200     1=METER_1 2=0V
+
+# --- Output coupling, PAD, output pot ---
+C8       C        470n    1=SWA_2 2=PAD_1
+SW_PAD   SWITCH   SPST    C=PAD_1 LO=- HI=PAD_2
+R19      R        9k1     1=PAD_2 2=0V
+R17      R        50k     1=PAD_1 2=OUTPUT_2
+P_OUT    POT      22kA    HI=OUTPUT_2 W=OUTPUT_1 LO=0V
+R18      R        330k    1=OUTPUT_1 2=NFB
+
+# --- V2 E88CC, both halves in parallel, plate feedback R25 ---
+R25      R        1M6     1=NFB 2=V2_P
+C18      C        22n     1=NFB 2=V2_G
+R23      R        1M      1=V2_G 2=0V
+R24      R        1k      1=V2_G 2=V2A_G
+R29      R        1k      1=V2_G 2=V2B_G
+V2A      TRIODE   E88CC   P=V2_P G=V2A_G K=V2_K
+V2B      TRIODE   E88CC   P=V2_P G=V2B_G K=V2_K
+R26      R        200     1=V2_K 2=0V
+C19      C        100u    1=V2_K 2=0V
+R27      R        8k25    1=BPLUS 2=V2_P
+
+# --- Output transformer Edcor XS1100, 2+2:1+1, wired as in "XS1100_bottom_view_wiring.png": 2-4 and 1-5 joined (primaries parallel),
+#     8-9 joined (secondaries series), out on 7 (+) and 10. Dots: 2, 4, 7, 9. Overall 1:1 ---
+C15      C        1u      1=V2_P 2=TROUT_IN_1
+R28      R        100k    1=TROUT_IN_1 2=0V
+TR_OUT   XFMR     2:1     P1_TOP=TROUT_IN_1 P1_BOTTOM=0V P2_TOP=TROUT_IN_1 P2_BOTTOM=0V S1_TOP=TROUT_OUT_1 S1_BOTTOM=TR_OUT_89 S2_TOP=TR_OUT_89 S2_BOTTOM=TROUT_OUT_2
+
+# --- Bypass relay K2 (output side) ---
+K2P2     SWITCH   SPDT    C=XLR_OUT_2 LO=BYP_HOT HI=TROUT_OUT_1
+K2P1     SWITCH   SPDT    C=XLR_OUT_3 LO=BYP_COLD HI=TROUT_OUT_2
+
+# --- HT ---
+R22      R        6k8     1=BPLUS 2=HT_AB
+C2       C        10u     1=HT_AB 2=0V
+C3       C        100n    1=HT_AB 2=0V
+C16      C        10u     1=BPLUS 2=0V
+C17      C        100n    1=BPLUS 2=0V
