@@ -73,7 +73,7 @@ Chuẩn phần cứng: **R7** (`RUDETUBE_R7.net`, `850ee2a6`, board MAJ1). R6 (`
 |---|---|---|---|---|
 | `rude_tube_schematic` (GroupDIY `topic=45502`, `47485`) | SỬA (đã cập nhật toàn bộ trị số R5) | 1: `topic=45502` **không còn bị chặn** — người dùng đã cung cấp `rude_tube_45502_full.md` (10 trang) + 14 ảnh schematic/BOM/PCB/PSU (`b9fbd1c9-ccfa-492a-a465-301fc46049fc.jpg`, `cv-sqash-modes.jpg`, `MAJ1 V1.0 Mainboard BOM.jpg`, v.v.); `topic=47485` vẫn chưa có bản lưu ngoài | Rude Tube `R5` (`RUDETUBE_R5.net`, `771c1a40`) | **đóng cho `topic=45502`** (mở nhẹ cho `topic=47485`) |
 | `6AS6_g3_dual_control` (5-pin suppressor grid `G3`) | SỬA ở chế độ P2/P3/rectification (`CVUltra_Manual.pdf` p.6–7, `ds_tungsol_6as6` p.2,4,5) | 1: `6AS6_TungSol.pdf` p.2,4,5 (external PDF) → có đầy đủ đường cong `Ib/Ic2(Vg3)` và `gm(g3)=810 µmho`; giới hạn kit: `dk.py` & `spice.py` `PENTODE` chỉ có 4 pin (`P, G2, G, K`), không có pin thứ 5 `G3` | `6AS6` 4-pin (`UNVERIFIED`, `Vg3=0V`, `curve-check` FAIL `max=63.10%` / `med=5.24%` trên 1588 điểm, grid-current diode `PROXY ISG=1e-6 NG=1.5`) cho `TR`/`P1`/`PK1..PK4` | mở (KIT LIMITATION — cần `PENTODE5` có pin `G3` trong kit để mô phỏng đúng P2/P3 octave-doubling) |
-| `T2_LM` / `T1_LM` & `*_SAT` (`Sowter 3528 1:1.5` / `Edcor XS1100 4:1`) | SỬA (`spice ac` `T2_LM=80H` vs `40H` + `ear --abs-gain`: 2.305 dB @20 Hz, pha 19.8° → `SỬA`) | 1: `EMI_REDD47_Manual.pdf` & thread #45502 không ghi `Lm`/B-H lõi cho Sowter 3528 / Edcor XS1100 (`T2_DCR_P=208 Ω`, `T2_DCR_S=60 Ω` lấy từ datasheet chính hãng Edcor XS1100) | `sync_map.tsv`: `T1_LM=40H`, `T1_DCR_P=200`, `T1_DCR_S=450`, `T1_K=0.9995` (**`PROXY`**); `T2_LM=40H`, `T2_K=0.9995` (**`PROXY`**), `T2_DCR_P=208`, `T2_DCR_S=60` (**`hãng`**); **B-H core saturation chưa đo (unmeasured)** | mở |
+| `T2_LM` / `T1_LM` & `*_SAT` (`Sowter 3528 1:1.5` / `Edcor XS1100 4:1`) | SỬA (`spice ac` `T2_LM=80H` vs `40H` + `ear --abs-gain`: 2.305 dB @20 Hz, pha 19.8° → `SỬA`) | 1: `EMI_REDD47_Manual.pdf` & thread #45502 không ghi `Lm`/B-H lõi cho Sowter 3528 / Edcor XS1100 (`T2_DCR_P=208 Ω`, `T2_DCR_S=60 Ω` lấy từ datasheet chính hãng Edcor XS1100) | `sync_map.tsv`: `T1_LM=40H`, `T1_DCR_P=200`, `T1_DCR_S=450`, `T1_K=0.9995` (**`PROXY`**); `T2_LM=40H` (chỉ R1–R6; R7 dùng `TR_OUT_LM=15H`, dải 6–35 H), `T2_K=0.9995` (**`PROXY`**), `T2_DCR_P=208`, `T2_DCR_S=60` (**`hãng`**); **B-H core saturation chưa đo (unmeasured)** | mở |
 | Dòng lưới `EF86` / `E88CC` / `6AS6` (`GG/XI/CG`) | SỬA riêng khi lái rất mạnh (`P1_OD`, Drive 0,5, +4 dBu: 6AS6 `GG` x3 / chia 3 đổi H3 +3,3 / −6,7 dB); chỗ khác không đổi | E88CC: model đo 6922EH, 4 đèn (`immler_6922eh`); EF86 và 6AS6: datasheet không có đường `Ig(Vg>0)` | E88CC: đổi từ số Immler (cùng loại, khác hãng); EF86, 6AS6: **PROXY** = 12AX7 đo thật (`dafx11_triode`); cả ba thẻ **`UNVERIFIED`** | mở (6AS6) |
 | `R_L1` (DCR cuộn `L1=100 mH`) | GHI (ảnh hưởng nhỏ tới Q đỉnh cộng hưởng `PK1..PK4`) | 1: GroupDIY #45502 post #83 xác nhận `L1 = DigiKey TK4425-ND = Toko 181LY-104J` (`100 mH`, sửa lỗi in nhầm `100 uH` trên schematic), DCR max datasheet Toko `181LY-104J` = `182 Ω` | `R_L1 = 182 Ω` (datasheet Toko max, thay proxy `15 Ω` cũ) | đóng (theo max datasheet; chưa đo thực tế) |
 
@@ -442,7 +442,7 @@ Người thiết kế: "build it strictly to the schematic" (thread 49623 #218).
 - **Còn là phỏng đoán:** thẻ đèn (mọi thẻ UNVERIFIED), L và hệ số ghép hai biến áp, bão hòa lõi (chưa mô hình), cực tính TR_OUT, R_METER, nấc TRIM1, chiều wiper pot ra.
 - Chủ project chưa duyệt gì ở đây.
 
-#### DSP sinh từ R7 (`rudetube_dk.h` c5f5f759, 2026-12-23)
+#### DSP sinh từ R7 (`dsp/source/rudetube_dk.h` c5f5f759, 2026-12-23)
 
 **LỖI MỞ: âm thanh CHƯA khóa.** Tín hiệu to làm bộ giải bỏ dở một số mẫu, đầu ra nhảy (`evidence/solver_not_converged_r7.txt`).
 - Chuẩn để khóa là nghiệm **đã hội tụ** của phương trình mạch, không phải đầu ra bản hiện hành (điều phối quyết).
@@ -452,10 +452,32 @@ Người thiết kế: "build it strictly to the schematic" (thread 49623 #218).
 - `verify-cpp` không thấy vì chương trình thử của nó không bật `setRtMode`; log của nó có mẫu cần tới 35 vòng.
 - Cách sửa nhỏ nhất: bỏ giới hạn thời gian thực ở `bridge.py` (một dòng), rồi sinh lại. Bản nháp: 0 mẫu lỗi, số vòng trung bình giảm, nhưng một mẫu có thể tới 338 vòng. Chỉ nâng Newton lên 100 vẫn sót 2 mẫu (TR_OD2, Drive tối đa). Chưa sửa: kit đang khóa.
 
+Thiết lập:
+- Mức: `--vfs-in 2.186` thay pad 16 dB (0 dBFS = +6 dBu vào mạch, −18 dBFS = −12 dBu), mạch giữ nguyên. `--vfs-out 13.79`: 0 dBFS = +22 dBu ra. Triode mặc định ở mức danh định ra −13 dBFS, không clip.
+- Mặc định: Drive 0,5 và Output 0,15 (đều 12 giờ), Bias 0,5 hành trình (điểm đo của R7; núm log nên quá 12 giờ).
+- 13 cấu hình: TR, TR_OD1/2, P1, P1_OD1/2, PK1…PK4, P1_SQ, P1_OD2_PAD, TR_LPF. **Bỏ ra:** PK1…4 với Overdrive/Squish/Pad; LPF ngoài TR thường; Pad ngoài P1_OD2; Squish ngoài P1 thường; ngõ DI; relay bypass.
+- Cắt một chỗ ở `SWA_2`: S1 = V1 + 6AS6, S2 = V2 + biến áp ra. 8x, trễ 79 mẫu.
+
+Kết quả:
+| Phép đo | Kết quả | File |
+|---|---|---|
+| ngspice 1 kHz, 13 cấu hình, −30…+6 dBu, mạch chưa cắt | Lệch gain ≤ 0,011 dB, hài ≤ 2 dB (hài yếu). 58/65 đạt; 4 lần ngspice/ngưỡng hỏng, đổi bước thì đạt; 3 lần TR_LPF **FAIL** null C++/Python (−88,7…−118,5, ngưỡng −120) | `evidence/verify_cpp_r7_spice.txt` |
+| Header đã cắt so với chưa cắt | Null ≤ −82 dB, đạt cả 13 (giới hạn offline, xem lỗi mở) | `evidence/verify_cpp_r7_product.txt` |
+| audit-diff | **FAIL**: 3 tiếp điểm hở, vài hài quá 0,2 dB; gain ≤ 0,08 dB | `evidence/audit_diff_r7.txt` |
+| os-pick | TR đạt ở 8x; P1_OD2 **không mức nào đạt** (8x còn quá 31 dB alias) | `evidence/os_pick_r7_TR.txt`, `evidence/os_pick_r7_P1_OD2.txt` |
+| Điểm cắt ở +6 dBu, ngưỡng −60 dB | **FAIL** TR mọi núm tối đa (−55,5) và P1_OD2 15 kHz (−58,7) | `evidence/partition_r7.txt` |
+| audit-4b 60/1k/5k Hz | 32/39 đạt. **FAIL** 7, đều ở +6 dBu (TR_OD1/2, P1_OD1/2, P1_OD2_PAD), do lỗi mở: thử lại 5 trong 7 trên bản nháp thì đạt. Đối chứng âm FAIL đúng | `evidence/audit4b_r7.txt` |
+| CPU 15 kHz −6 dBFS | **FAIL** 171…174 % một nhân | `evidence/cpu_product.txt`, `evidence/cpu_profile_r7.txt` |
+| VST3, pluginval mức 10 | Build không cảnh báo, pluginval đạt; CTest `core_check` **FAIL** lần đầu (103,8 %, máy bận), chạy lại 66…86 % | `evidence/pluginval.txt` |
+
+- Trầm 20…200 Hz: DSP trùng ngspice trong 0,04 dB (`evidence/lf_response_r7.txt`). TR mặc định, dB so với 1 kHz: 20 Hz −13,0; 30 −2,5; 45 +5,3; 60 +3,6; 100 +1,2. Đỉnh là cộng hưởng `TR_OUT_LM` (15 H, PROXY) với C15 1u, không phải lỗi DSP.
+- DEMO đã gửi: Triode không dính lỗi mở; pentode Overdrive có khoảng 20 chỗ nhảy nhỏ.
+
 ## CPU (mỗi phiên bản DSP, cùng máy)
 
 | DSP | Netlist | CPU | Cách đo | Null với oracle |
 |---|---|---|---|---|
+| `dsp/source/rudetube_dk.h` c5f5f759 (8x, cắt `SWA_2`, 13 cấu hình; còn lỗi mở, kernel sẽ thay) | `RUDETUBE_R7.net` (`850ee2a6`) | Stereo Linux, TR, 1 kHz 0,05/0,5/2 FS; 15 kHz 0,5 FS: 48k `84/90/87; 171 %`, 96k `80/91/86; 173 %`, 192k `80/90/87; 174 %`. Load 2,4…2,7. S1 chiếm khoảng 2/3 ở 1 kHz | `gmk.py os-pick --cpu-only --dsp dsp` (`evidence/cpu_product.txt`) | xem khối R7 |
 | `dsp/source/rudetube_dk.h` (monolithic DK, 2x OS, 12 configs, 0 linearize) | `RUDETUBE_R4.net` (`c22cece7`) | Stereo Linux (`os-pick --cpu-only`): 48k `22.98–26.84%` (15k `33.37%`), 96k `23.01–27.73%` (15k `33.38%`), 192k `39.58–47.53%` (15k `60.02%`) | `gmk.py os-pick --cpu-only --dsp dsp` (`evidence/superseded/cpu_linux.txt`, `evidence/superseded/cpu_product.txt`) | `-88.9..-92.4 dB` @1 kHz (`evidence/superseded/audit4b_1000.txt`), `-64.9..-65.0 dB` @5 kHz (`evidence/superseded/audit4b_5000.txt`) vs Oracle 8x |
 
 ## Trả lại từ DSP

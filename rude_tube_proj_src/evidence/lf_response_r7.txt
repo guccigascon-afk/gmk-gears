@@ -1,0 +1,15 @@
+# Low-frequency response, R7 Triode, Bias 0.5 Drive 0.5 Output 0.15, load 10k, TR_OUT_LM 15 H PROXY. DSP rudetube_dk.h c5f5f759 at 48 kHz, fundamental of a sine, 3rd second analysed
+# dB relative to 1 kHz. -12 dBu at the circuit = -18 dBFS = level of the demo WAVs. ngspice .ac = small signal
+f_hz,dsp_-32dBu,dsp_-12dBu,ngspice_ac,dsp_thd_pct_-12dBu
+20,-13.03,-12.99,-13.03,17.73
+30,-2.52,-2.50,-2.52,5.17
+40,+4.47,+4.48,+4.46,1.98
+45,+5.34,+5.35,+5.33,1.66
+50,+4.98,+4.99,+4.98,1.71
+60,+3.63,+3.63,+3.63,2.01
+80,+1.98,+1.98,+1.98,2.42
+100,+1.23,+1.23,+1.23,2.63
+150,+0.53,+0.53,+0.53,2.84
+200,+0.29,+0.29,+0.29,2.92
+# large signal at -12 dBu, absolute gain in volts: ngspice .tran (2048 points/period) 30 Hz +18.530, 50 Hz +26.013, 100 Hz +22.248 dB; DSP (gain + 16.00 dB calibration) +18.53, +26.02, +22.27 dB
+# only TR_OUT_LM changed, ngspice .ac: 6 H peak +7.4 dB @69 Hz; 15 H +5.3 dB @45 Hz; 35 H +2.5 dB @34 Hz
