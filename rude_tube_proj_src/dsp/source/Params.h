@@ -6,10 +6,10 @@ namespace vdl_comp {
 inline constexpr int kParamCount=7;
 inline constexpr const char* kId[]={"drive","output","mix","pot_P_BIAS","pot_P_DRIVE","pot_P_OUT","config"};
 inline constexpr const char* kName[]={"Input Trim dB","Output Trim dB","Mix","P_BIAS","P_DRIVE","P_OUT","Mode"};
-inline constexpr float kMin[]={-24,-48,0,0,0,0,0},kMax[]={12,12,1,1,1,1,8},kDefault[]={0,0,1,0.5f,0.5f,0.5f,0},kStep[]={0.1f,0.1f,0.001f,0.001f,0.001f,0.001f,1};
-inline constexpr float kSkew[]={1,1,1,0.365368f,0.365368f,0.365368f,1};   // host knob travel (pot taper A/C in the netlist); the parameter value is the track position, as in --set
-inline constexpr int kConfigCount=9;
-inline constexpr const char* kConfigNames[]={"TR","P1","PK1","PK2","PK3","PK4","TR_OD","P1_OD","TR_LPF"};
+inline constexpr float kMin[]={-24,-48,0,0,0,0,0},kMax[]={12,12,1,1,1,1,12},kDefault[]={0,0,1,0.5f,0.5f,0.15f,0},kStep[]={0.1f,0.1f,0.001f,0.001f,0.001f,0.001f,1};
+inline constexpr float kSkew[]={1,1,1,0.365368f,1,0.365368f,1};   // host knob travel (pot taper A/C in the netlist); the parameter value is the track position, as in --set
+inline constexpr int kConfigCount=13;
+inline constexpr const char* kConfigNames[]={"TR","TR_OD1","TR_OD2","P1","P1_OD1","P1_OD2","PK1","PK2","PK3","PK4","P1_SQ","P1_OD2_PAD","TR_LPF"};
 static_assert(std::size(kSkew)==kParamCount,"kSkew size mismatch");
 static_assert(std::size(kConfigNames)==kConfigCount,"kConfigNames size mismatch");
 

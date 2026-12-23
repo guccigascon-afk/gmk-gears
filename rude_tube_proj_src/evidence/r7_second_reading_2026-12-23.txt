@@ -1,0 +1,88 @@
+# R7 schematic, second reading. Same agent, new crops of the schematic, transcribed after R7 was committed (6157804) and without opening it. netgen Netgen 1.5.133
+# G3-to-cathode of V1 and V6AS6 is drawn and is in reading 2; the 4-pin tube cards in R7 leave it implicit, the converter adds it.
+      1 BPLUS                                      |50 **Mismatch**                            
+      1 Cell pin lists are equivalent.
+      1 Circuits match correctly.
+      1 Circuits match uniquely.
+      1 DI_TIP                                     |di **Mismatch**                            
+      1 Device classes RT and RT are equivalent.
+      1 Netlists match with 3 symmetries.
+      1 Number of devices: 68                      |Number of devices: 68                      
+      1 Number of nets: 52                         |Number of nets: 52                         
+      1 XLR_IN_2                                   |in2 **Mismatch**                           
+      1 XLR_IN_3                                   |in3 **Mismatch**                           
+      1 XLR_OUT_2                                  |out2 **Mismatch**                          
+      1 XLR_OUT_3                                  |out3 **Mismatch**                          
+# negative controls (one change each in reading 2): R25 moved, C7 220n -> 68n, output secondary crossed: all three reported 'do not match'
+
+# reading 2
+.SUBCKT RT in2 in3 out2 out3 0 50 di
+XR1 1 0 R_100k
+XC1 1 2 C_20p
+XR2 2 0 R_32k
+XR3 3 0 R_1M
+XSWDI 3 1 di SPDT
+XV1 4 5 6 3 6 EF86
+XR6 10 4 R_200k
+XR7 10 5 R_1M
+XC5 5 0 C_470n
+XR4 6 0 R_2k8
+XC4 6 7 C_100u
+XR5 7 0 R_150
+XC2 10 0 C_10u
+XC3 10 0 C_100n
+XC6 4 20 C_470n
+XSWLPF 20 21 SPST
+XC7 21 0 C_220n
+XR8 20 22 R_470k
+XR9 22 23 R_470k
+XR10 23 0 R_70k
+XSWOD 24 23 22 20 SP3T
+XDRIVE 24 25 0 POT_1M
+XR11 25 0 R_1M
+XR12 25 26 R_1k
+XT2 27 28 29 26 29 6AS6
+XR13 10 27 R_100k
+XR14 27 30 R_4M7
+XR15 10 30 R_330k
+XC9 30 31 C_220n
+XR16 31 0 R_470k
+XSWSQ 31 0 SPST
+XFUNC 28 27 30 29 32 33 34 35 36 ROTARY
+XC10 32 0 C_10u
+XC11 33 37 C_680n
+XC12 34 37 C_470n
+XC13 35 37 C_220n
+XC14 36 37 C_100n
+XL1 37 0 L_100u
+XBIAS 29 0 RHEO_10k
+XTRIM 29 38 RHEO_5k
+XMTR 38 0 METER
+XC8 27 40 C_470n
+XSWPAD 40 41 SPST
+XR19 41 0 R_9k1
+XR17 40 42 R_50k
+XOUT 42 43 0 POT_22k
+XR18 43 44 R_330k
+XC18 44 45 C_22n
+XR23 45 0 R_1M
+XR25 44 46 R_1M6
+XR24 45 47 R_1k
+XR29 45 48 R_1k
+XVA 46 47 49 E88CC
+XVB 46 48 49 E88CC
+XR26 49 0 R_200
+XC19 49 0 C_100u
+XR27 50 46 R_8k25
+XR22 50 10 R_6k8
+XC16 50 0 C_10u
+XC17 50 0 C_100n
+XC15 46 51 C_1u
+XR28 51 0 R_100k
+XK1A in2 90 60 SPDT
+XK1B in3 91 61 SPDT
+XTIN 60 61 1 0 T_1_1
+XTOUT 51 0 51 0 62 63 63 64 T_2_2_1_1
+XK2A out2 90 62 SPDT
+XK2B out3 91 64 SPDT
+.ENDS

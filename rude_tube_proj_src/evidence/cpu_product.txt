@@ -1,13 +1,16 @@
-# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=f58b3ff7 dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=3c60adc9
-stereo product, 1 kHz at 0.05 FS: 30.72% @ 48k
-stereo product, 1 kHz at 0.50 FS: 35.50% @ 48k
-stereo product, 1 kHz at 2.00 FS (clip): 38.34% @ 48k
-stereo product, 15 kHz at 0.50 FS: 70.33% @ 48k
-stereo product, 1 kHz at 0.05 FS: 30.15% @ 96k
-stereo product, 1 kHz at 0.50 FS: 37.14% @ 96k
-stereo product, 1 kHz at 2.00 FS (clip): 39.41% @ 96k
-stereo product, 15 kHz at 0.50 FS: 72.05% @ 96k
-stereo product, 1 kHz at 0.05 FS: 32.07% @ 192k
-stereo product, 1 kHz at 0.50 FS: 39.58% @ 192k
-stereo product, 1 kHz at 2.00 FS (clip): 40.49% @ 192k
-stereo product, 15 kHz at 0.50 FS: 73.34% @ 192k
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py os-pick --cpu-only --dsp dsp
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=82986358 dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=7cf6861e dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=2abb3d79 dsp/source/net_consts.h=462bcede dsp/source/rudetube_dk.h=c5f5f759 spice/models.lib=cfa1d9b2
+# gmk 0.16.31 os-pick --dsp dsp | g++ -std=c++17 -O2 | stereo, CPU time, best of 60 x 0.2 s (1 kHz + clip + 15 kHz), default knobs
+stereo product, 1 kHz at 0.05 FS: 84.32% @ 48k
+stereo product, 1 kHz at 0.50 FS: 89.88% @ 48k
+stereo product, 1 kHz at 2.00 FS (clip): 87.16% @ 48k
+stereo product, 15 kHz at 0.50 FS: 171.00% @ 48k
+stereo product, 1 kHz at 0.05 FS: 79.87% @ 96k
+stereo product, 1 kHz at 0.50 FS: 91.27% @ 96k
+stereo product, 1 kHz at 2.00 FS (clip): 86.01% @ 96k
+stereo product, 15 kHz at 0.50 FS: 172.85% @ 96k
+stereo product, 1 kHz at 0.05 FS: 80.43% @ 192k
+stereo product, 1 kHz at 0.50 FS: 90.32% @ 192k
+stereo product, 1 kHz at 2.00 FS (clip): 87.46% @ 192k
+stereo product, 15 kHz at 0.50 FS: 173.94% @ 192k
+# load before: 2.37 2.66 2.86 4/171 20830 | load after: 2.65 2.63 2.81 1/169 21391 (other jobs on the machine)

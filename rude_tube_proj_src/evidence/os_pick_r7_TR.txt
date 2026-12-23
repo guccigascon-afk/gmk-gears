@@ -1,0 +1,11 @@
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py os-pick netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --levels -12,6 --vfs-in 2.186 --vfs-out 13.79 --save /tmp/claude-0/s/965460109556/scratchpad/r7dsp/os_TR.txt
+# gmk 0.16.31 os-pick | netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+os-pick netlist/RUDETUBE_R7.net: NMR limit 0 dB, host 48000 Hz, V/FS 2.186/13.79, levels [-18.0, -0.0] dBFS ([-12.0, 6.0] dBu), signal = 85 dB SPL (assumption), error = product - 16x Oracle
+product: --set K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 ; K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=1,P_OUT=1 | --linearize - (Oracle: full circuit)
+  2x: worst NMR    38.4 dB @   1920 Hz (solo high note 3.1 kHz @ 6 dBu) | lin -0.88 dB/+5.5 deg, alias +37.0 dB | +6 dBFS stable | CPU 29.13 % | over
+  4x: worst NMR     0.5 dB @   4151 Hz (cymbal noise 5-16 kHz @ 6 dBu) | lin +0.63 dB/+0.2 deg, alias +0.5 dB | +6 dBFS stable | CPU 52.64 % | over
+  8x: worst NMR   -33.8 dB @  12869 Hz (cymbal noise 5-16 kHz @ 6 dBu) | lin +0.66 dB/-0.1 deg, alias -33.8 dB | +6 dBFS stable | CPU 85.25 % | PASS
+auto-linearize at 8x, levels [-12.0, 6.0, np.float64(12.02)] dBu (the last one = +6 dBFS or the top of --levels), 4 nonlinear part(s):
+  kept nonlinear (heard)    : V1 +40.5 dB, V2A +8.9 dB, V2B +8.9 dB, V6AS6 +26.6 dB
+  constant, nobody hears it : -
+=> os-pick: use --os 8 in dk bridge (lowest OS under the masking threshold on these signals; lone test sines not asked, see --strict)

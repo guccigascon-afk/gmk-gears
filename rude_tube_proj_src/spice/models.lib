@@ -243,8 +243,9 @@ VLN   0 92 DC 40
 .MODEL 6L6GC PENTODE (MU=8 EX=1.5 KG1=1465.24 KG2=14328.9 KP=49.2357 KVB=30)
 * gmk: UNVERIFIED src=codex_tubes range="Va=250 V, Vg2=250 V, Vg1=-15 V -> Ia=85 mA, gm=7000 umho (gm test point)"
 .MODEL KT66 PENTODE (MU=9.5 EX=1.5 KG1=886.093 KG2=3919.3 KP=25.9337 KVB=30)
-* gmk: UNVERIFIED src=ds_philips_ef86 range="Va=0..300 V, Vg2=140 V, Vg1=0..-3.5 V (248 pts digitized from Philips/Valvo 1966 EF86 pp.6-7 -> sources/curves/EF86_curves.csv; Ia med=2.45%/RMS=9.66%, Ig2 med=8.71%/RMS=13.10%; grid-current diode PROXY ISG=1e-6 NG=1.5)"
-.MODEL EF86 PENTODE (MU=41.06 EX=1.07 KG1=647.3 KG2=2469 KP=216.3 KVB=12.15 ISG=1e-6 NG=1.5)
+* grid current GG/XI/CG: PROXY = the measured 12AX7 above (dafx11_triode); no EF86 grid-current curve found (sheet gives only the limit Ig=+0.3 uA at Vg1 max -1.3 V)
+* gmk: UNVERIFIED src=ds_philips_ef86 range="PROVISIONAL card. Joint fit: Philips curves (curves/EF86_curves.csv) + Philips p.2-3 resistance-coupled tables (sources/tools/ef86_anchor_fit.py); independent Mullard table, Ra 100k/220k, Vb 200..400 V: gain -0.3..+0.7 dB, Ik +1..+15%; no Ig2 rise at low Va; grid current PROXY (12AX7)"
+.MODEL EF86 PENTODE (MU=36.719 EX=1.228 KG1=979.568 KG2=3321.86 KP=241.643 KVB=5.706 GG=6.177e-4 XI=1.314 CG=9.901)
 * gmk: UNVERIFIED src=codex_tubes range="Va=250 V, Vg2=100 V, Vg3=0 V, Vg1=-3 V -> Ia=3.0 mA, Ig2=0.8 mA, gm=1650 umho"
 .MODEL 6SJ7 PENTODE (MU=19 EX=1.5 KG1=1910.09 KG2=4255.81 KP=88.7877 KVB=8.56887)
 * gmk: UNVERIFIED src=codex_tubes range="Va=250 V, Vg2=100 V, Vg3=0 V, Vg1=-3 V -> Ia=1.8 mA, Ig2=0.4 mA, gm=1000 umho"
@@ -255,9 +256,11 @@ VLN   0 92 DC 40
 .MODEL 7591 PENTODE (MU=16.8 EX=1.5 KG1=567.599 KG2=2753 KP=93.5451 KVB=30)
 
 * --- Project-fitted models (Rude Tube / REDD.47) ---
-* gmk: UNVERIFIED src=ds_jj_e88cc range="Va=60..180V, Vg=0..-5V (26 pts visually read from JJ E88CC p.2 plot; curve-check max=8.06%, median=3.04%; grid-current diode PROXY ISG=1e-6 NG=1.5)"
-.MODEL E88CC TRIODE (MU=33.46 EX=1.583 KG1=262 KP=241.5 KVB=1906 ISG=1e-6 NG=1.5)
-* gmk: UNVERIFIED src=ds_ge_raytheon_6as6 range="Va=0..250 V, Vg2=120 V, Vg1=0..-5 V, Vg3=0 V (2512 pts GE+Raytheon -> sources/curves/6AS6_curves.csv; Ia med=5.16%/RMS=10.11%, Ig2 med=11.22%; 4-pin only; grid-current diode PROXY ISG=1e-6 NG=1.5)"
-.MODEL 6AS6 PENTODE (MU=26.11 EX=1.598 KG1=1218 KG2=1262 KP=192.4 KVB=27.52 ISG=1e-6 NG=1.5)
+* grid current GG/XI/CG: A. Immler i5 model of 6922EH (4 tubes measured, same type, other maker), refitted to this law: within 2.1% for Vg +0.1..+1.5 V at Va 140 V, 9.2% at Va 60 V (src=immler_6922eh)
+* gmk: UNVERIFIED src=ds_philips_e88cc range="PROVISIONAL card. Vg=0..-5 V, 3..16 mA (Philips p.C -> sources/curves/E88CC_philips_pC.csv; median 3.2% max 11.6%; below 3 mA up to 40%; second digitisation with WebPlotDigitizer: Ia median 0.4% apart); grid current from 6922EH, other maker"
+.MODEL E88CC TRIODE (MU=33.992 EX=1.243 KG1=212.614 KP=258.339 KVB=1443.845 GG=1.401e-3 XI=1.144 CG=9.43)
+* grid current GG/XI/CG: PROXY = the measured 12AX7 above (dafx11_triode); no 6AS6 grid-current curve found
+* gmk: UNVERIFIED src=ds_ge_raytheon_6as6 range="PROVISIONAL card, fitted to Raytheon Vg3=0 (sources/curves/6AS6_curves.csv). In the V2 region of R7 (Vg2 60..120 V, Va 25..200 V, Ia 0.05..2.1 mA): Ia median 12.2% p90 30%, Ig2 median 13.1% p90 67%; around the operating points (Ia 0.8..2.1 mA) Ia 7.9% p90 22%, Ig2 7.6% p90 16%; gm rms 19%. No curves below Vg2 60 V (pentode with BIAS under about 0.2). Vg3=0 only (4-pin); no Ig2 rise at low Va; grid current PROXY (12AX7)"
+.MODEL 6AS6 PENTODE (MU=25.17 EX=1.749 KG1=1387.926 KG2=1648.343 KP=180.04 KVB=36.048 GG=6.177e-4 XI=1.314 CG=9.901)
 
 

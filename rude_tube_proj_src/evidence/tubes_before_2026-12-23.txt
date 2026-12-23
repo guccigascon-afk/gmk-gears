@@ -1,0 +1,180 @@
+# gmk 0.16.31 (kit origin/feat/v1-kit-and-vstripx 1039153) dk/spice op, spice ac, spice/dk thd | 1 kHz, rs 150, load 10k
+# netlist netlist/RUDETUBE_R5.net sha256 771c1a40 | models models.lib sha256 3c60adc9 | map sync_map.tsv sha256 f1e0c4c2
+== TR | SW_MODE=LO,SW_KSRC=LO,SW_PKA=LO,SW_PKB=LO,SW_OD=LO,SW_LPF=LO,P_BIAS=0.5,P_DRIVE=0.15,P_OUT=0.15
+-- op dk | op ngspice
+v(v1_p)       72.0433	   72.0433
+v(v1_g2)     192.4233	  192.4234
+v(v1_k)        4.3778	    4.3778
+v(t1_sec)      0.0004	    0.0004
+v(v2_p)       84.9919	   84.9919
+v(v2_g2)      84.9919	   84.9919
+v(v2_k)        2.4389	    2.4389
+v(v2_g)        0.1185	    0.1185
+v(v3_p)      114.2837	  114.2839
+v(v3_g)        2.0000	    2.0000
+v(v3a_g)       2.0010	    2.0010
+v(v3_k)        4.2476	    4.2476
+v(ht_v1)     221.1620	  221.1620
+v(ht_v2)     231.4262	  231.4262
+-- ac 1 kHz (ngspice)
+=> spice ac OK: IN_HOT,IN_COLD -> OUT_HOT,OUT_COLD at 1 kHz -6.156 dB, -6.786..-5.991 dB over 20-20000 Hz
+-- thd ngspice (--ppc 128 --per 400)
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,-16.158,-6.158,-53.46,-86.45,-117.33,-121.50,-132.55,-125.90
+4,-2.183,-6.183,-39.41,-58.70,-91.92,-114.82,-105.49,-113.90
+14,7.732,-6.268,-28.84,-41.53,-56.89,-105.29,-64.80,-66.93
+-- thd dk (--ppc 128 --per 400)
+# WARN tube grid bias is false: the reverse saturation current of the ISG grid (Vgk < 0) moves the grid at the operating point: V2 v(V2_G) +0.118 V (card 6AS6 ISG=1e-06), V3A v(V3A_G) +2.001 V (card E88CC ISG=1e-06), V3B v(V3B_G) +2.001 V (card E88CC ISG=1e-06). A real grid does not source it: use GG/XI/CG on the card, or a smaller ISG
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,-16.157,-6.157,-53.46,-86.64,-136.46,-150.27,-152.65,-153.98
+4,-2.182,-6.182,-39.40,-58.69,-94.38,-114.80,-146.36,-143.71
+14,7.734,-6.266,-28.83,-41.51,-56.82,-101.06,-64.80,-66.98
+== P1 | SW_MODE=HI,SW_KSRC=LO,SW_PKA=LO,SW_PKB=LO,SW_OD=LO,SW_LPF=LO,P_BIAS=0.5,P_DRIVE=0.15,P_OUT=0.15
+-- op dk | op ngspice
+v(v1_p)       72.0433	   72.0433
+v(v1_g2)     192.4233	  192.4234
+v(v1_k)        4.3778	    4.3778
+v(t1_sec)      0.0004	    0.0004
+v(v2_p)      158.9156	  158.9156
+v(v2_g2)      74.6573	   74.6573
+v(v2_k)        2.1495	    2.1495
+v(v2_g)        0.1185	    0.1185
+v(v3_p)      114.2837	  114.2839
+v(v3_g)        2.0000	    2.0000
+v(v3a_g)       2.0010	    2.0010
+v(v3_k)        4.2476	    4.2476
+v(ht_v1)     221.1620	  221.1620
+v(ht_v2)     238.3728	  238.3728
+-- ac 1 kHz (ngspice)
+=> spice ac OK: IN_HOT,IN_COLD -> OUT_HOT,OUT_COLD at 1 kHz +1.448 dB, -7.928..+1.635 dB over 20-20000 Hz
+-- thd ngspice (--ppc 128 --per 400)
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,-8.564,1.436,-36.13,-78.81,-111.03,-103.67,-109.07,-119.48
+4,5.211,1.211,-21.96,-51.65,-67.39,-91.08,-102.99,-125.75
+14,13.019,-0.981,-10.44,-47.07,-35.57,-65.15,-65.30,-59.16
+-- thd dk (--ppc 128 --per 400)
+# WARN tube grid bias is false: the reverse saturation current of the ISG grid (Vgk < 0) moves the grid at the operating point: V2 v(V2_G) +0.118 V (card 6AS6 ISG=1e-06), V3A v(V3A_G) +2.001 V (card E88CC ISG=1e-06), V3B v(V3B_G) +2.001 V (card E88CC ISG=1e-06). A real grid does not source it: use GG/XI/CG on the card, or a smaller ISG
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,-8.562,1.438,-36.12,-79.05,-109.82,-142.32,-139.94,-141.27
+4,5.213,1.213,-21.96,-51.63,-67.42,-91.41,-121.92,-141.72
+14,13.020,-0.980,-10.43,-47.06,-35.54,-65.12,-65.36,-59.09
+== PK1 | SW_MODE=HI,SW_KSRC=HI,SW_PKA=LO,SW_PKB=LO,SW_OD=LO,SW_LPF=LO,P_BIAS=0.5,P_DRIVE=0.15,P_OUT=0.15
+-- op dk | op ngspice
+v(v1_p)       72.0433	   72.0433
+v(v1_g2)     192.4233	  192.4234
+v(v1_k)        4.3778	    4.3778
+v(t1_sec)      0.0004	    0.0004
+v(v2_p)      158.9156	  158.9156
+v(v2_g2)      74.6573	   74.6573
+v(v2_k)        2.1495	    2.1495
+v(v2_g)        0.1185	    0.1185
+v(v3_p)      114.2837	  114.2839
+v(v3_g)        2.0000	    2.0000
+v(v3a_g)       2.0010	    2.0010
+v(v3_k)        4.2476	    4.2476
+v(ht_v1)     221.1620	  221.1620
+v(ht_v2)     238.3728	  238.3728
+-- ac 1 kHz (ngspice)
+=> spice ac OK: IN_HOT,IN_COLD -> OUT_HOT,OUT_COLD at 1 kHz -3.404 dB, -12.689..-1.557 dB over 20-20000 Hz
+-- thd ngspice (--ppc 128 --per 400)
+(ppc 128 stopped: timestep too small; rerun with --ppc 160)
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,-13.394,-3.394,-49.09,-85.97,-119.82,-123.11,-126.96,-124.25
+4,0.536,-3.464,-34.93,-58.02,-88.37,-115.59,-112.37,-120.84
+14,9.939,-4.061,-23.08,-38.25,-63.62,-62.84,-63.49,-66.91
+-- thd dk (--ppc 128 --per 400)
+# WARN tube grid bias is false: the reverse saturation current of the ISG grid (Vgk < 0) moves the grid at the operating point: V2 v(V2_G) +0.118 V (card 6AS6 ISG=1e-06), V3A v(V3A_G) +2.001 V (card E88CC ISG=1e-06), V3B v(V3B_G) +2.001 V (card E88CC ISG=1e-06). A real grid does not source it: use GG/XI/CG on the card, or a smaller ISG
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,-13.393,-3.393,-49.10,-86.07,-129.98,-155.96,-156.54,-157.88
+4,0.537,-3.463,-34.93,-58.00,-88.61,-119.48,-135.75,-140.62
+14,9.940,-4.060,-23.08,-38.25,-63.64,-62.84,-63.48,-66.91
+== TR_OD | SW_MODE=LO,SW_KSRC=LO,SW_PKA=LO,SW_PKB=LO,SW_OD=HI,SW_LPF=LO,P_BIAS=0.5,P_DRIVE=0.15,P_OUT=0.15
+-- op dk | op ngspice
+v(v1_p)       72.0433	   72.0433
+v(v1_g2)     192.4233	  192.4234
+v(v1_k)        4.3778	    4.3778
+v(t1_sec)      0.0004	    0.0004
+v(v2_p)       84.9139	   84.9139
+v(v2_g2)      84.9139	   84.9139
+v(v2_k)        2.4398	    2.4398
+v(v2_g)        0.1228	    0.1228
+v(v3_p)      114.2837	  114.2839
+v(v3_g)        2.0000	    2.0000
+v(v3a_g)       2.0010	    2.0010
+v(v3_k)        4.2476	    4.2476
+v(ht_v1)     221.1620	  221.1620
+v(ht_v2)     231.4040	  231.4040
+-- ac 1 kHz (ngspice)
+=> spice ac OK: IN_HOT,IN_COLD -> OUT_HOT,OUT_COLD at 1 kHz +4.567 dB, +3.933..+4.731 dB over 20-20000 Hz
+-- thd ngspice (--ppc 128 --per 400)
+(ppc 128 stopped: timestep too small; rerun with --ppc 100)
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,-5.441,4.559,-48.58,-78.42,-106.95,-117.50,-123.62,-126.03
+4,8.483,4.483,-34.48,-50.14,-100.04,-91.33,-102.20,-101.75
+14,16.416,2.416,-51.20,-18.00,-32.78,-47.83,-43.56,-37.58
+-- thd dk (--ppc 128 --per 400)
+# WARN tube grid bias is false: the reverse saturation current of the ISG grid (Vgk < 0) moves the grid at the operating point: V2 v(V2_G) +0.123 V (card 6AS6 ISG=1e-06), V3A v(V3A_G) +2.001 V (card E88CC ISG=1e-06), V3B v(V3B_G) +2.001 V (card E88CC ISG=1e-06). A real grid does not source it: use GG/XI/CG on the card, or a smaller ISG
+# WARN not settled at 14 dBu (last two windows differ > 0.3 dB): raise --per
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,-5.437,4.563,-48.57,-78.57,-133.64,-147.62,-167.88,-169.38
+4,8.484,4.484,-34.47,-50.12,-97.46,-91.74,-113.96,-135.91
+14,16.419,2.419,-51.16,-17.98,-32.74,-47.76,-43.43,-37.42
+== P1_OD | SW_MODE=HI,SW_KSRC=LO,SW_PKA=LO,SW_PKB=LO,SW_OD=HI,SW_LPF=LO,P_BIAS=0.5,P_DRIVE=0.15,P_OUT=0.15
+-- op dk | op ngspice
+v(v1_p)       72.0433	   72.0433
+v(v1_g2)     192.4233	  192.4234
+v(v1_k)        4.3778	    4.3778
+v(t1_sec)      0.0004	    0.0004
+v(v2_p)      158.9010	  158.9010
+v(v2_g2)      74.5627	   74.5628
+v(v2_k)        2.1499	    2.1499
+v(v2_g)        0.1228	    0.1228
+v(v3_p)      114.2837	  114.2839
+v(v3_g)        2.0000	    2.0000
+v(v3a_g)       2.0010	    2.0010
+v(v3_k)        4.2476	    4.2476
+v(ht_v1)     221.1620	  221.1620
+v(ht_v2)     238.3614	  238.3614
+-- ac 1 kHz (ngspice)
+=> spice ac OK: IN_HOT,IN_COLD -> OUT_HOT,OUT_COLD at 1 kHz +12.173 dB, +2.790..+12.360 dB over 20-20000 Hz
+-- thd ngspice (--ppc 128 --per 400)
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,2.068,12.068,-25.90,-58.46,-81.37,-106.99,-99.73,-121.82
+4,13.249,9.249,-9.90,-43.35,-33.98,-64.91,-56.17,-68.16
+14,14.708,0.708,-7.10,-26.36,-13.30,-18.89,-27.78,-21.05
+-- thd dk (--ppc 128 --per 400)
+# WARN tube grid bias is false: the reverse saturation current of the ISG grid (Vgk < 0) moves the grid at the operating point: V2 v(V2_G) +0.123 V (card 6AS6 ISG=1e-06), V3A v(V3A_G) +2.001 V (card E88CC ISG=1e-06), V3B v(V3B_G) +2.001 V (card E88CC ISG=1e-06). A real grid does not source it: use GG/XI/CG on the card, or a smaller ISG
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,2.068,12.068,-25.89,-58.46,-81.25,-107.20,-130.34,-133.27
+4,13.250,9.250,-9.90,-43.33,-33.96,-64.87,-56.16,-68.09
+14,14.710,0.710,-7.09,-26.33,-13.26,-18.83,-27.68,-20.92
+== P1_OD_D50 | SW_MODE=HI,SW_KSRC=LO,SW_PKA=LO,SW_PKB=LO,SW_OD=HI,SW_LPF=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15
+-- op dk | op ngspice
+v(v1_p)       72.0433	   72.0433
+v(v1_g2)     192.4233	  192.4234
+v(v1_k)        4.3778	    4.3778
+v(t1_sec)      0.0004	    0.0004
+v(v2_p)      158.3557	  158.3557
+v(v2_g2)      71.2987	   71.2988
+v(v2_k)        2.1668	    2.1668
+v(v2_g)        0.2734	    0.2734
+v(v3_p)      114.2837	  114.2839
+v(v3_g)        2.0000	    2.0000
+v(v3a_g)       2.0010	    2.0010
+v(v3_k)        4.2476	    4.2476
+v(ht_v1)     221.1620	  221.1620
+v(ht_v2)     237.9580	  237.9580
+-- ac 1 kHz (ngspice)
+=> spice ac OK: IN_HOT,IN_COLD -> OUT_HOT,OUT_COLD at 1 kHz +21.744 dB, +12.298..+21.932 dB over 20-20000 Hz
+-- thd ngspice (--ppc 128 --per 400)
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,10.757,20.757,-15.79,-40.83,-50.70,-67.11,-95.82,-95.36
+4,14.696,10.696,-7.06,-27.43,-13.57,-18.99,-29.19,-21.81
+14,14.038,0.038,-13.32,-11.77,-15.14,-20.34,-16.98,-33.41
+-- thd dk (--ppc 128 --per 400)
+# WARN tube grid bias is false: the reverse saturation current of the ISG grid (Vgk < 0) moves the grid at the operating point: V2 v(V2_G) +0.273 V (card 6AS6 ISG=1e-06), V3A v(V3A_G) +2.001 V (card E88CC ISG=1e-06), V3B v(V3B_G) +2.001 V (card E88CC ISG=1e-06). A real grid does not source it: use GG/XI/CG on the card, or a smaller ISG
+# WARN not settled at 14 dBu (last two windows differ > 0.3 dB): raise --per
+in_dbu,out_dbu,gain_db,h2,h3,h4,h5,h6,h7
+-10,10.760,20.760,-15.78,-40.82,-50.68,-67.12,-94.15,-93.82
+4,14.698,10.698,-7.05,-27.40,-13.54,-18.94,-29.11,-21.72
+14,14.039,0.039,-13.31,-11.75,-15.11,-20.28,-16.91,-33.30

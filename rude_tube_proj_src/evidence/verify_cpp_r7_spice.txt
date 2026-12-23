@@ -1,0 +1,981 @@
+# R7, monolithic C++ at 8x (384 kHz) vs Python dk (null) and vs ngspice (gain, H2..H7), one run per configuration and level (dBu at the circuit input)
+# --rs 150, load 10k, P_BIAS 0.5 P_DRIVE 0.5 P_OUT 0.15 | TR_OUT_LM 15 H PROXY, map 65e7a484
+
+== SUMMARY: config_level | worst null dB (1/5/15 kHz) | ngspice at 1 kHz | exit code
+P1_-12           -180.36 | gain +28.257 vs +28.257 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.53 dB, max residual -79.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_-20           -180.98 | gain +30.229 vs +30.229 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.38 dB, max residual -81.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_-30           -174.44 | gain +30.573 vs +30.573 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -93.8 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_0             -180.85 | gain +19.381 vs +19.380 dB (diff 0.0007 dB) | max harm diff (> -90 dBc) 0.18 dB, max residual -67.8 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_6             -180.41 | gain +13.535 vs +13.535 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.09 dB, max residual -66.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD1_-12       -175.98 | gain +31.758 vs +31.757 dB (diff 0.0009 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -64.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD1_-20       -175.67 | gain +38.872 vs +38.872 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.12 dB, max residual -67.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD1_-30       -170.28 | gain +45.067 vs +45.067 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.11 dB, max residual -81.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD1_0         -179.17 | gain +19.584 vs +19.584 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -67.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD1_6         -179.59 | gain +13.374 vs +13.373 dB (diff 0.0011 dB) | max harm diff (> -90 dBc) 0.56 dB, max residual -59.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD2_-12       -179.43 | FAIL spice thd (['run simulation(s) aborted']) | rc=1
+P1_OD2_-20       -177.36 | gain +39.710 vs +39.710 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.08 dB, max residual -67.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD2_-30       -174.50 | gain +48.056 vs +48.056 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 1.50 dB, max residual -76.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD2_0         -181.16 | gain +19.654 vs +19.653 dB (diff 0.0006 dB) | max harm diff (> -90 dBc) 0.10 dB, max residual -66.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD2_6         -177.58 | gain +13.531 vs +13.531 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 1.05 dB, max residual -69.3 dBc (FAIL: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=1
+P1_OD2_PAD_-12   -174.03 | gain +18.045 vs +18.045 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.11 dB, max residual -61.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD2_PAD_-20   -170.46 | gain +26.243 vs +26.243 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.19 dB, max residual -65.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD2_PAD_-30   -174.95 | gain +33.867 vs +33.866 dB (diff 0.0007 dB) | max harm diff (> -90 dBc) 2.02 dB, max residual -72.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD2_PAD_0     -177.73 | gain +5.837 vs +5.836 dB (diff 0.0014 dB) | max harm diff (> -90 dBc) 0.18 dB, max residual -60.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD2_PAD_6     -177.04 | gain -0.338 vs -0.338 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.62 dB, max residual -61.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_SQ_-12        -152.45 | gain +7.198 vs +7.198 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.13 dB, max residual -98.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_SQ_-20        -146.21 | gain +7.335 vs +7.334 dB (diff 0.0006 dB) | max harm diff (> -90 dBc) 0.13 dB, max residual -101.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_SQ_-30        -136.61 | gain +7.348 vs +7.348 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.10 dB, max residual -108.0 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_SQ_0          -158.05 | gain +4.178 vs +4.178 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -76.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_SQ_6          -158.64 | gain -0.935 vs -0.935 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -73.8 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK1_-12          -182.46 | gain +27.468 vs +27.468 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.37 dB, max residual -87.0 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK1_-20          -185.25 | gain +28.738 vs +28.738 dB (diff 0.0000 dB) | max harm diff (> -90 dBc) 0.22 dB, max residual -98.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK1_-30          -180.73 | FAIL spice thd (['run simulation(s) aborted']) | rc=1
+PK1_0            -179.38 | gain +19.594 vs +19.594 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -75.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK1_6            -177.66 | gain +13.968 vs +13.967 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -71.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK2_-12          -181.86 | gain +26.638 vs +26.638 dB (diff 0.0000 dB) | max harm diff (> -90 dBc) 0.72 dB, max residual -86.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK2_-20          -184.50 | FAIL spice thd (['run simulation(s) aborted']) | rc=1
+PK2_-30          -179.47 | gain +27.745 vs +27.744 dB (diff 0.0006 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -119.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK2_0            -179.91 | gain +19.409 vs +19.408 dB (diff 0.0009 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -77.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK2_6            -178.00 | gain +13.776 vs +13.776 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -79.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK3_-12          -180.61 | gain +23.256 vs +23.255 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 1.31 dB, max residual -92.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK3_-20          -182.70 | gain +23.749 vs +23.749 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.56 dB, max residual -102.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK3_-30          -173.36 | gain +23.831 vs +23.831 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -113.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK3_0            -180.61 | gain +18.312 vs +18.311 dB (diff 0.0008 dB) | max harm diff (> -90 dBc) 0.03 dB, max residual -75.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK3_6            -179.30 | gain +12.795 vs +12.795 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -74.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK4_-12          -180.51 | gain +18.919 vs +18.918 dB (diff 0.0008 dB) | max harm diff (> -90 dBc) 0.06 dB, max residual -109.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK4_-20          -178.91 | gain +19.298 vs +19.298 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.04 dB, max residual -106.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK4_-30          -169.08 | gain +19.359 vs +19.359 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.25 dB, max residual -113.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK4_0            -180.07 | gain +15.185 vs +15.185 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.03 dB, max residual -82.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK4_6            -179.28 | gain +10.665 vs +10.665 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -78.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_-12           -174.11 | gain +20.991 vs +20.991 dB (diff 0.0000 dB) | max harm diff (> -90 dBc) 0.48 dB, max residual -96.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_-20           -166.91 | gain +21.361 vs +21.361 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.03 dB, max residual -124.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_-30           -157.05 | gain +21.419 vs +21.419 dB (diff 0.0000 dB) | max harm diff (> -90 dBc) 0.10 dB, max residual -110.4 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_0             -178.11 | gain +16.897 vs +16.897 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.26 dB, max residual -78.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_6             -177.49 | gain +11.814 vs +11.814 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.11 dB, max residual -77.8 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_LPF_-12       -118.46 | gain -25.010 vs -25.013 dB (diff 0.0026 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -103.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=1
+TR_LPF_-20       -103.51 | gain -24.964 vs -24.968 dB (diff 0.0039 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -105.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=1
+TR_LPF_-30       -88.69 | gain -24.953 vs -24.958 dB (diff 0.0045 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -99.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=1
+TR_LPF_0         -141.93 | gain -25.706 vs -25.704 dB (diff 0.0023 dB) | max harm diff (> -90 dBc) 0.17 dB, max residual -76.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_LPF_6         -152.78 | gain -27.151 vs -27.140 dB (diff 0.0109 dB) | max harm diff (> -90 dBc) 0.06 dB, max residual -75.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD1_-12       -171.98 | gain +32.127 vs +32.127 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -87.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD1_-20       -173.95 | gain +36.849 vs +36.848 dB (diff 0.0006 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -98.4 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD1_-30       -169.35 | gain +37.180 vs +37.180 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -117.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD1_0         -170.39 | gain +20.842 vs +20.842 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -74.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD1_6         -170.33 | gain +14.909 vs +14.909 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -72.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD2_-12       -170.32 | gain +32.705 vs +32.705 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -81.4 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD2_-20       -172.49 | gain +39.923 vs +39.923 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.06 dB, max residual -85.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD2_-30       -173.30 | gain +43.720 vs +43.720 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.35 dB, max residual -105.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD2_0         -170.38 | gain +21.086 vs +21.086 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.06 dB, max residual -73.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+TR_OD2_6         -170.43 | gain +15.163 vs +15.162 dB (diff 0.0007 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -72.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+
+== RETRY of the 4 runs above that did not pass: 3 ngspice aborts (Timestep too small), 1 harmonic residual -69.3 vs -70 dBc. Same thresholds, --fs 32000 (solve rate 256 kHz, ngspice step 1/256 period)
+P1_OD2_-12       -169.88 | gain +31.741 vs +31.740 dB (diff 0.0012 dB) | max harm diff (> -90 dBc) 0.41 dB, max residual -61.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+P1_OD2_6         -172.89 | gain +13.531 vs +13.530 dB (diff 0.0008 dB) | max harm diff (> -90 dBc) 0.94 dB, max residual -70.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK1_-30          -168.41 | gain +28.952 vs +28.952 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.03 dB, max residual -112.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+PK2_-20          -173.71 | gain +27.586 vs +27.586 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.55 dB, max residual -100.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc) | rc=0
+
+######## TR -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_km95nc2d
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_km95nc2d/gear_dk.h (temp) sha256 f9ff5a73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR          : null -157.05 dB (PASS <= -120 dB) | dc 1.1e-10 V (PASS <= 1e-4) | null@f [1k -157.05, 5k -157.05, 15k -157.07] dB | CPU   567.4 ns/spl (21.79% @ 384k,   4.6x RT) | nl=10 state=17 newton=1.20/3 | alias@15k  -83.9 dBc (re max(15k, 1k out))
+oracle ngspice: gain +21.419 vs +21.419 dB (diff 0.0000 dB) | max harm diff (> -90 dBc) 0.10 dB, max residual -110.4 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD1 -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_3416jj5y
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_3416jj5y/gear_dk.h (temp) sha256 304e62ac | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD1      : null -169.35 dB (PASS <= -120 dB) | dc 1.2e-10 V (PASS <= 1e-4) | null@f [1k -169.35, 5k -169.37, 15k -169.35] dB | CPU  1097.7 ns/spl (42.15% @ 384k,   2.4x RT) | nl=10 state=17 newton=1.76/4 | alias@15k  -76.1 dBc (re max(15k, 1k out))
+oracle ngspice: gain +37.180 vs +37.180 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -117.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD2 -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_zm4svwlb
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_zm4svwlb/gear_dk.h (temp) sha256 25001d6d | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD2      : null -173.30 dB (PASS <= -120 dB) | dc 1.0e-10 V (PASS <= 1e-4) | null@f [1k -173.35, 5k -173.35, 15k -173.30] dB | CPU  1004.3 ns/spl (38.56% @ 384k,   2.6x RT) | nl=10 state=17 newton=1.92/4 | alias@15k  -70.8 dBc (re max(15k, 1k out))
+oracle ngspice: gain +43.720 vs +43.720 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.35 dB, max residual -105.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1 -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_92zg939d
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_92zg939d/gear_dk.h (temp) sha256 6e48eb10 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1          : null -174.44 dB (PASS <= -120 dB) | dc 4.4e-11 V (PASS <= 1e-4) | null@f [1k -174.49, 5k -174.46, 15k -174.44] dB | CPU   987.1 ns/spl (37.91% @ 384k,   2.6x RT) | nl=10 state=17 newton=1.34/3 | alias@15k  -72.6 dBc (re max(15k, 1k out))
+oracle ngspice: gain +30.573 vs +30.573 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -93.8 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD1 -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_7c_cvode
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_7c_cvode/gear_dk.h (temp) sha256 eac71d73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD1      : null -170.28 dB (PASS <= -120 dB) | dc 4.4e-11 V (PASS <= 1e-4) | null@f [1k -170.28, 5k -170.30, 15k -170.29] dB | CPU  1040.3 ns/spl (39.95% @ 384k,   2.5x RT) | nl=10 state=17 newton=1.99/5 | alias@15k  -56.1 dBc (re max(15k, 1k out))
+oracle ngspice: gain +45.067 vs +45.067 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.11 dB, max residual -81.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2 -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_qfdxv4an
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_qfdxv4an/gear_dk.h (temp) sha256 6dd98137 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2      : null -174.50 dB (PASS <= -120 dB) | dc 8.6e-11 V (PASS <= 1e-4) | null@f [1k -174.54, 5k -174.53, 15k -174.50] dB | CPU  1038.7 ns/spl (39.89% @ 384k,   2.5x RT) | nl=10 state=17 newton=1.93/5 | alias@15k  -49.2 dBc (re max(15k, 1k out))
+oracle ngspice: gain +48.056 vs +48.056 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 1.50 dB, max residual -76.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK1 -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_jvyz55zy
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_jvyz55zy/gear_dk.h (temp) sha256 e01427c9 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK1         : null -180.73 dB (PASS <= -120 dB) | dc 3.9e-11 V (PASS <= 1e-4) | null@f [1k -180.73, 5k -181.75, 15k -181.59] dB | CPU   998.4 ns/spl (38.34% @ 384k,   2.6x RT) | nl=10 state=21 newton=1.24/3 | alias@15k  -84.0 dBc (re max(15k, 1k out))
+oracle ngspice: FAIL spice thd (['run simulation(s) aborted'])
+rc=1
+
+######## PK2 -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_1a_uspk7
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_1a_uspk7/gear_dk.h (temp) sha256 1a92aac8 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK2         : null -179.47 dB (PASS <= -120 dB) | dc 4.0e-11 V (PASS <= 1e-4) | null@f [1k -179.47, 5k -181.21, 15k -181.09] dB | CPU   891.7 ns/spl (34.24% @ 384k,   2.9x RT) | nl=10 state=21 newton=1.24/3 | alias@15k  -83.8 dBc (re max(15k, 1k out))
+oracle ngspice: gain +27.745 vs +27.744 dB (diff 0.0006 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -119.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK3 -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_06cxi8ae
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK3=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=MID,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_06cxi8ae/gear_dk.h (temp) sha256 ef46b2fc | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK3         : null -173.36 dB (PASS <= -120 dB) | dc 4.1e-11 V (PASS <= 1e-4) | null@f [1k -173.36, 5k -178.52, 15k -178.73] dB | CPU   777.8 ns/spl (29.87% @ 384k,   3.3x RT) | nl=10 state=21 newton=1.24/3 | alias@15k  -83.4 dBc (re max(15k, 1k out))
+oracle ngspice: gain +23.831 vs +23.831 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -113.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK4 -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_16vaub3n
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK4=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=HI,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_16vaub3n/gear_dk.h (temp) sha256 66fd1931 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK4         : null -169.08 dB (PASS <= -120 dB) | dc 4.1e-11 V (PASS <= 1e-4) | null@f [1k -169.08, 5k -177.39, 15k -178.67] dB | CPU   667.2 ns/spl (25.62% @ 384k,   3.9x RT) | nl=10 state=21 newton=1.25/3 | alias@15k  -83.3 dBc (re max(15k, 1k out))
+oracle ngspice: gain +19.359 vs +19.359 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.25 dB, max residual -113.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_SQ -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_c25jxcry
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_SQ=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=HI,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_c25jxcry/gear_dk.h (temp) sha256 bbb8651e | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_SQ       : null -136.61 dB (PASS <= -120 dB) | dc 5.4e-11 V (PASS <= 1e-4) | null@f [1k -136.62, 5k -136.61, 15k -136.64] dB | CPU   548.8 ns/spl (21.07% @ 384k,   4.7x RT) | nl=10 state=17 newton=1.21/3 | alias@15k  -73.2 dBc (re max(15k, 1k out))
+oracle ngspice: gain +7.348 vs +7.348 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.10 dB, max residual -108.0 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2_PAD -30 dBu
+  sym-fold P1_OD2_PAD: V2A+V2B -> V2A (nv 10->8)
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_lbh3aiy8
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2_PAD=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=HI,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_lbh3aiy8/gear_dk.h (temp) sha256 399db24f | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 23 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2_PAD  : null -174.95 dB (PASS <= -120 dB) | dc 4.5e-11 V (PASS <= 1e-4) | null@f [1k -175.04, 5k -175.00, 15k -174.95] dB | CPU   691.2 ns/spl (26.54% @ 384k,   3.8x RT) | nl=8 state=17 newton=1.77/4 | alias@15k  -46.9 dBc (re max(15k, 1k out))
+oracle ngspice: gain +33.867 vs +33.866 dB (diff 0.0007 dB) | max harm diff (> -90 dBc) 2.02 dB, max residual -72.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_LPF -30 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_g7yme9mu
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_LPF=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=HI,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_g7yme9mu/gear_dk.h (temp) sha256 f33f92a5 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_LPF      : null  -88.69 dB (FAIL <= -120 dB) | dc 1.2e-10 V (PASS <= 1e-4) | null@f [1k -111.22, 5k -97.36, 15k -88.69] dB | CPU   581.2 ns/spl (22.32% @ 384k,   4.5x RT) | nl=10 state=18 newton=1.00/3 | alias@15k  -55.5 dBc (re max(15k, 1k out))
+oracle ngspice: gain -24.953 vs -24.958 dB (diff 0.0045 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -99.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=1
+
+######## TR -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_bzgja5rw
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_bzgja5rw/gear_dk.h (temp) sha256 f9ff5a73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR          : null -166.91 dB (PASS <= -120 dB) | dc 1.1e-10 V (PASS <= 1e-4) | null@f [1k -166.91, 5k -166.91, 15k -166.93] dB | CPU  1081.4 ns/spl (41.53% @ 384k,   2.4x RT) | nl=10 state=17 newton=1.78/3 | alias@15k  -77.4 dBc (re max(15k, 1k out))
+oracle ngspice: gain +21.361 vs +21.361 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.03 dB, max residual -124.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD1 -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_h3qdjhoi
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_h3qdjhoi/gear_dk.h (temp) sha256 304e62ac | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD1      : null -173.95 dB (PASS <= -120 dB) | dc 1.1e-10 V (PASS <= 1e-4) | null@f [1k -173.95, 5k -173.95, 15k -174.00] dB | CPU  1124.1 ns/spl (43.16% @ 384k,   2.3x RT) | nl=10 state=17 newton=2.18/6 | alias@15k  -67.4 dBc (re max(15k, 1k out))
+oracle ngspice: gain +36.849 vs +36.848 dB (diff 0.0006 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -98.4 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD2 -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_gmxbaoho
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_gmxbaoho/gear_dk.h (temp) sha256 25001d6d | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD2      : null -172.49 dB (PASS <= -120 dB) | dc 1.3e-10 V (PASS <= 1e-4) | null@f [1k -172.55, 5k -172.51, 15k -172.49] dB | CPU  1138.3 ns/spl (43.71% @ 384k,   2.3x RT) | nl=10 state=17 newton=2.49/16 | alias@15k  -65.3 dBc (re max(15k, 1k out))
+oracle ngspice: gain +39.923 vs +39.923 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.06 dB, max residual -85.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1 -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_bmo1_7qj
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_bmo1_7qj/gear_dk.h (temp) sha256 6e48eb10 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1          : null -180.98 dB (PASS <= -120 dB) | dc 4.4e-11 V (PASS <= 1e-4) | null@f [1k -181.23, 5k -181.20, 15k -180.98] dB | CPU  1020.0 ns/spl (39.17% @ 384k,   2.6x RT) | nl=10 state=17 newton=1.84/4 | alias@15k  -62.6 dBc (re max(15k, 1k out))
+oracle ngspice: gain +30.229 vs +30.229 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.38 dB, max residual -81.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD1 -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_h3nn2ov7
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_h3nn2ov7/gear_dk.h (temp) sha256 eac71d73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD1      : null -175.67 dB (PASS <= -120 dB) | dc 9.9e-11 V (PASS <= 1e-4) | null@f [1k -175.68, 5k -175.67, 15k -175.69] dB | CPU  1086.9 ns/spl (41.74% @ 384k,   2.4x RT) | nl=10 state=17 newton=2.14/11 | alias@15k  -46.9 dBc (re max(15k, 1k out))
+oracle ngspice: gain +38.872 vs +38.872 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.12 dB, max residual -67.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2 -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_o7bmg_ld
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_o7bmg_ld/gear_dk.h (temp) sha256 6dd98137 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2      : null -177.36 dB (PASS <= -120 dB) | dc 1.5e-10 V (PASS <= 1e-4) | null@f [1k -177.36, 5k -177.38, 15k -177.66] dB | CPU  1121.6 ns/spl (43.07% @ 384k,   2.3x RT) | nl=10 state=17 newton=2.24/19 | alias@15k  -43.7 dBc (re max(15k, 1k out))
+oracle ngspice: gain +39.710 vs +39.710 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.08 dB, max residual -67.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK1 -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_70lj_sro
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_70lj_sro/gear_dk.h (temp) sha256 e01427c9 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK1         : null -185.25 dB (PASS <= -120 dB) | dc 3.8e-11 V (PASS <= 1e-4) | null@f [1k -186.47, 5k -185.83, 15k -185.25] dB | CPU  1115.5 ns/spl (42.84% @ 384k,   2.3x RT) | nl=10 state=21 newton=1.88/4 | alias@15k  -74.4 dBc (re max(15k, 1k out))
+oracle ngspice: gain +28.738 vs +28.738 dB (diff 0.0000 dB) | max harm diff (> -90 dBc) 0.22 dB, max residual -98.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK2 -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_qmhnb1e6
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_qmhnb1e6/gear_dk.h (temp) sha256 1a92aac8 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK2         : null -184.50 dB (PASS <= -120 dB) | dc 3.9e-11 V (PASS <= 1e-4) | null@f [1k -186.21, 5k -185.03, 15k -184.50] dB | CPU  1151.3 ns/spl (44.21% @ 384k,   2.3x RT) | nl=10 state=21 newton=1.90/4 | alias@15k  -74.3 dBc (re max(15k, 1k out))
+oracle ngspice: FAIL spice thd (['run simulation(s) aborted'])
+rc=1
+
+######## PK3 -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_7dvhrafz
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK3=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=MID,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_7dvhrafz/gear_dk.h (temp) sha256 ef46b2fc | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK3         : null -182.70 dB (PASS <= -120 dB) | dc 4.1e-11 V (PASS <= 1e-4) | null@f [1k -182.96, 5k -183.39, 15k -182.70] dB | CPU  1206.4 ns/spl (46.33% @ 384k,   2.2x RT) | nl=10 state=21 newton=1.87/4 | alias@15k  -73.8 dBc (re max(15k, 1k out))
+oracle ngspice: gain +23.749 vs +23.749 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.56 dB, max residual -102.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK4 -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_hi48kq4c
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK4=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=HI,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_hi48kq4c/gear_dk.h (temp) sha256 66fd1931 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK4         : null -178.91 dB (PASS <= -120 dB) | dc 4.1e-11 V (PASS <= 1e-4) | null@f [1k -178.91, 5k -184.21, 15k -182.67] dB | CPU  1210.9 ns/spl (46.50% @ 384k,   2.2x RT) | nl=10 state=21 newton=1.78/4 | alias@15k  -73.7 dBc (re max(15k, 1k out))
+oracle ngspice: gain +19.298 vs +19.298 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.04 dB, max residual -106.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_SQ -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_4vwvcnea
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_SQ=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=HI,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_4vwvcnea/gear_dk.h (temp) sha256 bbb8651e | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_SQ       : null -146.21 dB (PASS <= -120 dB) | dc 6.3e-11 V (PASS <= 1e-4) | null@f [1k -146.22, 5k -146.21, 15k -146.24] dB | CPU  1023.2 ns/spl (39.29% @ 384k,   2.5x RT) | nl=10 state=17 newton=1.77/3 | alias@15k  -64.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain +7.335 vs +7.334 dB (diff 0.0006 dB) | max harm diff (> -90 dBc) 0.13 dB, max residual -101.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2_PAD -20 dBu
+  sym-fold P1_OD2_PAD: V2A+V2B -> V2A (nv 10->8)
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_0r0mw_xb
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2_PAD=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=HI,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_0r0mw_xb/gear_dk.h (temp) sha256 399db24f | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 23 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2_PAD  : null -170.46 dB (PASS <= -120 dB) | dc 3.2e-11 V (PASS <= 1e-4) | null@f [1k -170.46, 5k -170.51, 15k -170.76] dB | CPU   726.2 ns/spl (27.89% @ 384k,   3.6x RT) | nl=8 state=17 newton=2.11/17 | alias@15k  -39.6 dBc (re max(15k, 1k out))
+oracle ngspice: gain +26.243 vs +26.243 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.19 dB, max residual -65.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_LPF -20 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_mw4zb27a
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_LPF=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=HI,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_mw4zb27a/gear_dk.h (temp) sha256 f33f92a5 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_LPF      : null -103.51 dB (FAIL <= -120 dB) | dc 1.2e-10 V (PASS <= 1e-4) | null@f [1k -121.25, 5k -108.34, 15k -103.51] dB | CPU   566.7 ns/spl (21.76% @ 384k,   4.6x RT) | nl=10 state=18 newton=1.06/3 | alias@15k  -46.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain -24.964 vs -24.968 dB (diff 0.0039 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -105.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=1
+
+######## TR -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_whivfz8q
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_whivfz8q/gear_dk.h (temp) sha256 f9ff5a73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR          : null -174.11 dB (PASS <= -120 dB) | dc 1.1e-10 V (PASS <= 1e-4) | null@f [1k -174.13, 5k -174.12, 15k -174.11] dB | CPU   988.8 ns/spl (37.97% @ 384k,   2.6x RT) | nl=10 state=17 newton=1.93/4 | alias@15k  -67.9 dBc (re max(15k, 1k out))
+oracle ngspice: gain +20.991 vs +20.991 dB (diff 0.0000 dB) | max harm diff (> -90 dBc) 0.48 dB, max residual -96.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD1 -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_yoizuux8
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_yoizuux8/gear_dk.h (temp) sha256 304e62ac | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD1      : null -171.98 dB (PASS <= -120 dB) | dc 1.4e-10 V (PASS <= 1e-4) | null@f [1k -171.99, 5k -171.98, 15k -171.99] dB | CPU  1106.5 ns/spl (42.49% @ 384k,   2.4x RT) | nl=10 state=17 newton=2.47/13 | alias@15k  -62.4 dBc (re max(15k, 1k out))
+oracle ngspice: gain +32.127 vs +32.127 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -87.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD2 -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_jhkyg8_p
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_jhkyg8_p/gear_dk.h (temp) sha256 25001d6d | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD2      : null -170.32 dB (PASS <= -120 dB) | dc 1.9e-10 V (PASS <= 1e-4) | null@f [1k -170.32, 5k -170.34, 15k -170.39] dB | CPU  1195.1 ns/spl (45.89% @ 384k,   2.2x RT) | nl=10 state=17 newton=2.47/20 | alias@15k  -51.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain +32.705 vs +32.705 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -81.4 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1 -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_sa5c4f4g
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_sa5c4f4g/gear_dk.h (temp) sha256 6e48eb10 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1          : null -180.36 dB (PASS <= -120 dB) | dc 2.3e-11 V (PASS <= 1e-4) | null@f [1k -180.63, 5k -180.58, 15k -180.36] dB | CPU  1017.4 ns/spl (39.07% @ 384k,   2.6x RT) | nl=10 state=17 newton=2.06/5 | alias@15k  -53.4 dBc (re max(15k, 1k out))
+oracle ngspice: gain +28.257 vs +28.257 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.53 dB, max residual -79.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD1 -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_is84_17a
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_is84_17a/gear_dk.h (temp) sha256 eac71d73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD1      : null -175.98 dB (PASS <= -120 dB) | dc 2.2e-11 V (PASS <= 1e-4) | null@f [1k -175.98, 5k -176.07, 15k -176.82] dB | CPU  1125.0 ns/spl (43.20% @ 384k,   2.3x RT) | nl=10 state=17 newton=2.37/19 | alias@15k  -43.2 dBc (re max(15k, 1k out))
+oracle ngspice: gain +31.758 vs +31.757 dB (diff 0.0009 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -64.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2 -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_6fp4r6zv
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_6fp4r6zv/gear_dk.h (temp) sha256 6dd98137 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2      : null -179.43 dB (PASS <= -120 dB) | dc 2.0e-11 V (PASS <= 1e-4) | null@f [1k -179.51, 5k -179.85, 15k -179.43] dB | CPU  1118.2 ns/spl (42.94% @ 384k,   2.3x RT) | nl=10 state=17 newton=2.35/24 | alias@15k  -36.7 dBc (re max(15k, 1k out))
+oracle ngspice: FAIL spice thd (['run simulation(s) aborted'])
+rc=1
+
+######## PK1 -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_ty_q8rwm
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_ty_q8rwm/gear_dk.h (temp) sha256 e01427c9 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK1         : null -182.46 dB (PASS <= -120 dB) | dc 3.4e-11 V (PASS <= 1e-4) | null@f [1k -183.56, 5k -182.79, 15k -182.46] dB | CPU  1142.0 ns/spl (43.85% @ 384k,   2.3x RT) | nl=10 state=21 newton=2.15/4 | alias@15k  -66.7 dBc (re max(15k, 1k out))
+oracle ngspice: gain +27.468 vs +27.468 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.37 dB, max residual -87.0 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK2 -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_3di6kjzw
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_3di6kjzw/gear_dk.h (temp) sha256 1a92aac8 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK2         : null -181.86 dB (PASS <= -120 dB) | dc 3.5e-11 V (PASS <= 1e-4) | null@f [1k -184.17, 5k -182.17, 15k -181.86] dB | CPU  1141.2 ns/spl (43.82% @ 384k,   2.3x RT) | nl=10 state=21 newton=2.14/4 | alias@15k  -67.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain +26.638 vs +26.638 dB (diff 0.0000 dB) | max harm diff (> -90 dBc) 0.72 dB, max residual -86.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK3 -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_fv37iz_z
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK3=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=MID,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_fv37iz_z/gear_dk.h (temp) sha256 ef46b2fc | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK3         : null -180.61 dB (PASS <= -120 dB) | dc 3.9e-11 V (PASS <= 1e-4) | null@f [1k -187.68, 5k -181.04, 15k -180.61] dB | CPU  1133.4 ns/spl (43.52% @ 384k,   2.3x RT) | nl=10 state=21 newton=2.08/4 | alias@15k  -67.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain +23.256 vs +23.255 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 1.31 dB, max residual -92.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK4 -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_6bz4qosx
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK4=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=HI,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_6bz4qosx/gear_dk.h (temp) sha256 66fd1931 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK4         : null -180.51 dB (PASS <= -120 dB) | dc 4.0e-11 V (PASS <= 1e-4) | null@f [1k -185.99, 5k -182.42, 15k -180.51] dB | CPU  1077.1 ns/spl (41.36% @ 384k,   2.4x RT) | nl=10 state=21 newton=2.04/4 | alias@15k  -66.8 dBc (re max(15k, 1k out))
+oracle ngspice: gain +18.919 vs +18.918 dB (diff 0.0008 dB) | max harm diff (> -90 dBc) 0.06 dB, max residual -109.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_SQ -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_mquwn54d
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_SQ=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=HI,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_mquwn54d/gear_dk.h (temp) sha256 bbb8651e | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_SQ       : null -152.45 dB (PASS <= -120 dB) | dc 8.0e-11 V (PASS <= 1e-4) | null@f [1k -152.45, 5k -152.45, 15k -152.47] dB | CPU  1034.0 ns/spl (39.71% @ 384k,   2.5x RT) | nl=10 state=17 newton=1.93/4 | alias@15k  -56.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain +7.198 vs +7.198 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.13 dB, max residual -98.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2_PAD -12 dBu
+  sym-fold P1_OD2_PAD: V2A+V2B -> V2A (nv 10->8)
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_zkq4aley
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2_PAD=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=HI,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_zkq4aley/gear_dk.h (temp) sha256 399db24f | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 23 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2_PAD  : null -174.03 dB (PASS <= -120 dB) | dc 6.3e-11 V (PASS <= 1e-4) | null@f [1k -174.03, 5k -174.39, 15k -174.30] dB | CPU   817.9 ns/spl (31.41% @ 384k,   3.2x RT) | nl=8 state=17 newton=2.20/20 | alias@15k  -37.2 dBc (re max(15k, 1k out))
+oracle ngspice: gain +18.045 vs +18.045 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.11 dB, max residual -61.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_LPF -12 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_028ql_z9
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_LPF=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=HI,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_028ql_z9/gear_dk.h (temp) sha256 f33f92a5 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_LPF      : null -118.46 dB (FAIL <= -120 dB) | dc 1.2e-10 V (PASS <= 1e-4) | null@f [1k -129.45, 5k -119.88, 15k -118.46] dB | CPU   601.7 ns/spl (23.10% @ 384k,   4.3x RT) | nl=10 state=18 newton=1.14/3 | alias@15k  -38.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain -25.010 vs -25.013 dB (diff 0.0026 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -103.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=1
+
+######## TR 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_2raaeqju
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_2raaeqju/gear_dk.h (temp) sha256 f9ff5a73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR          : null -178.11 dB (PASS <= -120 dB) | dc 1.2e-10 V (PASS <= 1e-4) | null@f [1k -178.19, 5k -178.22, 15k -178.11] dB | CPU  1153.7 ns/spl (44.30% @ 384k,   2.3x RT) | nl=10 state=17 newton=2.71/15 | alias@15k  -52.7 dBc (re max(15k, 1k out))
+oracle ngspice: gain +16.897 vs +16.897 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.26 dB, max residual -78.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD1 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_rx230vtp
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_rx230vtp/gear_dk.h (temp) sha256 304e62ac | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD1      : null -170.39 dB (PASS <= -120 dB) | dc 2.2e-10 V (PASS <= 1e-4) | null@f [1k -170.39, 5k -170.43, 15k -170.40] dB | CPU  1310.2 ns/spl (50.31% @ 384k,   2.0x RT) | nl=10 state=17 newton=2.93/26 | alias@15k  -49.1 dBc (re max(15k, 1k out))
+oracle ngspice: gain +20.842 vs +20.842 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -74.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD2 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_lw1ksvp3
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_lw1ksvp3/gear_dk.h (temp) sha256 25001d6d | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD2      : null -170.38 dB (PASS <= -120 dB) | dc 2.1e-10 V (PASS <= 1e-4) | null@f [1k -170.42, 5k -170.47, 15k -170.38] dB | CPU  1285.5 ns/spl (49.36% @ 384k,   2.0x RT) | nl=10 state=17 newton=2.95/32 | alias@15k  -35.8 dBc (re max(15k, 1k out))
+oracle ngspice: gain +21.086 vs +21.086 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.06 dB, max residual -73.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_9hsunejx
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_9hsunejx/gear_dk.h (temp) sha256 6e48eb10 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1          : null -180.85 dB (PASS <= -120 dB) | dc 6.6e-11 V (PASS <= 1e-4) | null@f [1k -181.18, 5k -181.16, 15k -180.85] dB | CPU  1206.0 ns/spl (46.31% @ 384k,   2.2x RT) | nl=10 state=17 newton=2.78/15 | alias@15k  -44.9 dBc (re max(15k, 1k out))
+oracle ngspice: gain +19.381 vs +19.380 dB (diff 0.0007 dB) | max harm diff (> -90 dBc) 0.18 dB, max residual -67.8 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD1 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_hpo2skz4
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_hpo2skz4/gear_dk.h (temp) sha256 eac71d73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD1      : null -179.17 dB (PASS <= -120 dB) | dc 1.0e-10 V (PASS <= 1e-4) | null@f [1k -179.55, 5k -180.13, 15k -179.17] dB | CPU  1293.5 ns/spl (49.67% @ 384k,   2.0x RT) | nl=10 state=17 newton=2.98/32 | alias@15k  -35.2 dBc (re max(15k, 1k out))
+oracle ngspice: gain +19.584 vs +19.584 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -67.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_cxm7ie5_
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_cxm7ie5_/gear_dk.h (temp) sha256 6dd98137 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2      : null -181.16 dB (PASS <= -120 dB) | dc 6.5e-11 V (PASS <= 1e-4) | null@f [1k -182.91, 5k -182.34, 15k -181.16] dB | CPU  1232.9 ns/spl (47.34% @ 384k,   2.1x RT) | nl=10 state=17 newton=2.91/33 | alias@15k  -37.7 dBc (re max(15k, 1k out))
+oracle ngspice: gain +19.654 vs +19.653 dB (diff 0.0006 dB) | max harm diff (> -90 dBc) 0.10 dB, max residual -66.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK1 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_9haac4mc
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_9haac4mc/gear_dk.h (temp) sha256 e01427c9 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK1         : null -179.38 dB (PASS <= -120 dB) | dc 3.0e-11 V (PASS <= 1e-4) | null@f [1k -179.50, 5k -179.48, 15k -179.38] dB | CPU  1234.9 ns/spl (47.42% @ 384k,   2.1x RT) | nl=10 state=21 newton=2.75/16 | alias@15k  -54.5 dBc (re max(15k, 1k out))
+oracle ngspice: gain +19.594 vs +19.594 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -75.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK2 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_fuxwvpl3
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_fuxwvpl3/gear_dk.h (temp) sha256 1a92aac8 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK2         : null -179.91 dB (PASS <= -120 dB) | dc 2.9e-11 V (PASS <= 1e-4) | null@f [1k -180.22, 5k -180.03, 15k -179.91] dB | CPU  1171.6 ns/spl (44.99% @ 384k,   2.2x RT) | nl=10 state=21 newton=2.74/12 | alias@15k  -54.1 dBc (re max(15k, 1k out))
+oracle ngspice: gain +19.409 vs +19.408 dB (diff 0.0009 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -77.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK3 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_l00g498j
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK3=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=MID,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_l00g498j/gear_dk.h (temp) sha256 ef46b2fc | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK3         : null -180.61 dB (PASS <= -120 dB) | dc 2.9e-11 V (PASS <= 1e-4) | null@f [1k -181.42, 5k -180.64, 15k -180.61] dB | CPU  1159.9 ns/spl (44.54% @ 384k,   2.2x RT) | nl=10 state=21 newton=2.72/12 | alias@15k  -52.5 dBc (re max(15k, 1k out))
+oracle ngspice: gain +18.312 vs +18.311 dB (diff 0.0008 dB) | max harm diff (> -90 dBc) 0.03 dB, max residual -75.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK4 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_c1hdfihq
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK4=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=HI,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_c1hdfihq/gear_dk.h (temp) sha256 66fd1931 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK4         : null -180.07 dB (PASS <= -120 dB) | dc 3.2e-11 V (PASS <= 1e-4) | null@f [1k -186.00, 5k -180.07, 15k -180.28] dB | CPU  1131.7 ns/spl (43.46% @ 384k,   2.3x RT) | nl=10 state=21 newton=2.72/13 | alias@15k  -51.9 dBc (re max(15k, 1k out))
+oracle ngspice: gain +15.185 vs +15.185 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.03 dB, max residual -82.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_SQ 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_dqlaqj8g
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_SQ=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=HI,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_dqlaqj8g/gear_dk.h (temp) sha256 bbb8651e | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_SQ       : null -158.05 dB (PASS <= -120 dB) | dc 1.2e-10 V (PASS <= 1e-4) | null@f [1k -158.05, 5k -158.07, 15k -158.08] dB | CPU  1187.1 ns/spl (45.58% @ 384k,   2.2x RT) | nl=10 state=17 newton=2.76/16 | alias@15k  -47.2 dBc (re max(15k, 1k out))
+oracle ngspice: gain +4.178 vs +4.178 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -76.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2_PAD 0 dBu
+  sym-fold P1_OD2_PAD: V2A+V2B -> V2A (nv 10->8)
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_2f7piurv
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2_PAD=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=HI,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_2f7piurv/gear_dk.h (temp) sha256 399db24f | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 23 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2_PAD  : null -177.73 dB (PASS <= -120 dB) | dc 7.2e-11 V (PASS <= 1e-4) | null@f [1k -179.23, 5k -178.80, 15k -177.73] dB | CPU   833.3 ns/spl (32.00% @ 384k,   3.1x RT) | nl=8 state=17 newton=2.83/26 | alias@15k  -35.8 dBc (re max(15k, 1k out))
+oracle ngspice: gain +5.837 vs +5.836 dB (diff 0.0014 dB) | max harm diff (> -90 dBc) 0.18 dB, max residual -60.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_LPF 0 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_vc2w3n37
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_LPF=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=HI,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 0
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_vc2w3n37/gear_dk.h (temp) sha256 f33f92a5 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_LPF      : null -141.93 dB (PASS <= -120 dB) | dc 1.3e-10 V (PASS <= 1e-4) | null@f [1k -144.11, 5k -141.93, 15k -141.93] dB | CPU   802.2 ns/spl (30.81% @ 384k,   3.2x RT) | nl=10 state=18 newton=1.31/4 | alias@15k  -28.5 dBc (re max(15k, 1k out))
+oracle ngspice: gain -25.706 vs -25.704 dB (diff 0.0023 dB) | max harm diff (> -90 dBc) 0.17 dB, max residual -76.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_jfawtk8k
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_jfawtk8k/gear_dk.h (temp) sha256 f9ff5a73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR          : null -177.49 dB (PASS <= -120 dB) | dc 1.1e-10 V (PASS <= 1e-4) | null@f [1k -177.64, 5k -177.65, 15k -177.49] dB | CPU  1149.3 ns/spl (44.13% @ 384k,   2.3x RT) | nl=10 state=17 newton=2.69/20 | alias@15k  -51.8 dBc (re max(15k, 1k out))
+oracle ngspice: gain +11.814 vs +11.814 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.11 dB, max residual -77.8 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD1 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_3c4oum8a
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_3c4oum8a/gear_dk.h (temp) sha256 304e62ac | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD1      : null -170.33 dB (PASS <= -120 dB) | dc 2.1e-10 V (PASS <= 1e-4) | null@f [1k -170.40, 5k -170.45, 15k -170.33] dB | CPU  1232.4 ns/spl (47.32% @ 384k,   2.1x RT) | nl=10 state=17 newton=2.88/24 | alias@15k  -36.2 dBc (re max(15k, 1k out))
+oracle ngspice: gain +14.909 vs +14.909 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -72.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_OD2 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_cx_46olu
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_cx_46olu/gear_dk.h (temp) sha256 25001d6d | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_OD2      : null -170.43 dB (PASS <= -120 dB) | dc 2.1e-10 V (PASS <= 1e-4) | null@f [1k -170.59, 5k -170.61, 15k -170.43] dB | CPU  1240.3 ns/spl (47.63% @ 384k,   2.1x RT) | nl=10 state=17 newton=2.96/33 | alias@15k  -32.1 dBc (re max(15k, 1k out))
+oracle ngspice: gain +15.163 vs +15.162 dB (diff 0.0007 dB) | max harm diff (> -90 dBc) 0.02 dB, max residual -72.1 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_ayj4aiqu
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_ayj4aiqu/gear_dk.h (temp) sha256 6e48eb10 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1          : null -180.41 dB (PASS <= -120 dB) | dc 5.5e-11 V (PASS <= 1e-4) | null@f [1k -180.70, 5k -180.69, 15k -180.41] dB | CPU  1206.9 ns/spl (46.35% @ 384k,   2.2x RT) | nl=10 state=17 newton=2.70/20 | alias@15k  -42.3 dBc (re max(15k, 1k out))
+oracle ngspice: gain +13.535 vs +13.535 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.09 dB, max residual -66.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD1 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_nkinvnqo
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=MID,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_nkinvnqo/gear_dk.h (temp) sha256 eac71d73 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD1      : null -179.59 dB (PASS <= -120 dB) | dc 1.2e-10 V (PASS <= 1e-4) | null@f [1k -181.35, 5k -181.23, 15k -179.59] dB | CPU  1204.7 ns/spl (46.26% @ 384k,   2.2x RT) | nl=10 state=17 newton=2.87/33 | alias@15k  -37.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain +13.374 vs +13.373 dB (diff 0.0011 dB) | max harm diff (> -90 dBc) 0.56 dB, max residual -59.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_dqyr99f9
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_dqyr99f9/gear_dk.h (temp) sha256 6dd98137 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2      : null -177.58 dB (PASS <= -120 dB) | dc 6.2e-11 V (PASS <= 1e-4) | null@f [1k -183.56, 5k -182.54, 15k -177.58] dB | CPU  1238.5 ns/spl (47.56% @ 384k,   2.1x RT) | nl=10 state=17 newton=2.85/39 | alias@15k  -37.2 dBc (re max(15k, 1k out))
+oracle ngspice: gain +13.531 vs +13.531 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 1.05 dB, max residual -69.3 dBc (FAIL: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=1
+
+######## PK1 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_ye9oeg4z
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_ye9oeg4z/gear_dk.h (temp) sha256 e01427c9 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK1         : null -177.66 dB (PASS <= -120 dB) | dc 3.4e-11 V (PASS <= 1e-4) | null@f [1k -177.66, 5k -178.36, 15k -178.64] dB | CPU  1191.8 ns/spl (45.77% @ 384k,   2.2x RT) | nl=10 state=21 newton=2.70/19 | alias@15k  -50.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain +13.968 vs +13.967 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -71.6 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK2 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_db80tncu
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_db80tncu/gear_dk.h (temp) sha256 1a92aac8 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK2         : null -178.00 dB (PASS <= -120 dB) | dc 3.7e-11 V (PASS <= 1e-4) | null@f [1k -178.00, 5k -179.10, 15k -179.28] dB | CPU  1201.0 ns/spl (46.12% @ 384k,   2.2x RT) | nl=10 state=21 newton=2.73/19 | alias@15k  -49.8 dBc (re max(15k, 1k out))
+oracle ngspice: gain +13.776 vs +13.776 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -79.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK3 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_05etwegm
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK3=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=MID,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_05etwegm/gear_dk.h (temp) sha256 ef46b2fc | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK3         : null -179.30 dB (PASS <= -120 dB) | dc 2.9e-11 V (PASS <= 1e-4) | null@f [1k -179.30, 5k -180.25, 15k -180.34] dB | CPU  1261.1 ns/spl (48.43% @ 384k,   2.1x RT) | nl=10 state=21 newton=2.80/19 | alias@15k  -49.0 dBc (re max(15k, 1k out))
+oracle ngspice: gain +12.795 vs +12.795 dB (diff 0.0002 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -74.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## PK4 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_nw0m3jk8
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK4=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=HI,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_nw0m3jk8/gear_dk.h (temp) sha256 66fd1931 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK4         : null -179.28 dB (PASS <= -120 dB) | dc 3.6e-11 V (PASS <= 1e-4) | null@f [1k -184.19, 5k -179.28, 15k -180.04] dB | CPU  1268.6 ns/spl (48.71% @ 384k,   2.1x RT) | nl=10 state=21 newton=2.75/19 | alias@15k  -47.2 dBc (re max(15k, 1k out))
+oracle ngspice: gain +10.665 vs +10.665 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.01 dB, max residual -78.2 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_SQ 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_t78tx7v8
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_SQ=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=HI,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_t78tx7v8/gear_dk.h (temp) sha256 bbb8651e | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_SQ       : null -158.64 dB (PASS <= -120 dB) | dc 1.2e-10 V (PASS <= 1e-4) | null@f [1k -158.64, 5k -158.66, 15k -158.67] dB | CPU  1207.0 ns/spl (46.35% @ 384k,   2.2x RT) | nl=10 state=17 newton=2.67/19 | alias@15k  -46.5 dBc (re max(15k, 1k out))
+oracle ngspice: gain -0.935 vs -0.935 dB (diff 0.0003 dB) | max harm diff (> -90 dBc) 0.05 dB, max residual -73.8 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## P1_OD2_PAD 6 dBu
+  sym-fold P1_OD2_PAD: V2A+V2B -> V2A (nv 10->8)
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_thtj1u_x
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2_PAD=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=HI,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_thtj1u_x/gear_dk.h (temp) sha256 399db24f | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 23 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2_PAD  : null -177.04 dB (PASS <= -120 dB) | dc 1.8e-11 V (PASS <= 1e-4) | null@f [1k -180.70, 5k -180.10, 15k -177.04] dB | CPU   841.8 ns/spl (32.32% @ 384k,   3.1x RT) | nl=8 state=17 newton=2.72/36 | alias@15k  -35.1 dBc (re max(15k, 1k out))
+oracle ngspice: gain -0.338 vs -0.338 dB (diff 0.0004 dB) | max harm diff (> -90 dBc) 0.62 dB, max residual -61.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## TR_LPF 6 dBu
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_fyo0_uxn
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config TR_LPF=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=LO,SWB1=LO,SWB2=LO,SW_OD=LO,SW_LPF=HI,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_fyo0_uxn/gear_dk.h (temp) sha256 f33f92a5 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+TR_LPF      : null -152.78 dB (PASS <= -120 dB) | dc 1.5e-10 V (PASS <= 1e-4) | null@f [1k -153.30, 5k -152.78, 15k -152.86] dB | CPU   704.7 ns/spl (27.06% @ 384k,   3.7x RT) | nl=10 state=18 newton=1.33/4 | alias@15k  -26.8 dBc (re max(15k, 1k out))
+oracle ngspice: gain -27.151 vs -27.140 dB (diff 0.0109 dB) | max harm diff (> -90 dBc) 0.06 dB, max residual -75.9 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## RETRY P1_OD2_-12
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_f6g4y89h
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --fs 32000 --oracle-spice --level -12
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_f6g4y89h/gear_dk.h (temp) sha256 6dd98137 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+# null tones 15k dropped: >= 0.45 x fs (32000 Hz); judged at 1k, 5k
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2      : null -169.88 dB (PASS <= -120 dB) | dc 6.5e-11 V (PASS <= 1e-4) | null@f [1k -169.88, 5k -170.01] dB | CPU  1272.6 ns/spl (32.58% @ 256k,   3.1x RT) | nl=10 state=17 newton=2.46/23 | alias@11.2k  -30.6 dBc (re max(15k, 1k out))
+oracle ngspice: gain +31.741 vs +31.740 dB (diff 0.0012 dB) | max harm diff (> -90 dBc) 0.41 dB, max residual -61.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## RETRY P1_OD2_6
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_wojxakkk
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config P1_OD2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=LO,SWB2=LO,SW_OD=HI,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --fs 32000 --oracle-spice --level 6
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_wojxakkk/gear_dk.h (temp) sha256 6dd98137 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+# null tones 15k dropped: >= 0.45 x fs (32000 Hz); judged at 1k, 5k
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+P1_OD2      : null -172.89 dB (PASS <= -120 dB) | dc 1.5e-10 V (PASS <= 1e-4) | null@f [1k -172.96, 5k -172.89] dB | CPU  1320.3 ns/spl (33.80% @ 256k,   3.0x RT) | nl=10 state=17 newton=2.84/54 | alias@11.2k  -28.4 dBc (re max(15k, 1k out))
+oracle ngspice: gain +13.531 vs +13.530 dB (diff 0.0008 dB) | max harm diff (> -90 dBc) 0.94 dB, max residual -70.3 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## RETRY PK1_-30
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_pkzm6eq9
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK1=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=MID,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --fs 32000 --oracle-spice --level -30
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_pkzm6eq9/gear_dk.h (temp) sha256 e01427c9 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+# null tones 15k dropped: >= 0.45 x fs (32000 Hz); judged at 1k, 5k
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK1         : null -168.41 dB (PASS <= -120 dB) | dc 1.4e-10 V (PASS <= 1e-4) | null@f [1k -168.41, 5k -169.45] dB | CPU  1114.1 ns/spl (28.52% @ 256k,   3.5x RT) | nl=10 state=21 newton=1.90/3 | alias@11.2k  -47.6 dBc (re max(15k, 1k out))
+oracle ngspice: gain +28.952 vs +28.952 dB (diff 0.0005 dB) | max harm diff (> -90 dBc) 0.03 dB, max residual -112.5 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
+
+######## RETRY PK2_-20
+gear_dk.h: 1 configs, pot groups ['P_BIAS', 'P_DRIVE', 'P_OUT'] -> /tmp/gmk_vcpp_p42ebk_k
+# cmd: python3 -I ../../kit-ref/gearmodkit/kit/tools/gmk.py dk verify-cpp netlist/RUDETUBE_R7.net --models spice/models.lib --map sync_map.tsv --gnd GND,0V --rs 150 --in XLR_IN_2,XLR_IN_3 --out XLR_OUT_2,XLR_OUT_3 --load XLR_OUT_2,XLR_OUT_3=10k --config PK2=K1P1=HI,K1P2=HI,K2P1=HI,K2P2=HI,SW_DI=LO,SWA=HI,SWB1=HI,SWB2=LO,SW_OD=LO,SW_LPF=LO,SW_PAD=LO,SW_SQUISH=LO,P_BIAS=0.5,P_DRIVE=0.5,P_OUT=0.15 --os 8 --fs 32000 --oracle-spice --level -20
+# netlist netlist/RUDETUBE_R7.net sha256 850ee2a6
+# mode: monolithic
+# dsp sha256 dsp/source/Block.h=32375016 dsp/source/CompModel.h=95bf4c8b dsp/source/CompRuntime.h=2306d634 dsp/source/DspCore.h=4c7de916 dsp/source/Params.h=74479d64 dsp/source/PluginProcessor.cpp=89a36137 dsp/source/PluginProcessor.h=359ba43f dsp/source/Transport.h=efdfe119 dsp/source/gmk_dk_runtime.h=13e7168f dsp/source/net_consts.h=3dadd363 dsp/source/rudetube_dk.h=36e6bc32 spice/models.lib=cfa1d9b2
+# verify-cpp header: /tmp/gmk_vcpp_p42ebk_k/gear_dk.h (temp) sha256 1a92aac8 | rs 150 | load XLR_OUT_2,XLR_OUT_3=10k | gnd GND,0V
+check_sync  : PASS (PASS 0 constants checked, 0 shadow, 0 mismatch, 22 lines skipped (gmk:off))
+# null tones 15k dropped: >= 0.45 x fs (32000 Hz); judged at 1k, 5k
+compile     : PASS (g++ -std=c++17 -O2 -Wall -Wextra -Werror)
+PK2         : null -173.71 dB (PASS <= -120 dB) | dc 1.4e-10 V (PASS <= 1e-4) | null@f [1k -174.65, 5k -173.71] dB | CPU  1129.1 ns/spl (28.91% @ 256k,   3.5x RT) | nl=10 state=21 newton=1.96/4 | alias@11.2k  -47.6 dBc (re max(15k, 1k out))
+oracle ngspice: gain +27.586 vs +27.586 dB (diff 0.0001 dB) | max harm diff (> -90 dBc) 0.55 dB, max residual -100.7 dBc (PASS: gain <= 0.1 dB; each harmonic <= 1.0 dB or residual <= -70 dBc)
+rc=0
