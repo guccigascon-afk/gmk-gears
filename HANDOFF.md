@@ -1,18 +1,21 @@
-# HANDOFF gmk-gears (23/12): đồng bộ runtime 2abb3d79 + bàn giao cho team Claude dev
+# HANDOFF gmk-gears: trạng thái các gear (đo lại 24/12/2026)
 
-Bàn giao đầy đủ (đích, luật, bẫy, bảng ĐẠT/CHƯA ĐẠT kèm lệnh) nằm ở repo kit: `guccigascon-afk/VSTRIPX_FINAL_ALL`, nhánh `feat/v1-kit-and-vstripx`, file `gearmodkit/docs/HANDOFF.md` §0. Kế hoạch duy nhất: `gearmodkit/STATE.md` §0c/§0e. File này chỉ ghi trạng thái các gear trong repo này.
+> **Kế hoạch không nằm ở repo này.** Đích, luật, thứ tự việc: repo kit `guccigascon-afk/VSTRIPX_FINAL_ALL`, nhánh `feat/v1-kit-and-vstripx`, file `gearmodkit/docs/NEXT_AGENT_PROMPT.md`.
+> **Mọi gear ở đây đang đóng băng** cho tới khi bài thi MP566 đạt (`NEXT_AGENT_PROMPT.md` §1, §4). Đừng sửa lẻ trên gear.
 
-Chạy lại: clone kit, đặt `gearmodkit/` cạnh các thư mục này (như CI), `G="python3 -I gearmodkit/kit/tools/gmk.py"`. Đo 23/12 sau PR #9 (`0b6aeeab`, 4/4 CI xanh run `51163636486`) + PR #10 (`e9ad4ad8`); runtime hiện tại `2abb3d79` (kit PR #22 + #23, 5 báo cáo MP573 chạy lại):
+Chạy lại: clone kit, đặt `gearmodkit/` cạnh các thư mục này (như CI), `G="python3 -I gearmodkit/kit/tools/gmk.py"`. Bảng dưới đo 24/12 trên `main` (`5985d4f`) với kit `178aaed`; `2507e25` cho cùng kết quả ở TS500, MP573, `rude_tube`. Runtime cả 4 bản sống: `471d7de0`, khớp kit.
 
 | Thư mục | Trạng thái | Lệnh |
 |---|---|---|
-| `mp573_gate/` | `check --release` rc=2 ACCEPT_PENDING (2 ACCEPT S002-S004 chờ người ký); CI dùng `--allow-accept` nên xanh. CPU không phẳng (11,9x) | `$G check --root mp573_gate --release` |
-| `vstripx_src/` | CI build + CTest + pluginval s10 Linux/Windows xanh ở run 50855980154. VS1 (segfault sau "Fuzz parameters", lúc huỷ plugin) chưa rõ gốc, xảy ra ngắt quãng (run 50792046766 lần 1); pluginval Linux chạy dưới gdb (`tools/run_crashcatch.sh`) để lần sau có backtrace | xem `.github/workflows/ci.yml` |
-| `VDLTS500_0_1_6/` | Chuyển từ repo kit; `check --release` rc=0 PASS; chưa kéo max/chưa đóng băng theo Thang; Windows VST3 CI (`ts500-windows`) đã chuyển sang đây | `$G check --root VDLTS500_0_1_6 --release` |
-| `rude_tube_proj_src/` | `check` rc=0 (1 ACCEPT chưa ký); `--release` rc=1, 13 FAIL (null OD −33,5/−39,6 dB, dc, oracle abort ở −20 dBu, kOs, thiếu log pluginval). Runtime đã đồng bộ `2abb3d79` (đủ 4 bản vendored khớp kit); gói `rudetube_dk.h` chưa sinh lại sau V3/RG nên vẫn còn 13 FAIL nền + 5 STALE chờ RG | `$G check --root rude_tube_proj_src --release` |
-| `rude_tube_variants/` | 5 bản cũ để tham khảo, đều FAIL `check` (xem `RUDE_TUBE_IMPORT.md`) | |
-| `rude_tube_raw/` | Dữ liệu thô byte-exact (sơ đồ, BOM, datasheet) | |
-| `parked/ab528_gate/` | `check` rc=0 (không release); chưa phát hành (anchor 3/16, 4 PROXY); hoãn | `$G check --root parked/ab528_gate` |
+| `VDLTS500_0_1_6/` | `--release` rc=0 PASS. PASS nghĩa là đủ bằng chứng, không phải hết cỡ | `$G check --root VDLTS500_0_1_6 --release` |
+| `mp573_gate/` | `--release` rc=2 ACCEPT_PENDING (2 ACCEPT); thêm `--allow-accept` như CI thì rc=0. Thang đã đồng ý S002–S004 ngày 23/12, chưa có file `--approvals` | `$G check --root mp573_gate --release` |
+| `rude_tube_proj_src/` | `check` rc=0 (1 ACCEPT chưa ký); `--release` rc=1, 161 dòng FAIL, trong đó 138 dòng cùng một gốc: `evidence/verify_cpp_r7_spice.txt` chạy thiếu `--outdir` (69 lần chạy, mỗi lần 2 dòng) | `$G check --root rude_tube_proj_src --release` |
+| `vstripx_src/` | Không phải Project gmk. CI build + pluginval s10 Linux/Windows xanh ở run 51462715993. VS1 (segfault ngắt quãng sau "Fuzz parameters") chưa rõ gốc; pluginval Linux chạy dưới gdb (`tools/run_crashcatch.sh`) để lần sau có backtrace | `.github/workflows/ci.yml` |
+| `parked/ab528_gate/` | `check` rc=0 (không release); hoãn từ 18/12 | `$G check --root parked/ab528_gate` |
 | `parked/vstripx/` | Thư mục làm việc V-STRIP X r2–r5 cũ, không phải Project gmk | |
+| `rude_tube_variants/` | 5 bản làm việc 20–21/12, chỉ để so, đều FAIL `check` (`RUDE_TUBE_IMPORT.md`) | |
+| `rude_tube_raw/` | Dữ liệu thô nguyên bản (sơ đồ, BOM, datasheet) | |
 
-Layout: `python3 -I tools/check_layout.py` (PASS 1413 file). Luật: thay đổi qua PR vào `main`, không force, không rewrite history; ACCEPT chỉ người ký.
+Nghiên cứu, bài thi MP566 lần 1, số đo: `docs/evidence_2026-12-23/`, mục lục ở `INDEX.tsv`.
+
+Bố cục: `python3 -I tools/check_layout.py`. Luật: thay đổi qua PR vào `main`, không force, không rewrite history; ACCEPT chỉ người ký.
