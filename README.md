@@ -19,7 +19,7 @@ Các project gear của Gear Mod Kit (kit nằm ở repo public `guccigascon-afk
 Bố cục để đường dẫn tương đối chạy: kit nằm cạnh các thư mục gear, dưới tên `gearmodkit/`. CI repo này tự checkout kit về đúng chỗ đó. Chạy tay:
 
 ```
-git clone https://github.com/guccigascon-afk/VSTRIPX_FINAL_ALL kit && git -C kit checkout feat/v1-kit-and-vstripx
+git clone https://github.com/guccigascon-afk/VSTRIPX_FINAL_ALL kit && git -C kit checkout 8ca88f989e7356171f81c553b9fdd04810b005ea   # = KIT_REF trong .github/workflows/ci.yml
 mv kit/gearmodkit gearmodkit
 python3 -I gearmodkit/kit/tools/gmk.py check --root mp573_gate --release --allow-accept
 ```
