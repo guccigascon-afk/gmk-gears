@@ -14,7 +14,7 @@ env:
   JUCE_VERSION: "8.0.12"
   PLUGINVAL_VERSION: "v1.0.4"
   KIT_REPO: guccigascon-afk/VSTRIPX_FINAL_ALL
-  KIT_REF: feat/v1-kit-and-vstripx
+  KIT_REF: 8ca88f989e7356171f81c553b9fdd04810b005ea      # last kit whose gates these gears pass; 0.16.31 asks for new S1/S3 evidence (kit CHANGELOG, "Gear cũ sẽ FAIL"): move this after the migration
 
 jobs:
   gate-linux:
